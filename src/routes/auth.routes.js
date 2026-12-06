@@ -12,6 +12,7 @@ import {
     requireAuth
 } from '../middleware/auth.js';
 
+
 const router = Router();
 
 // Prevent caching of authentication responses
@@ -89,4 +90,7 @@ router.post(
     logout
 );
 
+// Owner-only business analytics
+
 export default router;
+

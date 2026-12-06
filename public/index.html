@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="LaundryShopFlow — a smarter way to manage laundry orders.">
+
+    <title>LaundryShopFlow | Your Everyday Fresh</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="#home" class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <span></span>
+                </span>
+
+                LaundryShopFlow
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#process">How it works</a>
+
+                <button type="button"
+                        class="button button-small"
+                        data-open-account="login"
+                        aria-haspopup="dialog">
+                    My Account
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main id="main-content">
+
+        
+<!-- HERO SECTION -->
+
+<section id="home" class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                <span class="status-dot"></span>
+                YOUR EVERYDAY FRESH
+            </span>
+
+            <h1>
+                From wash to wear,<br>
+                <span>handled with care.</span>
+            </h1>
+
+            <p>
+                Experience effortless laundry care with
+                convenient order tracking, from drop-off
+                to pickup.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="button" href="#services">
+                    Explore Services
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-benefits">
+
+                <span>✓ Quality care</span>
+                <span>✓ Effortless tracking</span>
+                <span>✓ Convenient pickup</span>
+
+            </div>
+
+        </div>
+
+        <!-- INTERACTIVE WASHING MACHINE -->
+
+        <div class="hero-visual">
+
+            <div class="visual-circle"
+                 aria-hidden="true"></div>
+
+            <span class="glass-bubble bubble-a"
+                  aria-hidden="true"></span>
+
+            <span class="glass-bubble bubble-b"
+                  aria-hidden="true"></span>
+
+            <button type="button"
+                    id="machine-trigger"
+                    class="washing-machine"
+                    aria-label="Open washing machine and sign in"
+                    aria-haspopup="dialog"
+                    aria-controls="account"
+                    aria-expanded="false">
+
+                <span class="machine-controls"
+                      aria-hidden="true">
+
+                    <span class="machine-display">
+                        WELCOME
+                    </span>
+
+                    <span class="machine-leds">
+                        <i></i>
+                        <i></i>
+                    </span>
+
+                    <span class="machine-knob"></span>
+
+                </span>
+
+                <span class="machine-drum"
+                      aria-hidden="true"></span>
+
+                <span class="machine-door"
+                      aria-hidden="true">
+
+                    <span class="machine-glass">
+
+                        <span class="water"></span>
+
+                        <span class="bubble bubble-one"></span>
+
+                        <span class="bubble bubble-two"></span>
+
+                    </span>
+
+                    <span class="door-handle"></span>
+
+                </span>
+
+                <span class="machine-bottom"
+                      aria-hidden="true"></span>
+
+                <span class="machine-brand"
+                      aria-hidden="true">
+                    L S F
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="floating-card"
+                    data-open-account="login"
+                    aria-haspopup="dialog">
+
+                <span class="floating-icon"
+                      aria-hidden="true">
+                    ↗
+                </span>
+
+                <span>
+                    <strong>Touch to open</strong>
+                    <small>Access your account</small>
+                </span>
+
+            </button>
+
+            <span class="machine-caption">
+                CLICK THE WASHER TO SIGN IN
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <section id="services" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">OUR SERVICES</span>
+
+                    <h2>Freshness for every fabric.</h2>
+
+                    <p>
+                        Convenient laundry services designed
+                        for everyday needs.
+                    </p>
+
+                </div>
+
+                <div class="service-grid">
+
+                    <article class="service-card">
+
+                        <span class="service-icon"
+                              aria-hidden="true">
+                            01
+                        </span>
+
+                        <h3>Wash Only</h3>
+
+                        <p>
+                            Gentle and effective washing for
+                            your everyday clothes and fabrics.
+                        </p>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <span class="service-icon"
+                              aria-hidden="true">
+                            02
+                        </span>
+
+                        <h3>Wash and Dry</h3>
+
+                        <p>
+                            Complete washing and drying for
+                            a convenient laundry experience.
+                        </p>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <span class="service-icon"
+                              aria-hidden="true">
+                            03
+                        </span>
+
+                        <h3>Wash, Dry and Fold</h3>
+
+                        <p>
+                            Full-service laundry care with
+                            neatly folded clothes for pickup.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LAUNDRY PROCESS -->
+
+        <section id="process" class="section section-soft">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">THE PROCESS</span>
+
+                    <h2>Four simple steps.</h2>
+
+                    <p>Your laundry journey made easier.</p>
+
+                </div>
+
+                <div class="process-grid">
+
+                    <article class="process-card">
+
+                        <span class="step-number">1</span>
+
+                        <h3>Drop Off</h3>
+
+                        <p>Bring your laundry to the shop.</p>
+
+                    </article>
+
+                    <article class="process-card">
+
+                        <span class="step-number">2</span>
+
+                        <h3>Order Intake</h3>
+
+                        <p>
+                            Staff records the laundry weight
+                            and selected service.
+                        </p>
+
+                    </article>
+
+                    <article class="process-card">
+
+                        <span class="step-number">3</span>
+
+                        <h3>Track Progress</h3>
+
+                        <p>
+                            Follow your laundry through
+                            the cleaning process.
+                        </p>
+
+                    </article>
+
+                    <article class="process-card">
+
+                        <span class="step-number">4</span>
+
+                        <h3>Pick Up</h3>
+
+                        <p>
+                            Collect your laundry when
+                            it is ready.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <strong>LaundryShopFlow</strong>
+
+                <p>Your everyday fresh.</p>
+
+            </div>
+
+            <div>
+
+                <p>ELEC 3 — Node.js Case Study Project</p>
+
+                <small>© 2026 LaundryShopFlow</small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <noscript>
+
+        <p class="noscript-note">
+            JavaScript is required for account access.
+        </p>
+
+    </noscript>
+
+    <!-- GLASS AUTHENTICATION DIALOG -->
+
+    <dialog id="account"
+            class="account-modal"
+            aria-labelledby="account-title">
+
+        <div class="auth-card">
+
+            <button type="button"
+                    id="close-account"
+                    class="modal-close"
+                    aria-label="Close account window"
+                    autofocus>
+
+                ×
+
+            </button>
+
+            <div class="auth-brand">
+
+                <span class="brand-icon"
+                      aria-hidden="true">
+                    <span></span>
+                </span>
+
+                <span>LAUNDRYSHOPFLOW</span>
+
+            </div>
+
+            <h2 id="account-title">
+                Account access
+            </h2>
+
+            <!-- GUEST PANEL -->
+
+            <div id="guest-panel" hidden>
+
+                <div class="auth-tabs"
+                     aria-label="Account options">
+
+                    <button type="button"
+                            id="login-tab"
+                            class="auth-tab active"
+                            data-mode="login"
+                            aria-pressed="true">
+
+                        Sign In
+
+                    </button>
+
+                    <button type="button"
+                            id="register-tab"
+                            class="auth-tab"
+                            data-mode="register"
+                            aria-pressed="false">
+
+                        Register
+
+                    </button>
+
+                </div>
+
+                <!-- LOGIN FORM -->
+
+                <form id="login-form"
+                      method="post"
+                      action="/api/auth/login">
+
+                    <p class="muted">
+                        Enter your account credentials.
+                    </p>
+
+                    <label for="login-email">
+                        Email address
+                    </label>
+
+                    <input type="email"
+                           id="login-email"
+                           name="email"
+                           autocomplete="email"
+                           maxlength="254"
+                           placeholder="name@example.com"
+                           required>
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                   <div class="password-wrapper">
+
+    <input type="password"
+           id="login-password"
+           name="password"
+           autocomplete="current-password"
+           placeholder="Enter your password"
+           required>
+
+    <button type="button"
+            class="password-toggle"
+            data-password-target="login-password"
+            aria-label="Show password"
+            aria-pressed="false">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+
+            <circle cx="12" cy="12" r="3"/>
+
+            <path class="eye-slash" d="M3 3l18 18"/>
+
+        </svg>
+
+    </button>
+
+</div>
+
+                    <button type="submit"
+                            class="button full-width">
+
+                        Sign In
+
+                        <span aria-hidden="true">→</span>
+
+                    </button>
+
+                </form>
+
+                <!-- REGISTRATION FORM -->
+
+                <form id="register-form"
+                      method="post"
+                      action="/api/auth/register"
+                      hidden>
+
+                    <p class="muted">
+                        Create your customer account.
+                    </p>
+
+                    <label for="full-name">
+                        Full name
+                    </label>
+
+                    <input type="text"
+                           id="full-name"
+                           name="full_name"
+                           autocomplete="name"
+                           minlength="2"
+                           maxlength="150"
+                           required>
+
+                    <label for="register-email">
+                        Email address
+                    </label>
+
+                    <input type="email"
+                           id="register-email"
+                           name="email"
+                           autocomplete="email"
+                           maxlength="254"
+                           required>
+
+                    <label for="phone">
+                        Phone number (optional)
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           autocomplete="tel"
+                           maxlength="20">
+
+                    <label for="register-password">
+                        Password
+                    </label>
+
+                   <div class="password-wrapper">
+
+    <input type="password"
+           id="register-password"
+           name="password"
+           autocomplete="new-password"
+           minlength="8"
+           maxlength="72"
+           aria-describedby="password-help"
+           required>
+
+    <button type="button"
+            class="password-toggle"
+            data-password-target="register-password"
+            aria-label="Show password"
+            aria-pressed="false">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+
+            <circle cx="12" cy="12" r="3"/>
+
+            <path class="eye-slash" d="M3 3l18 18"/>
+
+        </svg>
+
+    </button>
+
+</div>
+
+                    <small id="password-help">
+                        At least 8 characters,
+                        no more than 72 UTF-8 bytes.
+                    </small>
+
+                    <button type="submit"
+                            class="button full-width">
+
+                        Create Account
+
+                        <span aria-hidden="true">→</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- AUTHENTICATED USER PANEL -->
+
+            <div id="user-panel" hidden>
+
+                <span class="eyebrow">
+                    SIGNED IN
+                </span>
+
+                <h3 id="user-name"></h3>
+
+                <p id="user-email" class="muted"></p>
+
+                <div class="role-box">
+
+                    Account role:
+
+                    <strong id="user-role"></strong>
+
+                </div>
+
+                <button type="button"
+                        id="logout-button"
+                        class="button button-outline full-width">
+
+                    Sign Out
+
+                </button>
+
+            </div>
+
+            <!-- FEEDBACK MESSAGES -->
+
+            <p id="auth-message"
+               class="message"
+               role="status"
+               aria-live="polite"></p>
+
+            <p class="security-note">
+                Secure account access
+            </p>
+
+        </div>
+
+    </dialog>
+
+</body>
+</html>

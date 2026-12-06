@@ -3,98 +3,225 @@ import helmet from 'helmet';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// =========================================
+// MIDDLEWARE
+// =========================================
+
 import {
     sessionMiddleware
 } from './middleware/session.js';
 
+// =========================================
+// ROUTE IMPORTS
+// =========================================
+
 import authRoutes from './routes/auth.routes.js';
+
+import dashboardRoutes from './routes/dashboard.routes.js';
+
+import ordersRoutes from './routes/orders.routes.js';
+
+import servicesRoutes from './routes/services.routes.js';
+
+// =========================================
+// APPLICATION FACTORY
+// =========================================
+
 export function createApp({
     sessionHandler = sessionMiddleware
 } = {}) {
 
-const app = express();
+    const app = express();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+    const __filename = fileURLToPath(
+        import.meta.url
+    );
 
-// Security middleware
-app.use(helmet());
+    const __dirname = path.dirname(
+        __filename
+    );
 
-// Built-in Express middleware
-app.use(express.json({ limit: '100kb' }));
+    // =====================================
+    // SECURITY AND REQUEST MIDDLEWARE
+    // =====================================
 
-app.use(express.urlencoded({
-    extended: true,
-    limit: '100kb'
-}));
+    app.use(helmet());
 
-// Serve frontend files
-app.use(express.static(
-    path.join(__dirname, '../public')
-));
+    app.use(express.json({
+        limit: '100kb'
+    }));
 
-// Health API
-app.get('/api/health', (req, res) => {
-    res.status(200).json({
-        success: true,
-        system: 'LaundryShopFlow',
-        message: 'Server is running successfully'
+    app.use(express.urlencoded({
+
+        extended: true,
+
+        limit: '100kb'
+
+    }));
+
+    // =====================================
+    // FRONTEND STATIC FILES
+    // =====================================
+
+    app.use(express.static(
+
+        path.join(__dirname, '../public')
+
+    ));
+
+    // =====================================
+    // HEALTH CHECK API
+    // =====================================
+
+    app.get('/api/health', (req, res) => {
+
+        res.status(200).json({
+
+            success: true,
+
+            system: 'LaundryShopFlow',
+
+            message: 'Server is running successfully'
+
+        });
+
     });
-});
 
-// Session middleware
-app.use('/api', sessionHandler);
+    // =====================================
+    // SESSION MIDDLEWARE
+    // =====================================
 
-// Authentication API routes
-app.use('/api/auth', authRoutes);
+    app.use('/api', sessionHandler);
 
-// Handle unknown API endpoints
-app.use('/api', (req, res) => {
-    res.status(404).json({
-        success: false,
-        message: 'API endpoint not found.'
+    // =====================================
+    // AUTHENTICATION API
+    // =====================================
+
+    app.use('/api/auth', authRoutes);
+
+    // =====================================
+    // DASHBOARD AND ANALYTICS API
+    // =====================================
+
+    app.use('/api/dashboard', dashboardRoutes);
+
+    // =====================================
+    // LAUNDRY ORDER MANAGEMENT API
+    // =====================================
+
+    app.use('/api/orders', ordersRoutes);
+
+    // =====================================
+    // LAUNDRY SERVICES API
+    // =====================================
+
+    app.use('/api/services', servicesRoutes);
+
+    // =====================================
+    // UNKNOWN API ENDPOINTS
+    // =====================================
+
+    app.use('/api', (req, res) => {
+
+        res.status(404).json({
+
+            success: false,
+
+            message: 'API endpoint not found.'
+
+        });
+
     });
-});
 
-// Centralized error-handling middleware
-app.use((error, req, res, next) => {
-    if (res.headersSent) {
-        return next(error);
-    }
+    // =====================================
+    // GLOBAL ERROR HANDLING MIDDLEWARE
+    // =====================================
 
-    const allowedStatuses = [
-        400, 401, 403, 404,
-        409, 413, 415, 429
-    ];
+    app.use((error, req, res, next) => {
 
-    const status = allowedStatuses.includes(error.status)
-        ? error.status
-        : 500;
+        if (res.headersSent) {
 
-    if (status === 500) {
-        console.error(
-            'Application error:',
-            error.code || error.name
-        );
-    }
+            return next(error);
 
-    let message = error.message;
+        }
 
-    if (status === 500) {
-        message = 'An internal server error occurred.';
-    }
+        const allowedStatuses = [
 
-    if (status === 400 && error.type === 'entity.parse.failed') {
-        message = 'Invalid JSON request.';
-    }
+            400,
 
-    res.status(status).json({
-        success: false,
-        message
+            401,
+
+            403,
+
+            404,
+
+            409,
+
+            413,
+
+            415,
+
+            429
+
+        ];
+
+        const status = allowedStatuses.includes(
+            error.status
+        )
+
+            ? error.status
+
+            : 500;
+
+        if (status === 500) {
+
+            console.error(
+
+                'Application error:',
+
+                error.code || error.name
+
+            );
+
+        }
+
+        let message = error.message;
+
+        if (status === 500) {
+
+            message =
+                'An internal server error occurred.';
+
+        }
+
+        if (
+
+            status === 400 &&
+
+            error.type === 'entity.parse.failed'
+
+        ) {
+
+            message = 'Invalid JSON request.';
+
+        }
+
+        res.status(status).json({
+
+            success: false,
+
+            message
+
+        });
+
     });
-});
 
-return app;
+    return app;
+
 }
+
+// =========================================
+// EXPORT APPLICATION
+// =========================================
 
 export default createApp();
