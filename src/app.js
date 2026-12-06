@@ -15,6 +15,8 @@ import {
 // ROUTE IMPORTS
 // =========================================
 
+import notificationsRoutes from './routes/notifications.routes.js';
+
 import unclaimedRoutes from './routes/unclaimed.routes.js';
 
 import claimsRoutes from './routes/claims.routes.js';
@@ -128,7 +130,7 @@ export function createApp({
     app.use('/api/orders', ordersRoutes);
     app.use('/api/claims', claimsRoutes);
     app.use('/api/unclaimed', unclaimedRoutes);
-
+    app.use('/api/notifications', notificationsRoutes);
     // =====================================
     // LAUNDRY SERVICES API
     // =====================================

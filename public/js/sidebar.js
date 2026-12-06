@@ -16,27 +16,29 @@
         'unclaimed-navigation': [
             'owner',
             'staff'
+        ],
+
+        'notifications-navigation': [
+            'owner'
         ]
 
     };
 
     function updateNavigation(role) {
 
-        for (const [id, roles] of
-            Object.entries(navigationRules)) {
+        Object.entries(navigationRules)
+            .forEach(([id, roles]) => {
 
-            const element =
-                document.getElementById(id);
+                const element =
+                    document.getElementById(id);
 
-            if (element) {
+                if (element) {
 
-                element.hidden =
-                    !roles.includes(role);
+                    element.hidden =
+                        !roles.includes(role);
 
-            }
-
-        }
-
+                }
+            });
     }
 
     const savedRole =
@@ -44,11 +46,11 @@
 
     updateNavigation(savedRole);
 
-    window.syncWorkspaceNavigation = function(user) {
+    window.syncWorkspaceNavigation = function (user) {
 
         const role = user?.role;
 
-        if (['owner', 'staff', 'customer'].includes(role)) {
+        if (role) {
 
             sessionStorage.setItem(
                 storageKey,
@@ -62,14 +64,14 @@
         }
 
         updateNavigation(role);
-
     };
 
     document.getElementById('logout-button')
         ?.addEventListener('click', () => {
 
-            sessionStorage.removeItem(storageKey);
-
+            sessionStorage.removeItem(
+                storageKey
+            );
         });
 
 })();

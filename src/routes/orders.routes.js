@@ -11,6 +11,10 @@ import {
 } from '../services/qr.service.js';
 
 import {
+    notifyLaundryReady
+} from '../services/notifications.service.js';
+
+import {
     listOrders,
     getOrderById,
     createOrder,
@@ -32,7 +36,10 @@ router.use(
     allowRoles('owner', 'staff', 'customer')
 );
 
-// Protect requests that modify records
+// =========================================
+// PROTECT REQUESTS THAT MODIFY RECORDS
+// =========================================
+
 router.use((req, res, next) => {
 
     const writeMethods = [
@@ -62,8 +69,10 @@ router.use((req, res, next) => {
     next();
 });
 
-// Registered customer lookup
-// Keep this route ABOVE /:id
+// =========================================
+// REGISTERED CUSTOMER LOOKUP
+// =========================================
+
 router.get(
     '/customers',
     allowRoles('owner', 'staff'),
@@ -107,9 +116,13 @@ router.get(
     }
 );
 
-// READ all permitted orders
+// =========================================
+// READ ALL PERMITTED ORDERS
+// =========================================
+
 router.get('/', async (req, res, next) => {
     try {
+
         const result = await listOrders(
             req.user,
             req.query
@@ -125,9 +138,13 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-// READ order details and history
+// =========================================
+// READ ORDER DETAILS AND HISTORY
+// =========================================
+
 router.get('/:id', async (req, res, next) => {
     try {
+
         const result = await getOrderById(
             req.user,
             req.params.id
@@ -143,7 +160,10 @@ router.get('/:id', async (req, res, next) => {
     }
 });
 
-// CREATE order
+// =========================================
+// CREATE ORDER
+// =========================================
+
 router.post(
     '/',
     allowRoles('owner', 'staff'),
@@ -169,7 +189,10 @@ router.post(
     }
 );
 
-// UPDATE order
+// =========================================
+// UPDATE ORDER
+// =========================================
+
 router.put(
     '/:id',
     allowRoles('owner', 'staff'),
@@ -194,12 +217,19 @@ router.put(
     }
 );
 
-// UPDATE laundry status
+// =========================================
+// UPDATE LAUNDRY STATUS
+// WITH AUTOMATIC EMAIL NOTIFICATION
+// =========================================
+
 router.patch(
     '/:id/status',
     allowRoles('owner', 'staff'),
     async (req, res, next) => {
+
         try {
+
+            // Save the new laundry status first.
 
             const order = await updateOrderStatus(
                 req.user,
@@ -207,19 +237,67 @@ router.patch(
                 req.body
             );
 
+            let notification = {
+                status: 'skipped',
+                reason: 'No notification required.'
+            };
+
+            // Automatically notify when laundry is ready.
+
+            if (order.status === 'ready') {
+
+                console.log(
+                    'Triggering ready notification:',
+                    order.claim_number
+                );
+
+                try {
+
+                    notification =
+                        await notifyLaundryReady(order);
+
+                    console.log(
+                        'Notification result:',
+                        notification.status
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        'Notification failed:',
+                        error.status || 'UNKNOWN_ERROR'
+                    );
+
+                    notification = {
+                        status: 'failed',
+                        message: 'Status updated, but email notification failed.'
+                    };
+
+                }
+
+            }
+
+            // Return successful status update
+            // even when notification fails.
+
             res.json({
                 success: true,
                 message: 'Laundry status updated successfully.',
-                order
+                order,
+                notification
             });
 
         } catch (error) {
             next(error);
         }
+
     }
 );
 
-// DELETE order — Owner only
+// =========================================
+// DELETE ORDER — OWNER ONLY
+// =========================================
+
 router.delete(
     '/:id',
     allowRoles('owner'),
@@ -239,7 +317,6 @@ router.delete(
     }
 );
 
-
 // =========================================
 // GENERATE AUTHORIZED ORDER CLAIM QR CODE
 // =========================================
@@ -248,18 +325,12 @@ router.get('/:id/claim-qr', async (req, res, next) => {
 
     try {
 
-        // Retrieve the order using existing
-        // authentication and ownership rules.
-
         const result = await getOrderById(
             req.user,
             req.params.id
         );
 
         const order = result.order;
-
-        // Generate a QR image using only
-        // the unique claim number.
 
         const image = await generateClaimQr(
             order.claim_number
@@ -276,11 +347,8 @@ router.get('/:id/claim-qr', async (req, res, next) => {
         if ([502, 503].includes(error.status)) {
 
             return res.status(error.status).json({
-
                 success: false,
-
                 message: error.message
-
             });
 
         }
@@ -290,6 +358,5 @@ router.get('/:id/claim-qr', async (req, res, next) => {
     }
 
 });
-
 
 export default router;
