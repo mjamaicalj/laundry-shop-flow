@@ -1255,3 +1255,33 @@
 .sidebar-navigation [hidden] {
     display: none !important;
 }
+
+/* CLAIM LOOKUP SIDEBAR ICON */
+
+#claim-lookup-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#claim-lookup-navigation svg {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    flex-shrink: 0;
+}
+
+#claim-lookup-navigation[hidden] {
+    display: none !important;
+}
+
+#unclaimed-navigation svg {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    flex-shrink: 0;
+}
+
+#unclaimed-navigation[hidden] {
+    display: none !important;
+}

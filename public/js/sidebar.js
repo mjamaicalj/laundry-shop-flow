@@ -1,43 +1,59 @@
-// =========================================
-// SHARED SIDEBAR NAVIGATION
-// =========================================
-
 (() => {
 
     const storageKey = 'lsf_workspace_role';
 
+    const navigationRules = {
+
+        'services-navigation': [
+            'owner'
+        ],
+
+        'claim-lookup-navigation': [
+            'owner',
+            'staff'
+        ],
+
+        'unclaimed-navigation': [
+            'owner',
+            'staff'
+        ]
+
+    };
+
     function updateNavigation(role) {
 
-        const servicesNavigation =
-            document.getElementById(
-                'services-navigation'
-            );
+        for (const [id, roles] of
+            Object.entries(navigationRules)) {
 
-        if (servicesNavigation) {
+            const element =
+                document.getElementById(id);
 
-            servicesNavigation.hidden =
-                role !== 'owner';
+            if (element) {
+
+                element.hidden =
+                    !roles.includes(role);
+
+            }
 
         }
 
     }
-
-    // Restore the previous workspace appearance.
 
     const savedRole =
         sessionStorage.getItem(storageKey);
 
     updateNavigation(savedRole);
 
-    // Update after successful authentication.
-
-    window.syncWorkspaceNavigation = function (user) {
+    window.syncWorkspaceNavigation = function(user) {
 
         const role = user?.role;
 
         if (['owner', 'staff', 'customer'].includes(role)) {
 
-            sessionStorage.setItem(storageKey, role);
+            sessionStorage.setItem(
+                storageKey,
+                role
+            );
 
         } else {
 
@@ -48,8 +64,6 @@
         updateNavigation(role);
 
     };
-
-    // Clear the cached workspace on logout.
 
     document.getElementById('logout-button')
         ?.addEventListener('click', () => {

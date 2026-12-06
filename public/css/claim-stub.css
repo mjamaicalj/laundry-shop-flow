@@ -492,3 +492,124 @@ body {
     }
 
 }
+
+/* =========================================
+   CLAIM LOOKUP — WORKSPACE LAYOUT FIX
+========================================= */
+
+.dashboard-main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.lookup-content {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 30px;
+}
+
+/* SIDEBAR ACCOUNT INFORMATION */
+
+.sidebar .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.sidebar .user-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    color: #405532;
+    background: linear-gradient(
+        145deg,
+        #edf3e4,
+        #bacda7
+    );
+
+    border: 1px solid #d4e1c5;
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sidebar .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.sidebar .user-info strong {
+    color: #f5f8ef;
+    font-size: 13px;
+}
+
+.sidebar .user-info small {
+    color: #b8c9ab;
+    font-size: 11px;
+}
+
+/* LOGOUT BUTTON */
+
+.sidebar #logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #e9f0e1;
+
+    background: linear-gradient(
+        145deg,
+        #506546,
+        #35482d
+    );
+
+    border: 1px solid #718365;
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.sidebar #logout-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.sidebar #logout-button:hover {
+    background: #60764f;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .dashboard-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .lookup-content {
+        padding: 20px 15px;
+    }
+
+}

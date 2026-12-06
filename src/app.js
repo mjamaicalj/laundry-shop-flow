@@ -15,6 +15,10 @@ import {
 // ROUTE IMPORTS
 // =========================================
 
+import unclaimedRoutes from './routes/unclaimed.routes.js';
+
+import claimsRoutes from './routes/claims.routes.js';
+
 import authRoutes from './routes/auth.routes.js';
 
 import dashboardRoutes from './routes/dashboard.routes.js';
@@ -122,6 +126,8 @@ export function createApp({
     // =====================================
 
     app.use('/api/orders', ordersRoutes);
+    app.use('/api/claims', claimsRoutes);
+    app.use('/api/unclaimed', unclaimedRoutes);
 
     // =====================================
     // LAUNDRY SERVICES API
