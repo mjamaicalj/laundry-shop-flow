@@ -1251,3 +1251,7 @@
     }
 
 }
+
+.sidebar-navigation [hidden] {
+    display: none !important;
+}

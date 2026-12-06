@@ -628,6 +628,8 @@ export async function getOrderById(user, orderId) {
 
             o.*,
 
+            o.contact_number AS customer_contact,
+
             s.name AS service_name
 
         FROM orders o
@@ -737,7 +739,7 @@ export async function createOrder(user, data) {
 
                 customer_name,
 
-                customer_contact,
+                contact_number,
 
                 weight,
 
@@ -963,7 +965,7 @@ export async function updateOrder(user, orderId, data) {
 
                 customer_name = $3,
 
-                customer_contact = $4,
+                contact_number = $4,
 
                 weight = $5,
 
@@ -1072,11 +1074,11 @@ export async function updateOrderStatus(
 
             SET
 
-                status = $1,
+             status = $1::varchar,
 
                 ready_at = CASE
 
-                    WHEN $1 = 'ready'
+                   WHEN $1::varchar = 'ready'
 
                     THEN NOW()
 
@@ -1086,7 +1088,7 @@ export async function updateOrderStatus(
 
                 claimed_at = CASE
 
-                    WHEN $1 = 'claimed'
+                   WHEN $1::varchar = 'claimed'
 
                     THEN NOW()
 

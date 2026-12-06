@@ -45,7 +45,19 @@ export function createApp({
     // SECURITY AND REQUEST MIDDLEWARE
     // =====================================
 
-    app.use(helmet());
+    app.use(helmet({
+
+    contentSecurityPolicy: {
+
+        directives: {
+
+            imgSrc: ["'self'", "data:", "blob:"]
+
+        }
+
+    }
+
+}));
 
     app.use(express.json({
         limit: '100kb'
@@ -174,16 +186,10 @@ export function createApp({
             : 500;
 
         if (status === 500) {
-
-            console.error(
-
-                'Application error:',
-
-                error.code || error.name
-
-            );
-
-        }
+    console.error('Application error:', error.code || error.name);
+    console.error('Error message:', error.message);
+    console.error('Error position:', error.position);
+}
 
         let message = error.message;
 

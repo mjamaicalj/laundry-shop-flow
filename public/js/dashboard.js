@@ -232,10 +232,13 @@ async function requestApi(
 // DISPLAY AUTHENTICATED USER
 // =========================================
 
+
+
 function renderUser(user) {
 
-    const settings = roleSettings[user.role];
+    window.syncWorkspaceNavigation?.(user);
 
+    const settings = roleSettings[user.role];
     if (!settings) {
 
         throw new Error(
@@ -1529,3 +1532,4 @@ setText(
 // =========================================
 
 loadDashboard();
+
