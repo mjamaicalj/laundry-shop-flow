@@ -10,6 +10,27 @@
     };
 
     function updateNavigation(role) {
+
+        // ROLE-BASED NAVIGATION BY URL
+
+        const pagePermissions = {
+            '/services.html': ['owner'],
+            '/staff.html': ['owner'],
+            '/notifications.html': ['owner'],
+            '/claim-lookup.html': ['owner', 'staff'],
+            '/unclaimed.html': ['owner', 'staff']
+        };
+
+        document.querySelectorAll('.sidebar-navigation a[href]')
+            .forEach(link => {
+                const path = new URL(link.href).pathname;
+                const roles = pagePermissions[path];
+
+                if (roles) {
+                    link.hidden = !roles.includes(role);
+                }
+            });
+
         Object.entries(navigationRules).forEach(([id, roles]) => {
             const element = document.getElementById(id);
 
