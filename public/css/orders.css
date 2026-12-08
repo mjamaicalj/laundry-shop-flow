@@ -1238,3 +1238,247 @@
     outline: 2px solid #405532;
     outline-offset: 3px;
 }
+/* LSF FIXED ORDER MODAL */
+
+@media (max-width: 800px) {
+
+    /* Lock the background page */
+
+    html:has(.orders-body #order-dialog[open]),
+    body.orders-body:has(#order-dialog[open]) {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    /* Fixed outer modal container */
+
+    .orders-body #order-dialog[open] {
+
+        position: fixed !important;
+
+        inset: 12px 0 auto 0 !important;
+
+        width: calc(100% - 24px) !important;
+
+        max-width: 100%;
+
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
+
+        max-height: none !important;
+
+        margin: 0 auto !important;
+
+        padding: 0 !important;
+
+        overflow: hidden !important;
+
+        overscroll-behavior: none;
+
+        transform: none !important;
+
+        animation: none !important;
+
+        border-radius: 18px;
+
+        box-sizing: border-box;
+    }
+
+    /* Fixed modal structure */
+
+    #order-dialog .order-modal-content {
+
+        display: flex;
+
+        flex-direction: column;
+
+        height: 100%;
+
+        min-height: 0;
+
+        padding: 0 !important;
+
+        overflow: hidden;
+    }
+
+    /* Header stays visible */
+
+    #order-dialog .modal-heading {
+
+        flex: 0 0 auto;
+
+        align-items: flex-start;
+
+        padding: 16px;
+
+        margin: 0;
+
+        gap: 10px;
+
+        border-bottom: 1px solid #c9d3bc;
+    }
+
+    #order-dialog .modal-heading h2 {
+
+        font-size: 20px;
+
+        line-height: 1.3;
+    }
+
+    #order-dialog .modal-heading p {
+
+        font-size: 12px;
+
+        line-height: 1.5;
+    }
+
+    #order-dialog .modal-close {
+
+        width: 40px;
+
+        height: 40px;
+
+        flex-shrink: 0;
+    }
+
+    /* Divide form into scroll area and footer */
+
+    #order-dialog #order-form {
+
+        display: flex;
+
+        flex-direction: column;
+
+        flex: 1 1 auto;
+
+        min-height: 0;
+
+        min-width: 0;
+
+        margin: 0;
+
+        overflow: hidden;
+    }
+
+    /* Only the form fields and price summary scroll */
+
+    #order-dialog .order-form-grid {
+
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        align-content: start;
+
+        flex: 1 1 auto;
+
+        min-height: 0;
+
+        min-width: 0;
+
+        gap: 18px;
+
+        padding: 16px;
+
+        overflow-y: auto !important;
+
+        overflow-x: hidden;
+
+        overscroll-behavior-y: contain;
+
+        -webkit-overflow-scrolling: touch;
+
+        touch-action: pan-y;
+
+        scroll-padding: 16px;
+    }
+
+    #order-dialog .order-fields,
+    #order-dialog .price-summary {
+
+        min-width: 0;
+
+        max-width: 100%;
+    }
+
+    /* Prevent iPhone automatic input zoom */
+
+    #order-dialog input,
+    #order-dialog select,
+    #order-dialog textarea {
+
+        font-size: 16px !important;
+
+        max-width: 100%;
+    }
+
+    /* Keep date input inside the form */
+
+    #order-dialog input[type="datetime-local"] {
+
+        min-width: 0;
+
+        width: 100%;
+    }
+
+    /* Error messages remain visible */
+
+    #order-dialog #form-message {
+
+        flex: 0 0 auto;
+
+        margin: 6px 16px;
+
+        max-height: 70px;
+
+        overflow-y: auto;
+    }
+
+    #order-dialog #form-message:empty {
+
+        display: none;
+    }
+
+    /* Fixed bottom action buttons */
+
+    #order-dialog .modal-actions {
+
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr)
+                               minmax(0, 1.3fr);
+
+        flex: 0 0 auto;
+
+        gap: 10px;
+
+        margin: 0 !important;
+
+        padding: 12px 16px;
+
+        padding-bottom: calc(
+            12px + env(safe-area-inset-bottom, 0px)
+        );
+
+        background: #f3f5ea;
+
+        border-top: 1px solid #c9d3bc;
+
+        box-shadow: 0 -4px 14px #3043290d;
+    }
+
+    #order-dialog .modal-actions button {
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 44px;
+
+        padding: 10px 8px;
+
+        white-space: normal;
+
+        touch-action: manipulation;
+    }
+}
