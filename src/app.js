@@ -29,6 +29,8 @@ import ordersRoutes from './routes/orders.routes.js';
 
 import servicesRoutes from './routes/services.routes.js';
 
+import staffRoutes from './routes/staff.routes.js';
+
 // =========================================
 // APPLICATION FACTORY
 // =========================================
@@ -137,6 +139,7 @@ export function createApp({
     // =====================================
 
     app.use('/api/services', servicesRoutes);
+    app.use('/api/staff', staffRoutes);
 
     // =====================================
     // UNKNOWN API ENDPOINTS
