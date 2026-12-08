@@ -31,6 +31,8 @@ import servicesRoutes from './routes/services.routes.js';
 
 import staffRoutes from './routes/staff.routes.js';
 
+import staffDashboardRoutes from './routes/staff-dashboard.routes.js';
+
 // =========================================
 // APPLICATION FACTORY
 // =========================================
@@ -140,6 +142,7 @@ export function createApp({
 
     app.use('/api/services', servicesRoutes);
     app.use('/api/staff', staffRoutes);
+    app.use('/api/staff-operations', staffDashboardRoutes);
 
     // =====================================
     // UNKNOWN API ENDPOINTS

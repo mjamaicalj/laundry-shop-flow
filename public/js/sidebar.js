@@ -31,6 +31,31 @@
         }
 
         updateNavigation(role);
+
+        // STAFF DASHBOARD ROUTING
+
+        const overviewLink = document.querySelector(
+            '.sidebar-navigation a[href="/dashboard.html"], ' +
+            '.sidebar-navigation a[href="/staff-dashboard.html"]'
+        );
+
+        if (overviewLink && role) {
+
+            overviewLink.href = role === 'staff'
+                ? '/staff-dashboard.html'
+                : '/dashboard.html';
+        }
+
+        if (
+            role === 'staff' &&
+            window.location.pathname === '/dashboard.html'
+        ) {
+
+            window.location.replace(
+                '/staff-dashboard.html'
+            );
+        }
+
     };
 
     document.getElementById('logout-button')
