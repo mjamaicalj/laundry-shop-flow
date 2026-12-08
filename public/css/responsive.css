@@ -1,0 +1,304 @@
+/* =========================================
+   LAUNDRYSHOPFLOW
+   SHARED RESPONSIVE WORKSPACE
+   ========================================= */
+
+@media screen and (max-width: 800px) {
+
+    /* MAIN WORKSPACE */
+
+    .dashboard-main {
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        margin-left: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .dashboard-main .dashboard-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px !important;
+        box-sizing: border-box;
+    }
+
+    .dashboard-content > *,
+    .dashboard-content .dashboard-card,
+    .dashboard-content .analytics-grid > *,
+    .dashboard-content .finance-grid > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* PAGE HEADINGS */
+
+    .dashboard-main .welcome-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-main .welcome-row > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboard-main .welcome-row h1 {
+        font-size: clamp(24px, 6vw, 30px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-main .welcome-row p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .dashboard-main .welcome-row > button,
+    .dashboard-main #new-order,
+    .dashboard-main #new-service {
+        width: 100%;
+        min-height: 44px;
+        box-sizing: border-box;
+    }
+
+    /* TOPBAR */
+
+    .dashboard-main .breadcrumb {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .dashboard-main .breadcrumb strong {
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-main .card-heading,
+    .dashboard-main .analytics-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dashboard-main .card-heading > *,
+    .dashboard-main .analytics-heading > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* STATISTIC CARDS */
+
+    .dashboard-main .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .dashboard-main .stat-card {
+        min-width: 0;
+        padding: 14px;
+        box-sizing: border-box;
+    }
+
+    .dashboard-main .stat-header {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .dashboard-main .stat-card strong,
+    .dashboard-main .finance-card strong {
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-main .finance-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .dashboard-main .analytics-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    /* RESPONSIVE FILTERS */
+
+    .dashboard-main .order-filters,
+    .dashboard-main .notification-filters {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-main .order-filters > *,
+    .dashboard-main .notification-filters > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dashboard-main .order-filters > input:not([type="submit"]),
+    .dashboard-main .order-filters > select,
+    .dashboard-main .notification-filters .notification-field {
+        grid-column: 1 / -1;
+    }
+
+    .dashboard-main .order-filters input,
+    .dashboard-main .order-filters select,
+    .dashboard-main .notification-filters input,
+    .dashboard-main .notification-filters select {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 44px;
+
+        font-size: 16px;
+
+        box-sizing: border-box;
+    }
+
+    .dashboard-main .order-filters button,
+    .dashboard-main .notification-filters button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+
+        padding: 10px;
+
+        white-space: normal;
+    }
+
+    /* HORIZONTAL TABLE SCROLLING */
+
+    .dashboard-main .table-wrapper {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        overflow-x: auto !important;
+
+        overscroll-behavior-x: contain;
+
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: thin;
+        scrollbar-color: #829875 #e5ebdc;
+
+        box-sizing: border-box;
+    }
+
+    .dashboard-main .table-wrapper table {
+        width: 100%;
+        min-width: 720px;
+    }
+
+    .dashboard-main .table-wrapper .orders-table {
+        min-width: 1260px;
+    }
+
+    .dashboard-main .table-wrapper::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .dashboard-main .table-wrapper::-webkit-scrollbar-thumb {
+        background: #829875;
+        border-radius: 10px;
+    }
+
+    /* TABLE ACTION BUTTONS */
+
+    .dashboard-main .order-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .dashboard-main .order-actions button,
+    .dashboard-main .order-actions a {
+        min-height: 36px;
+        box-sizing: border-box;
+    }
+
+    /* PAGINATION */
+
+    .dashboard-main .pagination {
+        display: flex;
+        flex-direction: column;
+
+        align-items: stretch;
+        gap: 12px;
+
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-main .pagination-buttons {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .dashboard-main .pagination-buttons button {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    /* CHARTS */
+
+    .dashboard-main .sales-chart,
+    .dashboard-main .distribution-layout,
+    .dashboard-main .donut-wrapper {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dashboard-main .sales-chart svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* KEEP HIDDEN ELEMENTS HIDDEN */
+
+    .dashboard-main [hidden] {
+        display: none !important;
+    }
+}
+
+/* EXTRA SMALL MOBILE SCREENS */
+
+@media screen and (max-width: 360px) {
+
+    .dashboard-main .dashboard-content {
+        padding: 14px 10px !important;
+    }
+
+    .dashboard-main .stat-card {
+        padding: 10px;
+    }
+
+    .dashboard-main .distribution-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .dashboard-main .welcome-row h1 {
+        font-size: 23px;
+    }
+}
