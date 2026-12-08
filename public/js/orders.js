@@ -1899,3 +1899,127 @@ async function initialize() {
 }
 
 initialize();
+
+// LSF ORDER MODAL SCROLL LOCK V2
+
+(() => {
+    const dialog = document.getElementById('order-dialog');
+
+    if (!dialog) return;
+
+    const root = document.documentElement;
+    const mobile = window.matchMedia('(max-width: 800px)');
+    const viewport = window.visualViewport;
+
+    let locked = false;
+    let savedScroll = 0;
+    let savedScrollX = 0;
+
+    function updateViewport() {
+        if (!locked) return;
+
+        const height = viewport
+            ? viewport.height
+            : window.innerHeight;
+
+        const top = viewport
+            ? viewport.offsetTop
+            : 0;
+
+        root.style.setProperty(
+            '--lsf-order-height',
+            `${height}px`
+        );
+
+        root.style.setProperty(
+            '--lsf-order-top',
+            `${top}px`
+        );
+    }
+
+    function lockPage() {
+        if (locked || !mobile.matches) return;
+
+        savedScroll = window.scrollY;
+        savedScrollX = window.scrollX;
+
+        locked = true;
+
+        root.style.setProperty(
+            '--lsf-order-scroll',
+            `-${savedScroll}px`
+        );
+
+        root.classList.add('lsf-order-locked');
+
+        updateViewport();
+
+        const scrollArea = dialog.querySelector(
+            '.order-form-grid'
+        );
+
+        if (scrollArea) {
+            scrollArea.scrollTop = 0;
+        }
+    }
+
+    function unlockPage() {
+        if (!locked) return;
+
+        locked = false;
+
+        root.classList.remove('lsf-order-locked');
+
+        root.style.removeProperty('--lsf-order-scroll');
+        root.style.removeProperty('--lsf-order-height');
+        root.style.removeProperty('--lsf-order-top');
+
+        window.scrollTo({
+            left: savedScrollX,
+            top: savedScroll,
+            behavior: 'instant'
+        });
+    }
+
+    function synchronizeDialog() {
+        if (dialog.open && mobile.matches) {
+            lockPage();
+            updateViewport();
+        } else {
+            unlockPage();
+        }
+    }
+
+    const observer = new MutationObserver(
+        synchronizeDialog
+    );
+
+    observer.observe(dialog, {
+        attributes: true,
+        attributeFilter: ['open']
+    });
+
+    dialog.addEventListener('close', unlockPage);
+
+    mobile.addEventListener(
+        'change',
+        synchronizeDialog
+    );
+
+    window.addEventListener(
+        'resize',
+        updateViewport
+    );
+
+    viewport?.addEventListener(
+        'resize',
+        updateViewport
+    );
+
+    viewport?.addEventListener(
+        'scroll',
+        updateViewport
+    );
+
+    synchronizeDialog();
+})();
