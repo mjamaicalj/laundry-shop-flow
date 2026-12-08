@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>System Architecture | LaundryShopFlow</title>
+
+    <link rel="stylesheet" href="architecture.css">
+
+    <script src="architecture.js" defer></script>
+</head>
+
+<body>
+
+    <main class="architecture-container">
+
+        <header class="page-header">
+
+            <div class="header-navigation">
+                <a href="/">LaundryShopFlow</a>
+
+                <button id="theme-toggle" type="button">
+                    Switch Theme
+                </button>
+            </div>
+
+            <div class="header-content">
+
+                <span class="eyebrow">
+                    ELEC3 NODE.JS CASE STUDY | CS-20
+                </span>
+
+                <span class="draft-label">DRAFT</span>
+
+                <h1>System Architecture</h1>
+
+                <p>
+                    LaundryShopFlow is a web-based laundry shop
+                    order tracking system designed to manage
+                    customer accounts, laundry transactions,
+                    processing stages, claim verification,
+                    notifications and payment records.
+                </p>
+
+                <p class="draft-note">
+                    Preliminary architecture. Components and
+                    integration statuses are subject to final
+                    system verification.
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- STATUS LEGEND -->
+
+        <section class="legend">
+
+            <div>
+                <span class="status live">Live</span>
+                <small>Implemented and running</small>
+            </div>
+
+            <div>
+                <span class="status inactive">Inactive</span>
+                <small>Configured but not active</small>
+            </div>
+
+            <div>
+                <span class="status simulated">Simulated</span>
+                <small>Test-mode implementation</small>
+            </div>
+
+            <div>
+                <span class="status planned">Planned</span>
+                <small>Pending implementation or integration</small>
+            </div>
+
+        </section>
+
+        <!-- LAYERED ARCHITECTURE -->
+
+        <section class="section-heading">
+            <span class="eyebrow">01 / SYSTEM STRUCTURE</span>
+            <h2>Layered Architecture</h2>
+            <p>
+                System components and their communication paths.
+            </p>
+        </section>
+
+        <!-- USER LAYER -->
+
+        <section class="layer">
+
+            <div class="layer-heading">
+                <span class="layer-number">01</span>
+                <h3>Users</h3>
+            </div>
+
+            <div class="component-grid">
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Owner</h4>
+                    <p>
+                        Business analytics, laundry orders,
+                        service pricing, staff accounts,
+                        claim lookup and notifications.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Staff</h4>
+                    <p>
+                        Operational dashboard, order intake,
+                        laundry processing and pickup monitoring.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status planned">Completion Pending</span>
+                    <h4>Customer</h4>
+                    <p>
+                        Existing account access and order tracking.
+                        Dedicated payment and customer workflows
+                        remain under development.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <div class="connector">
+            <span>HTTPS / Browser Requests</span>
+        </div>
+
+        <!-- HOSTING LAYER -->
+
+        <section class="layer">
+
+            <div class="layer-heading">
+                <span class="layer-number">02</span>
+                <h3>Hosting and Delivery</h3>
+            </div>
+
+            <div class="component-grid">
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Render</h4>
+                    <p>
+                        Cloud hosting for the Node.js application
+                        and static frontend assets.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>HTTPS</h4>
+                    <p>
+                        Encrypted communication between
+                        the browser and deployed application.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Public Web Application</h4>
+                    <p>
+                        Browser-based access through the
+                        LaundryShopFlow live URL.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <div class="connector">
+            <span>HTML / CSS / JavaScript</span>
+        </div>
+
+        <!-- FRONTEND LAYER -->
+
+        <section class="layer">
+
+            <div class="layer-heading">
+                <span class="layer-number">03</span>
+                <h3>Frontend Layer</h3>
+            </div>
+
+            <div class="component-grid">
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>HTML</h4>
+                    <p>
+                        Landing page, account forms, dashboards,
+                        management pages and claim interfaces.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>CSS</h4>
+                    <p>
+                        Deep Matcha interface, responsive layouts,
+                        shared sidebar and modal styling.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>JavaScript</h4>
+                    <p>
+                        Dynamic rendering, form validation,
+                        event listeners and asynchronous
+                        Fetch API requests.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <div class="connector">
+            <span>REST API / HTTPS / JSON</span>
+        </div>
+
+        <!-- BACKEND LAYER -->
+
+        <section class="layer">
+
+            <div class="layer-heading">
+                <span class="layer-number">04</span>
+                <h3>Backend Layer</h3>
+            </div>
+
+            <div class="component-grid">
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Node.js 22</h4>
+                    <p>
+                        JavaScript runtime for server-side
+                        operations and asynchronous processing.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Express.js</h4>
+                    <p>
+                        HTTP request handling, routing,
+                        static files and JSON responses.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Middleware</h4>
+                    <p>
+                        Authentication, role authorization,
+                        session handling, Helmet and
+                        centralized error handling.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Routes and Controllers</h4>
+                    <p>
+                        Resource-based REST endpoints and
+                        authentication request processing.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+                    <h4>Service Modules</h4>
+                    <p>
+                        Account management, order processing,
+                        pricing, analytics, staff operations
+                        and email notifications.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status planned">Planned</span>
+                    <h4>Payment Integration</h4>
+                    <p>
+                        Payment checkout, transaction verification
+                        and payment status synchronization.
+                        Final integration pending.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="branch-connectors">
+
+                <div>
+                    PostgreSQL Driver / SQL over TLS
+                </div>
+
+                <div>
+                    Outbound HTTPS / External APIs
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DATA AND EXTERNAL SERVICES -->
+
+        <div class="integration-grid">
+
+            <section class="layer">
+
+                <div class="layer-heading">
+                    <span class="layer-number">05</span>
+                    <h3>Data Layer</h3>
+                </div>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+
+                    <h4>Neon PostgreSQL</h4>
+
+                    <p>
+                        Persistent relational database accessed
+                        through parameterized SQL queries.
+                    </p>
+
+                    <div class="table-list">
+                        <code>users</code>
+                        <code>services</code>
+                        <code>orders</code>
+                        <code>order_status_history</code>
+                        <code>payments</code>
+                        <code>email_notifications</code>
+                        <code>user_sessions</code>
+                    </div>
+                </article>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+
+                    <h4>Data Integrity</h4>
+
+                    <p>
+                        Primary keys, foreign keys,
+                        unique constraints, password hashes
+                        and database transactions.
+                    </p>
+                </article>
+
+            </section>
+
+            <section class="layer">
+
+                <div class="layer-heading">
+                    <span class="layer-number">06</span>
+                    <h3>External Services</h3>
+                </div>
+
+                <article class="component">
+                    <span class="status live">Live</span>
+
+                    <h4>goQR API</h4>
+
+                    <p>
+                        Generates QR codes for laundry
+                        claim stubs using claim numbers.
+                        Final deployed workflow retest pending.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status simulated">Simulated</span>
+
+                    <h4>Resend Email API</h4>
+
+                    <p>
+                        Sends ready-for-pickup notifications
+                        using the configured test recipient.
+                        Notification history is stored
+                        in PostgreSQL.
+                    </p>
+                </article>
+
+                <article class="component">
+                    <span class="status planned">Planned</span>
+
+                    <h4>Xendit GCash</h4>
+
+                    <p>
+                        Planned sandbox payment integration
+                        using hosted checkout and verified
+                        payment notifications.
+                        No real-money transactions.
+                    </p>
+                </article>
+
+            </section>
+
+        </div>
+
+        <!-- DEPLOYMENT PIPELINE -->
+
+        <section class="section-heading">
+            <span class="eyebrow">02 / DEVELOPMENT</span>
+            <h2>Build and Deployment Pipeline</h2>
+        </section>
+
+        <section class="pipeline">
+
+            <article class="pipeline-step">
+                <span class="status live">Live</span>
+                <h4>Local Development</h4>
+                <p>VS Code, Node.js and PowerShell</p>
+                <code>npm run dev</code>
+            </article>
+
+            <article class="pipeline-step">
+                <span class="status live">Live</span>
+                <h4>GitHub Repository</h4>
+                <p>Feature branches and version control</p>
+                <code>git push</code>
+            </article>
+
+            <article class="pipeline-step">
+                <span class="status live">Live</span>
+                <h4>Render Deployment</h4>
+                <p>Install dependencies and start server</p>
+                <code>npm start</code>
+            </article>
+
+            <article class="pipeline-step">
+                <span class="status live">Live</span>
+                <h4>Live Application</h4>
+                <p>HTTPS access with hosted Neon database</p>
+                <a href="https://laundry-shop-flow.onrender.com/">
+                    Open application
+                </a>
+            </article>
+
+        </section>
+
+        <p class="section-note">
+            Current deployment uses feature/backend-setup.
+            Final reviewed integration and deployment from
+            the main branch remain pending.
+        </p>
+
+        <!-- RUNTIME FLOWS -->
+
+        <section class="section-heading">
+            <span class="eyebrow">03 / SYSTEM PROCESSES</span>
+            <h2>Key Runtime Workflows</h2>
+        </section>
+
+        <div class="workflow-grid">
+
+            <article class="workflow">
+
+                <h3>01. User Authentication</h3>
+
+                <ol>
+                    <li>User enters login credentials.</li>
+                    <li>Frontend sends a POST request to the authentication API.</li>
+                    <li>Backend validates credentials and retrieves the account.</li>
+                    <li>Stored password hash is verified using bcrypt.</li>
+                    <li>An authenticated session is created.</li>
+                    <li>User is directed to the appropriate workspace.</li>
+                </ol>
+
+            </article>
+
+            <article class="workflow">
+
+                <h3>02. Laundry Order Processing</h3>
+
+                <ol>
+                    <li>Owner or Staff enters customer and laundry information.</li>
+                    <li>Frontend sends the order to the REST API.</li>
+                    <li>Backend validates inputs and calculates the price.</li>
+                    <li>Order and claim number are saved in PostgreSQL.</li>
+                    <li>Staff updates each laundry processing stage.</li>
+                    <li>Status changes are recorded in order history.</li>
+                </ol>
+
+            </article>
+
+            <article class="workflow">
+
+                <h3>03. Ready-for-Pickup Notification</h3>
+
+                <ol>
+                    <li>Staff changes an order status to Ready.</li>
+                    <li>Backend records the status and ready timestamp.</li>
+                    <li>Notification service checks the order and email configuration.</li>
+                    <li>Resend receives the test email request.</li>
+                    <li>Provider response is recorded in notification history.</li>
+                    <li>Owner can review the notification result.</li>
+                </ol>
+
+            </article>
+
+            <article class="workflow">
+
+                <span class="status planned">Planned</span>
+
+                <h3>04. Sandbox Payment Workflow</h3>
+
+                <ol>
+                    <li>Customer selects the outstanding order.</li>
+                    <li>Server obtains the payable amount from the database.</li>
+                    <li>Payment provider creates a test checkout.</li>
+                    <li>Customer completes a sandbox transaction.</li>
+                    <li>Backend verifies the provider notification.</li>
+                    <li>Payment status and reference are recorded.</li>
+                </ol>
+
+            </article>
+
+        </div>
+
+        <!-- DATABASE ERD -->
+
+        <section class="section-heading">
+            <span class="eyebrow">04 / DATABASE DESIGN</span>
+            <h2>Entity-Relationship Diagram</h2>
+        </section>
+
+        <section class="erd-section">
+
+            <div class="erd-heading">
+                <h3>Database Structure</h3>
+                <span class="draft-label">DRAFT</span>
+            </div>
+
+            <div class="erd-image-container">
+
+                <a href="laundryshopflow-erd-draft.png"
+                   target="_blank"
+                   rel="noopener">
+
+                    <img src="laundryshopflow-erd-draft.png"
+                         alt="Draft LaundryShopFlow database entity relationship diagram"
+                         loading="lazy">
+
+                </a>
+
+            </div>
+
+            <p class="section-note">
+                Select the diagram to view its full resolution.
+                The final ERD will reflect all completed
+                database changes.
+            </p>
+
+        </section>
+
+        <!-- PENDING IMPLEMENTATION -->
+
+        <section class="section-heading">
+            <span class="eyebrow">05 / DEVELOPMENT STATUS</span>
+            <h2>Pending Implementation</h2>
+        </section>
+
+        <section class="pending-section">
+
+            <ul>
+                <li>Complete Customer Portal workflows.</li>
+                <li>Cash and sandbox payment integration.</li>
+                <li>Payment verification before laundry release.</li>
+                <li>Final database schema and ERD verification.</li>
+                <li>AI Slop and engineered system comparison.</li>
+                <li>Final automated and end-to-end testing.</li>
+                <li>Reviewed integration of member contributions.</li>
+            </ul>
+
+            <p>
+                This draft must be updated once the remaining
+                system modules have been completed and verified.
+            </p>
+
+        </section>
+
+        <footer>
+            LaundryShopFlow | ELEC3 Node.js Case Study
+            <br>
+            Pangasinan State University | SY 2026-2027
+        </footer>
+
+    </main>
+
+</body>
+</html>
