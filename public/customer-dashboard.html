@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Customer Portal | LaundryShopFlow</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/orders.css">
+    <link rel="stylesheet" href="/css/services.css">
+    <link rel="stylesheet" href="/css/responsive.css?v=1">
+    <link rel="stylesheet" href="/css/staff-dashboard.css">
+    <link rel="stylesheet" href="/css/customer-dashboard.css">
+
+    <script src="/js/customer-dashboard.js" defer></script>
+</head>
+
+<body class="dashboard-body orders-body services-body">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon" aria-hidden="true">
+                <span></span>
+            </span>
+
+            <div>
+                <strong>LaundryShopFlow</strong>
+                <small>Your everyday fresh.</small>
+            </div>
+        </div>
+
+        <div class="workspace-label">
+            CUSTOMER WORKSPACE
+        </div>
+
+        <nav class="sidebar-navigation"
+             aria-label="Customer navigation">
+
+            <a href="/customer-dashboard.html"
+               class="sidebar-link active"
+               aria-current="page">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="2"/>
+                    <rect x="14" y="3" width="7" height="7" rx="2"/>
+                    <rect x="3" y="14" width="7" height="7" rx="2"/>
+                    <rect x="14" y="14" width="7" height="7" rx="2"/>
+                </svg>
+
+                Overview
+            </a>
+
+            <a href="#my-orders" class="sidebar-link">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M8 8h8M8 12h8M8 16h5"/>
+                </svg>
+
+                My Orders
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-account">
+
+                <div class="avatar" id="user-avatar">--</div>
+
+                <div class="sidebar-account-info">
+                    <strong id="sidebar-name">Loading...</strong>
+                    <small>Customer</small>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="sidebar-logout"
+                    id="logout-button">
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <script src="/js/sidebar.js?v=customer-v1"></script>
+
+    <main class="dashboard-main" id="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="breadcrumb">
+
+                <button type="button"
+                        id="menu-toggle"
+                        class="menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <span>Customer</span>
+                <span>/</span>
+                <strong>Overview</strong>
+
+            </div>
+
+            <div class="date-label" id="current-date"></div>
+
+        </header>
+
+        <section class="dashboard-content customer-dashboard">
+
+            <div class="welcome-row">
+
+                <div>
+                    <span class="eyebrow">YOUR LAUNDRY SPACE</span>
+
+                    <h1 id="customer-welcome">Welcome back!</h1>
+
+                    <p>
+                        Track your laundry and check when
+                        your orders are ready for pickup.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="order-secondary"
+                        id="refresh-dashboard">
+                    Refresh Dashboard
+                </button>
+
+            </div>
+
+            <p id="customer-message"
+               class="order-message"
+               role="status"
+               aria-live="polite">
+                Loading your laundry records...
+            </p>
+
+            <div id="customer-content" hidden>
+
+                <!-- SUMMARY CARDS -->
+
+                <div class="customer-stats">
+
+                    <article class="operation-stat">
+                        <span>Total Orders</span>
+                        <strong id="total-orders">0</strong>
+                        <small>All your laundry orders</small>
+                    </article>
+
+                    <article class="operation-stat">
+                        <span>In Progress</span>
+                        <strong id="progress-orders">0</strong>
+                        <small>Currently being processed</small>
+                    </article>
+
+                    <article class="operation-stat">
+                        <span>Ready for Pickup</span>
+                        <strong id="ready-orders">0</strong>
+                        <small>Available for collection</small>
+                    </article>
+
+                    <article class="operation-stat">
+                        <span>Claimed</span>
+                        <strong id="claimed-orders">0</strong>
+                        <small>Completed collections</small>
+                    </article>
+
+                </div>
+
+                <!-- LAUNDRY TRACKING -->
+
+                <section class="dashboard-card customer-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Laundry Progress</h2>
+                            <p>Select an order to track its status.</p>
+                        </div>
+                    </div>
+
+                    <label for="tracking-order">
+                        Select laundry order
+                    </label>
+
+                    <select id="tracking-order"></select>
+
+                    <div id="tracking-content" hidden>
+
+                        <div class="tracking-information">
+                            <strong id="tracking-claim"></strong>
+                            <span id="tracking-status"></span>
+                        </div>
+
+                        <ol id="tracking-stages"
+                            class="tracking-stages">
+                        </ol>
+
+                        <p id="tracking-pickup"></p>
+
+                        <a id="tracking-stub"
+                           class="customer-primary">
+                            View Claim Stub
+                        </a>
+
+                    </div>
+
+                    <p id="tracking-empty" hidden>
+                        No laundry orders available yet.
+                    </p>
+
+                </section>
+
+                <!-- MY ORDERS -->
+
+                <section class="dashboard-card customer-card"
+                         id="my-orders">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>My Laundry Orders</h2>
+                            <p>View your personal laundry records.</p>
+                        </div>
+                    </div>
+
+                    <div class="customer-filters">
+
+                        <div>
+                            <label for="order-search">
+                                Search claim number
+                            </label>
+
+                            <input type="search"
+                                   id="order-search"
+                                   placeholder="Enter claim number">
+                        </div>
+
+                        <div>
+                            <label for="order-filter">
+                                Laundry status
+                            </label>
+
+                            <select id="order-filter">
+                                <option value="">All statuses</option>
+                                <option value="received">Received</option>
+                                <option value="washing">Washing</option>
+                                <option value="drying">Drying</option>
+                                <option value="folding">Folding</option>
+                                <option value="ready">Ready</option>
+                                <option value="claimed">Claimed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper"
+                         role="region"
+                         aria-label="My laundry orders"
+                         tabindex="0">
+
+                        <table class="services-table customer-table">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Claim Number</th>
+                                    <th scope="col">Service</th>
+                                    <th scope="col">Weight</th>
+                                    <th scope="col">Total Price</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="customer-orders-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="order-count"></p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            LaundryShopFlow &middot; Customer Portal
+        </footer>
+
+    </main>
+
+</body>
+</html>

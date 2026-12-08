@@ -1,3 +1,4 @@
+
 (() => {
     const storageKey = 'lsf_workspace_role';
 
@@ -9,9 +10,17 @@
         'staff-navigation': ['owner']
     };
 
-    function updateNavigation(role) {
+    const dashboardRoutes = {
+        owner: '/dashboard.html',
+        staff: '/staff-dashboard.html',
+        customer: '/customer-dashboard.html'
+    };
 
-        // ROLE-BASED NAVIGATION BY URL
+    // =========================================
+    // ROLE-BASED NAVIGATION
+    // =========================================
+
+    function updateNavigation(role) {
 
         const pagePermissions = {
             '/services.html': ['owner'],
@@ -23,26 +32,36 @@
 
         document.querySelectorAll('.sidebar-navigation a[href]')
             .forEach(link => {
+
                 const path = new URL(link.href).pathname;
                 const roles = pagePermissions[path];
 
                 if (roles) {
                     link.hidden = !roles.includes(role);
                 }
+
             });
 
-        Object.entries(navigationRules).forEach(([id, roles]) => {
-            const element = document.getElementById(id);
+        Object.entries(navigationRules)
+            .forEach(([id, roles]) => {
 
-            if (element) {
-                element.hidden = !roles.includes(role);
-            }
-        });
+                const element = document.getElementById(id);
+
+                if (element) {
+                    element.hidden = !roles.includes(role);
+                }
+
+            });
     }
 
     updateNavigation(sessionStorage.getItem(storageKey));
 
+    // =========================================
+    // SYNCHRONIZE AUTHENTICATED USER NAVIGATION
+    // =========================================
+
     window.syncWorkspaceNavigation = function (user) {
+
         const role = user?.role;
 
         if (role) {
@@ -53,50 +72,76 @@
 
         updateNavigation(role);
 
-        // STAFF DASHBOARD ROUTING
+        // =====================================
+        // AUTOMATIC DASHBOARD ROUTING
+        // =====================================
+
+        const destination = dashboardRoutes[role];
 
         const overviewLink = document.querySelector(
             '.sidebar-navigation a[href="/dashboard.html"], ' +
-            '.sidebar-navigation a[href="/staff-dashboard.html"]'
+            '.sidebar-navigation a[href="/staff-dashboard.html"], ' +
+            '.sidebar-navigation a[href="/customer-dashboard.html"]'
         );
 
-        if (overviewLink && role) {
-
-            overviewLink.href = role === 'staff'
-                ? '/staff-dashboard.html'
-                : '/dashboard.html';
+        if (overviewLink && destination) {
+            overviewLink.href = destination;
         }
 
-        if (
-            role === 'staff' &&
-            window.location.pathname === '/dashboard.html'
-        ) {
+        // Redirect to the appropriate dashboard
+        // based on the authenticated user's role.
 
-            window.location.replace(
-                '/staff-dashboard.html'
-            );
+        if (
+            destination &&
+            window.location.pathname === '/dashboard.html' &&
+            window.location.pathname !== destination
+        ) {
+            window.location.replace(destination);
         }
 
     };
 
+    // =========================================
+    // CLEAR ROLE ON LOGOUT
+    // =========================================
+
     document.getElementById('logout-button')
         ?.addEventListener('click', () => {
+
             sessionStorage.removeItem(storageKey);
+
         });
 
+    // =========================================
+    // RESPONSIVE MOBILE SIDEBAR
+    // =========================================
+
     function initializeMobileSidebar() {
-        const sidebar = document.querySelector('#sidebar, aside.sidebar');
-        const toggle = document.getElementById('menu-toggle');
-        const main = document.querySelector('#dashboard-main, main');
+
+        const sidebar = document.querySelector(
+            '#sidebar, aside.sidebar'
+        );
+
+        const toggle = document.getElementById(
+            'menu-toggle'
+        );
+
+        const main = document.querySelector(
+            '#dashboard-main, main'
+        );
+
         const root = document.documentElement;
 
         if (!sidebar || !toggle) return;
 
         sidebar.id = 'sidebar';
 
-        const mobile = window.matchMedia('(max-width: 800px)');
+        const mobile = window.matchMedia(
+            '(max-width: 800px)'
+        );
 
         let opened = false;
+
         let savedScroll = 0;
 
         root.classList.add('lsf-mobile-nav');
@@ -104,46 +149,85 @@
         toggle.innerHTML = `
             <svg viewBox="0 0 24 24"
                 width="22" height="22"
-                fill="none" stroke="currentColor"
+                fill="none"
+                stroke="currentColor"
                 stroke-width="1.8"
                 stroke-linecap="round"
                 aria-hidden="true">
+
                 <path d="M4 6h16M4 12h16M4 18h16"/>
+
             </svg>
         `;
 
-        toggle.setAttribute('aria-controls', 'sidebar');
-        toggle.setAttribute('aria-label', 'Open navigation');
+        toggle.setAttribute(
+            'aria-controls',
+            'sidebar'
+        );
+
+        toggle.setAttribute(
+            'aria-label',
+            'Open navigation'
+        );
+
+        // =====================================
+        // MOBILE SIDEBAR BACKDROP
+        // =====================================
 
         const backdrop = document.createElement('div');
+
         backdrop.className = 'mobile-sidebar-backdrop';
+
         backdrop.hidden = true;
-        backdrop.setAttribute('aria-hidden', 'true');
+
+        backdrop.setAttribute(
+            'aria-hidden',
+            'true'
+        );
 
         document.body.appendChild(backdrop);
 
+        // =====================================
+        // MOBILE SIDEBAR CLOSE BUTTON
+        // =====================================
+
         const closeButton = document.createElement('button');
+
         closeButton.type = 'button';
+
         closeButton.className = 'mobile-sidebar-close';
-        closeButton.setAttribute('aria-label', 'Close navigation');
+
+        closeButton.setAttribute(
+            'aria-label',
+            'Close navigation'
+        );
 
         closeButton.innerHTML = `
             <svg viewBox="0 0 24 24"
                 width="22" height="22"
-                fill="none" stroke="currentColor"
+                fill="none"
+                stroke="currentColor"
                 stroke-width="1.8"
                 stroke-linecap="round"
                 aria-hidden="true">
+
                 <path d="M6 6l12 12M18 6L6 18"/>
+
             </svg>
         `;
 
         sidebar.prepend(closeButton);
 
+        // =====================================
+        // OPEN MOBILE SIDEBAR
+        // =====================================
+
         function openSidebar() {
+
             if (opened || !mobile.matches) return;
 
             savedScroll = window.scrollY;
+
             opened = true;
 
             root.style.setProperty(
@@ -152,30 +236,50 @@
             );
 
             root.classList.add('lsf-drawer-open');
+
             sidebar.classList.add('lsf-drawer-visible');
 
             sidebar.inert = false;
+
             sidebar.removeAttribute('aria-hidden');
 
             backdrop.hidden = false;
 
-            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute(
+                'aria-expanded',
+                'true'
+            );
 
-            closeButton.focus({ preventScroll: true });
+            closeButton.focus({
+                preventScroll: true
+            });
 
             if (main && !main.contains(sidebar)) {
                 main.inert = true;
             }
+
         }
 
+        // =====================================
+        // CLOSE MOBILE SIDEBAR
+        // =====================================
+
         function closeSidebar() {
+
             const wasOpen = opened;
+
             opened = false;
 
-            if (main) main.inert = false;
+            if (main) {
+                main.inert = false;
+            }
 
             if (wasOpen && mobile.matches) {
-                toggle.focus({ preventScroll: true });
+
+                toggle.focus({
+                    preventScroll: true
+                });
+
             }
 
             sidebar.classList.remove(
@@ -187,60 +291,116 @@
             backdrop.hidden = true;
 
             root.classList.remove('lsf-drawer-open');
-            root.style.removeProperty('--lsf-scroll-position');
 
-            toggle.setAttribute('aria-expanded', 'false');
+            root.style.removeProperty(
+                '--lsf-scroll-position'
+            );
+
+            toggle.setAttribute(
+                'aria-expanded',
+                'false'
+            );
 
             sidebar.inert = mobile.matches;
 
             if (mobile.matches) {
-                sidebar.setAttribute('aria-hidden', 'true');
+
+                sidebar.setAttribute(
+                    'aria-hidden',
+                    'true'
+                );
+
             } else {
-                sidebar.removeAttribute('aria-hidden');
+
+                sidebar.removeAttribute(
+                    'aria-hidden'
+                );
+
             }
 
             if (wasOpen) {
-                window.scrollTo(0, savedScroll);
+
+                window.scrollTo(
+                    0,
+                    savedScroll
+                );
+
             }
+
         }
 
+        // =====================================
+        // MOBILE MENU TOGGLE
+        // =====================================
+
         document.addEventListener('click', event => {
+
             if (
                 mobile.matches &&
                 event.target instanceof Element &&
                 event.target.closest('#menu-toggle')
             ) {
+
                 event.preventDefault();
+
                 event.stopImmediatePropagation();
 
-                opened ? closeSidebar() : openSidebar();
+                opened
+                    ? closeSidebar()
+                    : openSidebar();
+
             }
+
         }, true);
 
-        closeButton.addEventListener('click', closeSidebar);
+        closeButton.addEventListener(
+            'click',
+            closeSidebar
+        );
 
-        backdrop.addEventListener('click', closeSidebar);
+        backdrop.addEventListener(
+            'click',
+            closeSidebar
+        );
+
+        // =====================================
+        // CLOSE WHEN NAVIGATION LINK IS CLICKED
+        // =====================================
 
         sidebar.addEventListener('click', event => {
+
             if (
                 opened &&
                 event.target instanceof Element &&
                 event.target.closest('a[href]')
             ) {
+
                 closeSidebar();
+
             }
+
         });
 
+        // =====================================
+        // KEYBOARD ACCESSIBILITY
+        // =====================================
+
         document.addEventListener('keydown', event => {
+
             if (!opened) return;
 
             if (event.key === 'Escape') {
+
                 event.preventDefault();
+
                 event.stopImmediatePropagation();
+
                 closeSidebar();
+
             }
 
             if (event.key === 'Tab') {
+
                 const elements = Array.from(
                     sidebar.querySelectorAll(
                         'a[href], button:not([disabled])'
@@ -250,34 +410,70 @@
                 );
 
                 const first = elements[0];
+
                 const last = elements[elements.length - 1];
 
-                if (event.shiftKey && document.activeElement === first) {
+                if (
+                    event.shiftKey &&
+                    document.activeElement === first
+                ) {
+
                     event.preventDefault();
+
                     last?.focus();
-                } else if (!event.shiftKey && document.activeElement === last) {
+
+                } else if (
+                    !event.shiftKey &&
+                    document.activeElement === last
+                ) {
+
                     event.preventDefault();
+
                     first?.focus();
+
                 }
+
             }
+
         }, true);
 
-        mobile.addEventListener('change', closeSidebar);
+        // =====================================
+        // RESPONSIVE SCREEN CHANGES
+        // =====================================
+
+        mobile.addEventListener(
+            'change',
+            closeSidebar
+        );
 
         window.addEventListener('pageshow', event => {
-            if (event.persisted) closeSidebar();
+
+            if (event.persisted) {
+                closeSidebar();
+            }
+
         });
 
         closeSidebar();
+
     }
 
+    // =========================================
+    // INITIALIZE SIDEBAR
+    // =========================================
+
     if (document.readyState === 'loading') {
+
         document.addEventListener(
             'DOMContentLoaded',
             initializeMobileSidebar,
             { once: true }
         );
+
     } else {
+
         initializeMobileSidebar();
+
     }
+
 })();
