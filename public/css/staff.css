@@ -1,0 +1,161 @@
+/* =========================================
+   STAFF MANAGEMENT
+   DEEP MATCHA EDITION
+========================================= */
+
+.staff-table {
+    min-width: 880px;
+}
+
+.staff-table td:nth-child(2) {
+    min-width: 200px;
+    overflow-wrap: anywhere;
+}
+
+.staff-table td:nth-child(3) {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.staff-table td:last-child {
+    min-width: 210px;
+}
+
+.staff-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.staff-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.staff-actions svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.staff-deactivate {
+    color: #8b5044 !important;
+    border-color: #d8b9ad !important;
+    background: linear-gradient(
+        145deg,
+        #fff9f4,
+        #ead8ce
+    ) !important;
+}
+
+.staff-role-note {
+    display: grid;
+    gap: 7px;
+
+    margin-top: 18px;
+    padding: 15px;
+
+    border: 1px solid #c6d3ba;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        #f9fbf4,
+        #dce5cd
+    );
+
+    color: #405532;
+}
+
+.staff-role-note strong {
+    font-size: 13px;
+}
+
+.staff-role-note small {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.staff-password-wrap {
+    position: relative;
+}
+
+.staff-password-wrap input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 48px !important;
+}
+
+.staff-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #405532;
+    cursor: pointer;
+}
+
+.staff-password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+.staff-password-toggle:hover {
+    background: #dce5cd;
+}
+
+.staff-password-toggle:focus-visible {
+    outline: 2px solid #405532;
+}
+
+#staff-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#staff-navigation svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+
+    .staff-table {
+        min-width: 880px;
+    }
+
+    #staff-dialog input {
+        font-size: 16px;
+    }
+
+    .staff-role-note {
+        padding: 12px;
+    }
+
+    .staff-actions button {
+        min-height: 40px;
+    }
+}

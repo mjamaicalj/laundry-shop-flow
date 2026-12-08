@@ -1475,3 +1475,27 @@
         transition: none;
     }
 }
+
+/* STAFF MANAGEMENT NAVIGATION */
+
+.sidebar-navigation #staff-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 46px;
+    padding: 12px 16px;
+
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.sidebar-navigation #staff-navigation svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-navigation #staff-navigation[hidden] {
+    display: none !important;
+}

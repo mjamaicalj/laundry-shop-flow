@@ -5,7 +5,8 @@
         'services-navigation': ['owner'],
         'claim-lookup-navigation': ['owner', 'staff'],
         'unclaimed-navigation': ['owner', 'staff'],
-        'notifications-navigation': ['owner']
+        'notifications-navigation': ['owner'],
+        'staff-navigation': ['owner']
     };
 
     function updateNavigation(role) {
