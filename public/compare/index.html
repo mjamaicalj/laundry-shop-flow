@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Comparison | LaundryShopFlow</title>
+
+    <link rel="stylesheet"
+          href="/architecture/architecture.css">
+
+    <link rel="stylesheet" href="compare.css">
+
+    <script src="/architecture/architecture.js" defer></script>
+</head>
+
+<body>
+
+<main class="architecture-container">
+
+    <header class="page-header">
+
+        <div class="header-navigation">
+            <a href="/">LaundryShopFlow</a>
+
+            <a href="/architecture/">
+                Architecture
+            </a>
+
+            <button id="theme-toggle" type="button">
+                Switch Theme
+            </button>
+        </div>
+
+        <div class="header-content">
+
+            <span class="eyebrow">
+                ELEC3 NODE.JS CASE STUDY | CS-20
+            </span>
+
+            <span class="draft-label">DRAFT</span>
+
+            <h1>From AI Output to Engineered System</h1>
+
+            <p>
+                A documented comparison between the original
+                unreviewed AI-generated laundry dashboard and
+                the reviewed, developed and tested
+                LaundryShopFlow system.
+            </p>
+
+        </div>
+
+    </header>
+
+    <!-- TEST SUMMARY -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">01 / TEST EVIDENCE</span>
+
+        <h2>Comparative Test Results</h2>
+
+        <p>Automatic laundry price calculation.</p>
+
+    </section>
+
+    <div class="result-grid">
+
+        <article class="comparison-result">
+
+            <span class="before-label">ORIGINAL AI SLOP</span>
+
+            <strong>10/11</strong>
+
+            <div class="result-track">
+                <div class="before-progress"></div>
+            </div>
+
+            <h3>90.91% Passing</h3>
+
+            <p>10 passed, 1 failed.</p>
+
+        </article>
+
+        <article class="comparison-result">
+
+            <span class="after-label">ENGINEERED SYSTEM</span>
+
+            <strong>11/11</strong>
+
+            <div class="result-track">
+                <div class="after-progress"></div>
+            </div>
+
+            <h3>100% Passing</h3>
+
+            <p>11 passed, 0 failed.</p>
+
+        </article>
+
+    </div>
+
+    <p class="section-note">
+        Results apply to the 11 comparative calculator
+        cases, not the entire system test suite.
+    </p>
+
+    <!-- ORIGINAL PROMPT -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">02 / AI BASELINE</span>
+
+        <h2>Original AI Prompt</h2>
+
+    </section>
+
+    <article class="workflow">
+
+        <blockquote>
+            Gumawa ng laundry shop order management
+            dashboard gamit ang HTML, CSS, at JavaScript
+            na may laundry order form at automatic
+            price calculator.
+        </blockquote>
+
+        <p>
+            The original generated version was preserved
+            without modification in the ai-slop directory.
+            Only screenshots are presented on this page.
+        </p>
+
+    </article>
+
+    <!-- DESKTOP COMPARISON -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">03 / DESKTOP UI</span>
+
+        <h2>Desktop Interface Comparison</h2>
+
+        <p>Target viewport: 1366 x 768 pixels.</p>
+
+    </section>
+
+    <div class="comparison-grid">
+
+        <article class="comparison-panel">
+
+            <span class="before-label">BEFORE</span>
+
+            <h3>AI-Generated Dashboard</h3>
+
+            <a href="images/ai-desktop-full.png"
+               target="_blank" rel="noopener">
+
+                <img src="images/ai-desktop.png"
+                     alt="Original AI-generated desktop dashboard"
+                     loading="lazy">
+
+            </a>
+
+            <p>
+                Browser-based order management with
+                local storage and predefined service rates.
+            </p>
+
+        </article>
+
+        <article class="comparison-panel">
+
+            <span class="after-label">AFTER</span>
+
+            <h3>Engineered LaundryShopFlow</h3>
+
+            <a href="images/engineered-desktop-full.png"
+               target="_blank" rel="noopener">
+
+                <img src="images/engineered-desktop.png"
+                     alt="Engineered desktop laundry orders interface"
+                     loading="lazy">
+
+            </a>
+
+            <p>
+                Role-based workspace with persistent
+                database records and server-side validation.
+            </p>
+
+        </article>
+
+    </div>
+
+    <!-- MOBILE COMPARISON -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">04 / MOBILE UI</span>
+
+        <h2>Mobile Interface Comparison</h2>
+
+        <p>Target viewport: 390 x 844 pixels.</p>
+
+    </section>
+
+    <div class="comparison-grid mobile-comparison">
+
+        <article class="comparison-panel">
+
+            <span class="before-label">BEFORE</span>
+
+            <h3>AI Slop Mobile</h3>
+
+            <a href="images/ai-mobile-full.png"
+               target="_blank" rel="noopener">
+
+                <img src="images/ai-mobile.png"
+                     alt="Original AI-generated mobile interface"
+                     loading="lazy">
+
+            </a>
+
+        </article>
+
+        <article class="comparison-panel">
+
+            <span class="after-label">AFTER</span>
+
+            <h3>Engineered Mobile</h3>
+
+            <a href="images/engineered-mobile-full.png"
+               target="_blank" rel="noopener">
+
+                <img src="images/engineered-mobile.png"
+                     alt="Engineered mobile laundry orders interface"
+                     loading="lazy">
+
+            </a>
+
+        </article>
+
+    </div>
+
+    <!-- FEATURE COMPARISON -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">05 / BUSINESS LOGIC</span>
+
+        <h2>Automatic Price Calculation</h2>
+
+    </section>
+
+    <div class="comparison-grid">
+
+        <article class="comparison-panel">
+
+            <span class="before-label">BEFORE</span>
+
+            <h3>Browser-Based Calculation</h3>
+
+            <pre><code>const valid =
+    Number.isFinite(weight)
+    &amp;&amp; weight &gt; 0
+    &amp;&amp; weight &lt;= 1000;</code></pre>
+
+            <p>
+                Basic weight limits are checked, but the
+                calculator accepts values with more than
+                two decimal places.
+            </p>
+
+            <div class="finding failed">
+                Input: 2.555 kg<br>
+                Result: Accepted by calculator<br>
+                Test: Failed
+            </div>
+
+        </article>
+
+        <article class="comparison-panel">
+
+            <span class="after-label">AFTER</span>
+
+            <h3>Server-Side Validation</h3>
+
+            <pre><code>if (!/^\d+(\.\d{1,2})?$/.test(text)) {
+    throw validationError(
+        `${label} must have at most
+         two decimal places.`
+    );
+}</code></pre>
+
+            <p>
+                The engineered pricing utility validates
+                decimal precision and calculates monetary
+                amounts using scaled integers.
+            </p>
+
+            <div class="finding passed">
+                Input: 2.555 kg<br>
+                Result: Rejected<br>
+                Test: Passed
+            </div>
+
+        </article>
+
+    </div>
+
+    <p class="section-note">
+        Code excerpts are shortened for presentation.
+        The failed baseline test concerns calculator
+        behavior, not the entire browser form.
+    </p>
+
+    <!-- AUTOMATED TEST COMPARISON -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">06 / AUTOMATED TESTING</span>
+
+        <h2>Detailed Test Results</h2>
+
+    </section>
+
+    <section class="layer">
+
+        <div class="table-scroll">
+
+            <table class="comparison-table">
+
+                <thead>
+                    <tr>
+                        <th>Test Case</th>
+                        <th>AI Slop</th>
+                        <th>Engineered</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr><td>Standard weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Decimal weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Additional fee</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Minimum positive weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Maximum allowed weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Zero weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Negative weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Non-numeric weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Empty weight</td><td>Pass</td><td>Pass</td></tr>
+                    <tr><td>Excessive weight</td><td>Pass</td><td>Pass</td></tr>
+
+                    <tr>
+                        <td>Excessive decimal precision</td>
+                        <td class="fail-text">Fail</td>
+                        <td class="pass-text">Pass</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- REQUIRED TEN-CATEGORY COMPARISON -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">07 / SOFTWARE QUALITY</span>
+
+        <h2>Engineering Improvements</h2>
+
+    </section>
+
+    <section class="layer">
+
+        <div class="table-scroll">
+
+            <table class="comparison-table quality-table">
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Original AI Slop</th>
+                        <th>Engineered System</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Code Structure</td>
+                        <td>Single browser JavaScript file.</td>
+                        <td>Separated routes, controllers, services, middleware and utilities.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Readability</td>
+                        <td>Compact functions and dense statements.</td>
+                        <td>Descriptive functions, organized modules and explanatory comments.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Validation</td>
+                        <td>Basic browser-side input checks.</td>
+                        <td>Server-side validation, precision limits and database constraints.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Error Handling</td>
+                        <td>Basic form and browser storage messages.</td>
+                        <td>Centralized API errors, HTTP status codes and request timeout handling.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Security</td>
+                        <td>No authenticated server or role restrictions.</td>
+                        <td>Password hashing, authenticated sessions and role-based authorization.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Accessibility</td>
+                        <td>Basic accessible labels and native controls.</td>
+                        <td>Additional keyboard navigation, focus management and status messages.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Responsiveness</td>
+                        <td>Original responsive dashboard layout.</td>
+                        <td>Shared mobile navigation, scrollable tables and managed dialogs.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Performance</td>
+                        <td>Local browser operations.</td>
+                        <td>Asynchronous database queries and limited result sets. Comparative benchmarking pending.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tests</td>
+                        <td>10 of 11 comparative cases passed.</td>
+                        <td>11 of 11 comparative cases passed, with additional automated module tests.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Documentation</td>
+                        <td>Basic project README.</td>
+                        <td>Architecture, ERD, test evidence and expanded project documentation under development.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- CONCLUSION -->
+
+    <section class="section-heading">
+
+        <span class="eyebrow">08 / CONCLUSION</span>
+
+        <h2>From Prototype to Working System</h2>
+
+    </section>
+
+    <section class="workflow">
+
+        <p>
+            The original AI-generated dashboard provided
+            a functional starting point for laundry order
+            management. The engineered implementation
+            extends it into an authenticated,
+            database-driven application with modular
+            business logic and automated testing.
+        </p>
+
+        <p>
+            Final comparison documentation will be updated
+            after all remaining system modules have been
+            integrated and verified.
+        </p>
+
+    </section>
+
+    <footer>
+        LaundryShopFlow | ELEC3 Node.js Case Study
+        <br>
+        Pangasinan State University | SY 2026-2027
+    </footer>
+
+</main>
+
+</body>
+</html>
