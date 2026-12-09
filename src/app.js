@@ -27,11 +27,14 @@ import dashboardRoutes from './routes/dashboard.routes.js';
 
 import ordersRoutes from './routes/orders.routes.js';
 
+import paymentsRoutes from './routes/payments.routes.js';
+
 import servicesRoutes from './routes/services.routes.js';
 
 import staffRoutes from './routes/staff.routes.js';
 
 import staffDashboardRoutes from './routes/staff-dashboard.routes.js';
+
 
 // =========================================
 // APPLICATION FACTORY
@@ -133,6 +136,7 @@ export function createApp({
     // =====================================
 
     app.use('/api/orders', ordersRoutes);
+    app.use('/api/payments', paymentsRoutes);
     app.use('/api/claims', claimsRoutes);
     app.use('/api/unclaimed', unclaimedRoutes);
     app.use('/api/notifications', notificationsRoutes);
