@@ -33,7 +33,7 @@
                     ELEC3 NODE.JS CASE STUDY | CS-20
                 </span>
 
-                <span class="draft-label">DRAFT</span>
+
 
                 <h1>System Architecture</h1>
 
@@ -46,9 +46,7 @@
                 </p>
 
                 <p class="draft-note">
-                    Preliminary architecture. Components and
-                    integration statuses are subject to final
-                    system verification.
+                    LaundryShopFlow core modules and HitPay GCash sandbox payments have been implemented. All 296 automated tests passed. Private Render testing confirmed sandbox checkout, automatic payment updates and email delivery. Official deployment awaits contributor integration.
                 </p>
 
             </div>
@@ -61,7 +59,7 @@
 
             <div>
                 <span class="status live">Live</span>
-                <small>Implemented and running</small>
+                <small>Implemented and operational</small>
             </div>
 
             <div>
@@ -122,12 +120,10 @@
                 </article>
 
                 <article class="component">
-                    <span class="status planned">Completion Pending</span>
+                    <span class="status live">Live</span>
                     <h4>Customer</h4>
                     <p>
-                        Existing account access and order tracking.
-                        Dedicated payment and customer workflows
-                        remain under development.
+                        Dedicated customer dashboard, personal order tracking, QR claim stubs, cash and GCash sandbox payments, automatic payment verification and updated payment balances.
                     </p>
                 </article>
 
@@ -291,12 +287,9 @@
                 </article>
 
                 <article class="component">
-                    <span class="status planned">Planned</span>
-                    <h4>Payment Integration</h4>
+                    <span class="status live">Live</span><h4>Cash and Online Payment API</h4>
                     <p>
-                        Payment checkout, transaction verification
-                        and payment status synchronization.
-                        Final integration pending.
+                        Server-calculated balances, authorized cash recording, HitPay sandbox checkout, automatic payment verification, secure webhook processing, duplicate payment prevention and paid-order release validation.
                     </p>
                 </article>
 
@@ -387,23 +380,15 @@
                     <h4>Resend Email API</h4>
 
                     <p>
-                        Sends ready-for-pickup notifications
-                        using the configured test recipient.
-                        Notification history is stored
-                        in PostgreSQL.
+                        Sends ready-for-pickup notifications using a configured test recipient. Provider acceptance and PostgreSQL notification history have been verified.
                     </p>
                 </article>
 
                 <article class="component">
-                    <span class="status planned">Planned</span>
-
-                    <h4>Xendit GCash</h4>
+                    <span class="status simulated">Simulated</span><h4>HitPay GCash Sandbox API</h4>
 
                     <p>
-                        Planned sandbox payment integration
-                        using hosted checkout and verified
-                        payment notifications.
-                        No real-money transactions.
+                        Provides GCash-only hosted sandbox checkout, expired checkout renewal and automatic server-side payment verification. Signed webhook processing has been tested through Cloudflare Tunnel. Actual provider webhook delivery remains to be verified. No real-money transactions.
                     </p>
                 </article>
 
@@ -453,9 +438,7 @@
         </section>
 
         <p class="section-note">
-            Current deployment uses feature/backend-setup.
-            Final reviewed integration and deployment from
-            the main branch remain pending.
+            The latest version has been tested using a private Render deployment and a separate Neon database. Automatic GCash payment confirmation, customer selection and floating notifications have been verified through testing. Official deployment remains pending.
         </p>
 
         <!-- RUNTIME FLOWS -->
@@ -514,17 +497,44 @@
 
             <article class="workflow">
 
-                <span class="status planned">Planned</span>
+    <h3>04. Cash Payment Workflow</h3>
 
-                <h3>04. Sandbox Payment Workflow</h3>
+    <ol>
+        <li>Owner or Staff opens the payment details.</li>
+        <li>Backend retrieves the order and confirmed payments.</li>
+        <li>Server calculates the outstanding balance.</li>
+        <li>Authorized personnel confirms receipt of cash.</li>
+        <li>Database transaction records the payment and unique reference.</li>
+        <li>Customer can retrieve the updated payment status.</li>
+    </ol>
+
+</article>
+
+<article class="workflow">
+
+    <h3>05. Laundry Release Workflow</h3>
+
+    <ol>
+        <li>Owner or Staff verifies the laundry claim.</li>
+        <li>Backend checks that the laundry status is Ready.</li>
+        <li>Confirmed payments are compared with the total price.</li>
+        <li>Unpaid or partially paid orders are blocked.</li>
+        <li>Fully paid ready orders are marked as Claimed.</li>
+        <li>Release timestamp and status history are recorded.</li>
+    </ol>
+
+</article>
+<article class="workflow">
+
+    <span class="status simulated">Simulated</span><h3>06. Automatic GCash Payment Workflow</h3>
 
                 <ol>
-                    <li>Customer selects the outstanding order.</li>
-                    <li>Server obtains the payable amount from the database.</li>
-                    <li>Payment provider creates a test checkout.</li>
-                    <li>Customer completes a sandbox transaction.</li>
-                    <li>Backend verifies the provider notification.</li>
-                    <li>Payment status and reference are recorded.</li>
+                    <li>Customer selects an unpaid laundry order and clicks Pay Online.</li>
+                    <li>Backend calculates the outstanding balance from PostgreSQL.</li>
+                    <li>HitPay creates a secure GCash sandbox checkout or renews an expired request.</li>
+                    <li>Customer completes the GCash sandbox payment simulation.</li>
+                    <li>Backend automatically verifies the transaction through the HitPay API when payment details are loaded, with secure webhook processing as an additional mechanism.</li>
+                    <li>Verified successful payments automatically change from Pending to Paid, and the outstanding balance is updated without manual confirmation.</li>
                 </ol>
 
             </article>
@@ -541,18 +551,17 @@
         <section class="erd-section">
 
             <div class="erd-heading">
-                <h3>Database Structure</h3>
-                <span class="draft-label">DRAFT</span>
+                <h3>Database Structure</h3><span class="draft-label">VERIFIED ERD</span>
             </div>
 
             <div class="erd-image-container">
 
-                <a href="laundryshopflow-erd-draft.png"
+                <a href="laundryshopflow-erd.png"
                    target="_blank"
                    rel="noopener">
 
-                    <img src="laundryshopflow-erd-draft.png"
-                         alt="Draft LaundryShopFlow database entity relationship diagram"
+                    <img src="laundryshopflow-erd.png"
+                         alt="LaundryShopFlow Entity-Relationship Diagram"
                          loading="lazy">
 
                 </a>
@@ -561,8 +570,7 @@
 
             <p class="section-note">
                 Select the diagram to view its full resolution.
-                The final ERD will reflect all completed
-                database changes.
+                The ERD has been verified against the current PostgreSQL database schema.
             </p>
 
         </section>
@@ -571,30 +579,33 @@
 
         <section class="section-heading">
             <span class="eyebrow">05 / DEVELOPMENT STATUS</span>
-            <h2>Pending Implementation</h2>
+            <h2>Implementation and Verification Status</h2>
         </section>
 
         <section class="pending-section">
 
             <ul>
-                <li>Complete Customer Portal workflows.</li>
-                <li>Cash and sandbox payment integration.</li>
-                <li>Payment verification before laundry release.</li>
-                <li>Final database schema and ERD verification.</li>
-                <li>AI Slop and engineered system comparison.</li>
-                <li>Final automated and end-to-end testing.</li>
-                <li>Reviewed integration of member contributions.</li>
+                <li>Customer payment details and automatic GCash payment confirmation verified on Render Testing.</li>
+                <li>HitPay GCash sandbox integration and hosted checkout completed.</li>
+                <li>Signed webhook processing and sandbox transactions tested. Actual provider webhook delivery requires final verification.</li>
+                <li>Database sample requirements verified: 63 users, 22 orders, 29 payments, 21 services and 80 order status history records. ERD completed and verified.</li>
+                <li>Final README and presentation documentation.</li>
+                <li>Automatic payment status and balance updates without manual refresh.</li>
+<li>Registered customer selection with automatic account lookup and information autofill.</li>
+<li>Floating Glassmorphism notifications for order actions.</li>
+<li>Private Render deployment and Resend test email delivery verified.</li>
+<li>Automated testing completed: 296 out of 296 tests passed, with zero failures.</li>
+                <li>Final GitHub integration, member contribution review, Render deployment and live system verification remain pending.</li>
             </ul>
 
             <p>
-                This draft must be updated once the remaining
-                system modules have been completed and verified.
+                Core system functionality has been implemented and tested locally and through private Render deployment. Final contributor review and official deployment remain.
             </p>
 
         </section>
 
         <p class="section-note" id="comparison-link">
-    <a href="https://laundry-shop-flow.onrender.com/compare/">
+    <a href="/compare/">
         View AI Slop vs. Engineered System Comparison
     </a>
 </p>
