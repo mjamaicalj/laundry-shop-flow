@@ -40,7 +40,7 @@ const filters = {
 // =========================================
 
 function setText(id, value) {
-    $(id).textContent = value ?? '—';
+    $(id).textContent = value ?? 'â€”';
 }
 
 let lsfGlassToast = null;
@@ -101,9 +101,9 @@ function showGlassToast(id, text, type) {
     };
 
     const symbols = {
-        success: '✓',
+        success: 'âœ“',
         error: '!',
-        loading: '↻',
+        loading: 'â†»',
         info: 'i'
     };
 
@@ -137,7 +137,7 @@ function showGlassToast(id, text, type) {
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'lsf-toast-close';
-    close.textContent = '×';
+    close.textContent = 'Ã—';
     close.setAttribute('aria-label', 'Close notification');
 
     close.addEventListener('click', () => {
@@ -240,7 +240,7 @@ function currency(value) {
 
     if (value === null || value === undefined ||
         !Number.isFinite(Number(value))) {
-        return '—';
+        return 'â€”';
     }
 
     return new Intl.NumberFormat('en-PH', {
@@ -315,7 +315,7 @@ function canManage() {
 
 function createCell(value) {
     const cell = document.createElement('td');
-    cell.textContent = value ?? '—';
+    cell.textContent = value ?? 'â€”';
     return cell;
 }
 
@@ -676,7 +676,7 @@ function renderOrders(orders) {
 
         wrapper.append(claimButton);
 
-        // DELETE — OWNER ONLY
+        // DELETE â€” OWNER ONLY
 
         if (
             currentUser.role === 'owner' &&
@@ -717,7 +717,7 @@ function initializeActionDropdowns() {
         '#orders-table-body .order-actions'
     ).forEach(wrapper => {
 
-        if (wrapper.querySelector('.order-action-select')) {
+        if (wrapper.querySelector('.action-menu-trigger')) {
             return;
         }
 
@@ -727,51 +727,113 @@ function initializeActionDropdowns() {
 
         if (!buttons.length) return;
 
-        const dropdown = document.createElement('select');
+        const trigger = document.createElement('button');
 
-        dropdown.className = 'order-action-select';
+        trigger.type = 'button';
 
-        dropdown.setAttribute('aria-label', 'Order actions');
+        trigger.className =
+            'order-action action-view action-menu-trigger';
 
-        dropdown.add(new Option('Actions', ''));
+        trigger.setAttribute('aria-expanded', 'false');
 
-        buttons.forEach((button, index) => {
+        trigger.innerHTML = `
+            <span>Actions</span>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        `;
 
-            const label = button.classList.contains('payment-action')
-                ? 'Payment'
-                : button.textContent.trim() ||
-                  button.title ||
-                  button.getAttribute('aria-label');
+        const menu = document.createElement('div');
 
-            const option = new Option(label, String(index));
+        menu.className = 'order-action-menu';
 
-            option.disabled = button.disabled === true;
+        menu.setAttribute('popover', 'auto');
 
-            dropdown.add(option);
+        buttons.forEach(button => {
 
-            button.style.display = 'none';
+            button.style.removeProperty('display');
+
+            if (button.classList.contains('payment-action')) {
+
+                if (!button.querySelector('span')) {
+
+                    const label = document.createElement('span');
+
+                    label.textContent = 'Payment';
+
+                    button.append(label);
+                }
+            }
+
+            menu.append(button);
 
         });
 
-        dropdown.addEventListener('change', () => {
+        const deleteButton = menu.querySelector('.danger');
 
-            if (dropdown.value === '') return;
+        if (deleteButton) {
+            menu.append(deleteButton);
+        }
 
-            const button = buttons[Number(dropdown.value)];
+        wrapper.append(trigger, menu);
 
-            dropdown.value = '';
+        trigger.popoverTargetElement = menu;
 
-            if (button && !button.disabled) {
-                button.click();
+        menu.addEventListener('toggle', () => {
+
+            const opened = menu.matches(':popover-open');
+
+            trigger.setAttribute(
+                'aria-expanded',
+                String(opened)
+            );
+
+            if (!opened) return;
+
+            const rect = trigger.getBoundingClientRect();
+
+            const left = Math.max(
+                8,
+                Math.min(
+                    rect.right - menu.offsetWidth,
+                    window.innerWidth - menu.offsetWidth - 8
+                )
+            );
+
+            const below = rect.bottom + 6;
+
+            const top =
+                below + menu.offsetHeight <= window.innerHeight - 8
+                    ? below
+                    : Math.max(
+                        8,
+                        rect.top - menu.offsetHeight - 6
+                    );
+
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+
+        });
+
+        menu.addEventListener('click', event => {
+
+            const action = event.target.closest('button, a');
+
+            if (action && menu.matches(':popover-open')) {
+                menu.hidePopover();
             }
 
         });
 
-        wrapper.append(dropdown);
-
     });
 
 }
+
 async function loadOrders() {
 
     if (loading) return false;
@@ -902,7 +964,7 @@ async function loadServices() {
         addOption(
             select,
             service.id,
-            `${service.name} — ${currency(service.rate_per_kg)}/kg`
+            `${service.name} â€” ${currency(service.rate_per_kg)}/kg`
         );
 
     }
@@ -957,7 +1019,7 @@ async function loadCustomers(search = '') {
         addOption(
             select,
             customer.id,
-            `${customer.full_name} — ${customer.email}`
+            `${customer.full_name} â€” ${customer.email}`
         );
 
     }
@@ -1162,20 +1224,20 @@ function calculatePreview() {
 
     setText(
         'price-rate',
-        rate === null ? '—' : `${currency(rate)}/kg`
+        rate === null ? 'â€”' : `${currency(rate)}/kg`
     );
 
     setText(
         'price-weight',
         weightUnits === null
-            ? '—'
+            ? 'â€”'
             : `${(weightUnits / 100).toFixed(2)} kg`
     );
 
     setText(
         'price-fee',
         feeCents === null
-            ? '—'
+            ? 'â€”'
             : currency(feeCents / 100)
     );
 
@@ -1187,8 +1249,8 @@ function calculatePreview() {
         feeCents === null
     ) {
 
-        setText('price-subtotal', '—');
-        setText('price-total', '—');
+        setText('price-subtotal', 'â€”');
+        setText('price-total', 'â€”');
 
         return false;
 
@@ -1523,7 +1585,7 @@ function renderTimeline(currentStatus) {
         circle.className = 'timeline-circle';
 
         circle.textContent =
-            index <= currentIndex ? '✓' : index + 1;
+            index <= currentIndex ? 'âœ“' : index + 1;
 
         const label = document.createElement('span');
 
@@ -1817,7 +1879,7 @@ function confirmDeleteOrder(order) {
                             class="delete-close"
                             aria-label="Close confirmation">
 
-                        ×
+                        Ã—
 
                     </button>
 
@@ -1942,7 +2004,7 @@ function confirmDeleteOrder(order) {
         dialog.querySelector(
             '#delete-service'
         ).textContent =
-            `${order.service_name} · ${
+            `${order.service_name} Â· ${
                 Number(order.weight).toFixed(2)
             } kg`;
 
