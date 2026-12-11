@@ -1,0 +1,615 @@
+/* =========================================
+   LAUNDRYSHOPFLOW CLAIM STUB
+   DEEP MATCHA EDITION
+========================================= */
+
+:root {
+    --forest: #263821;
+    --primary: #405532;
+    --matcha: #c8d5b2;
+    --cream: #fffdf7;
+    --muted: #65735b;
+    --border: #c9d5be;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: var(--forest);
+
+    background: linear-gradient(
+        135deg,
+        #f1f4e9,
+        #dce5d2
+    );
+}
+
+.claim-workspace {
+    width: min(1100px, 92%);
+    margin: auto;
+    padding: 35px 0;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    color: var(--muted);
+}
+
+.page-header h1 {
+    margin: 7px 0;
+    font-size: 30px;
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* SOFT ELEVATED BUTTONS */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 18px;
+
+    border: 1px solid #b7c6a9;
+    border-radius: 9px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    box-shadow:
+        inset 0 1px 1px #ffffff60,
+        0 4px 8px #30432918;
+
+    transition: transform .2s, box-shadow .2s;
+}
+
+.button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px #30432925;
+}
+
+.button.primary {
+    color: white;
+
+    background: linear-gradient(
+        145deg,
+        #6c8257,
+        #405532
+    );
+
+    border-color: #405532;
+}
+
+.button.secondary {
+    color: var(--primary);
+
+    background: linear-gradient(
+        145deg,
+        #fffdf7,
+        #dce5d2
+    );
+}
+
+.button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* CLAIM STUB */
+
+.claim-stub {
+    width: min(440px, 100%);
+    margin: 0 auto;
+
+    background: var(--cream);
+
+    border: 1px solid #ffffff;
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 18px 45px #30432920,
+        0 3px 8px #30432912;
+}
+
+.stub-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #526847,
+        #263821
+    );
+
+    color: white;
+}
+
+.stub-header h2 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: -.6px;
+}
+
+.stub-header p {
+    margin: 5px 0 0;
+    color: #d4e0c7;
+    font-size: 12px;
+}
+
+/* WASHING MACHINE LOGO */
+
+.brand-logo {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 47px;
+    height: 54px;
+    flex-shrink: 0;
+
+    border: 1px solid #e5ecd9;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        145deg,
+        #e8efdc,
+        #a8bc94
+    );
+}
+
+.brand-logo::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+
+    width: 13px;
+    height: 4px;
+
+    border-radius: 3px;
+    background: var(--primary);
+}
+
+.washer-door {
+    width: 31px;
+    height: 31px;
+    margin-top: 8px;
+
+    border: 3px solid #f4f7ed;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #405532 50%,
+        #90a77c 51%
+    );
+}
+
+/* CLAIM NUMBER AND QR */
+
+.claim-identity {
+    padding: 25px 20px;
+    text-align: center;
+
+    border-bottom: 2px dashed var(--border);
+}
+
+.claim-identity h2 {
+    margin: 10px 0 17px;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.claim-identity p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.qr-container {
+    display: grid;
+    place-items: center;
+
+    width: 200px;
+    min-height: 200px;
+
+    margin: auto;
+    padding: 9px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.qr-container img {
+    display: block;
+    width: 180px;
+    height: 180px;
+}
+
+.retry-button {
+    padding: 8px 13px;
+
+    background: #e4ebd9;
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+/* ORDER DETAILS */
+
+.stub-details {
+    padding: 24px;
+}
+
+.stub-details h3 {
+    margin: 0 0 18px;
+    font-size: 15px;
+}
+
+.detail-list {
+    margin: 0;
+}
+
+.detail-list > div {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 15px;
+
+    margin-bottom: 14px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.detail-list dt {
+    color: var(--muted);
+}
+
+.detail-list dd {
+    margin: 0;
+
+    text-align: right;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 18px 0 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.total-section span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.total-section strong {
+    font-size: 28px;
+    letter-spacing: -.8px;
+}
+
+/* FOOTER */
+
+.stub-footer {
+    padding: 20px 15px;
+    text-align: center;
+
+    background: #edf1e5;
+    border-top: 1px solid var(--border);
+}
+
+.stub-footer strong {
+    font-size: 13px;
+}
+
+.stub-footer p,
+.stub-footer small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.workspace-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#page-message {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#page-message.error {
+    color: #a23d36;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .claim-workspace {
+        padding: 20px 0;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .page-actions {
+        width: 100%;
+    }
+
+    .page-actions .button {
+        flex: 1;
+    }
+
+    .stub-header h2 {
+        font-size: 20px;
+    }
+
+    .stub-details {
+        padding: 20px;
+    }
+
+    .total-section strong {
+        font-size: 24px;
+    }
+
+}
+
+/* PRINT LAYOUT */
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .claim-workspace {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-header,
+    .workspace-footer,
+    #page-message,
+    .retry-button {
+        display: none !important;
+    }
+
+    .claim-stub {
+        width: 100mm;
+        max-width: 100%;
+
+        margin: 0 auto;
+
+        border: 1px solid #a8b49d;
+        border-radius: 0;
+
+        box-shadow: none;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .stub-header {
+        padding: 16px;
+    }
+
+    .claim-identity {
+        padding: 15px;
+    }
+
+    .stub-details {
+        padding: 16px;
+    }
+
+    .detail-list > div {
+        margin-bottom: 9px;
+    }
+
+    .stub-footer {
+        padding: 12px;
+    }
+
+}
+
+/* =========================================
+   CLAIM LOOKUP — WORKSPACE LAYOUT FIX
+========================================= */
+
+.dashboard-main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.lookup-content {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 30px;
+}
+
+/* SIDEBAR ACCOUNT INFORMATION */
+
+.sidebar .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.sidebar .user-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    color: #405532;
+    background: linear-gradient(
+        145deg,
+        #edf3e4,
+        #bacda7
+    );
+
+    border: 1px solid #d4e1c5;
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sidebar .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.sidebar .user-info strong {
+    color: #f5f8ef;
+    font-size: 13px;
+}
+
+.sidebar .user-info small {
+    color: #b8c9ab;
+    font-size: 11px;
+}
+
+/* LOGOUT BUTTON */
+
+.sidebar #logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #e9f0e1;
+
+    background: linear-gradient(
+        145deg,
+        #506546,
+        #35482d
+    );
+
+    border: 1px solid #718365;
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.sidebar #logout-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.sidebar #logout-button:hover {
+    background: #60764f;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .dashboard-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .lookup-content {
+        padding: 20px 15px;
+    }
+
+}

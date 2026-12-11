@@ -1,0 +1,342 @@
+/* =========================================
+   SERVICES & PRICING MANAGEMENT
+   DEEP MATCHA EDITION
+========================================= */
+
+.service-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.service-stat {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    min-width: 0;
+    padding: 22px;
+
+    border: 1px solid #ffffff;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #e4ebd9
+    );
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 5px 17px #30432915;
+}
+
+.service-stat-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    border: 1px solid #c0cfb2;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #d5e2c7
+    );
+
+    color: #405532;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 3px 8px #40553215;
+}
+
+.service-stat-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.service-stat-icon.active-icon {
+    border-color: #405532;
+
+    background: linear-gradient(
+        145deg,
+        #71875c,
+        #405532
+    );
+
+    color: #ffffff;
+}
+
+.service-stat-icon.inactive-icon {
+    background: linear-gradient(
+        145deg,
+        #f6f0df,
+        #e5dcc6
+    );
+
+    border-color: #d7cbb1;
+    color: #806b45;
+}
+
+.service-stat span {
+    display: block;
+    color: #58674f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.service-stat strong {
+    display: block;
+    margin: 7px 0;
+
+    color: #304329;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.service-stat small {
+    display: block;
+    font-size: 11px;
+    color: #68765e;
+}
+
+/* SERVICES TABLE */
+
+.services-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.services-table th {
+    padding: 15px 16px;
+
+    background: #dce5cd;
+    color: #304329;
+
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.services-table td {
+    padding: 16px;
+
+    border-bottom: 1px solid #d2ddc6;
+
+    color: #405532;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.services-table tr:nth-child(even) td {
+    background: #e8eedd70;
+}
+
+.services-table tr:hover td {
+    background: #dce5cd70;
+}
+
+.services-table td:first-child {
+    font-weight: 650;
+    color: #304329;
+    min-width: 170px;
+}
+
+.services-table td:nth-child(2) {
+    min-width: 180px;
+    max-width: 280px;
+
+    color: #68765e;
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.services-table td:nth-child(3) {
+    white-space: nowrap;
+    font-weight: 650;
+}
+
+.services-table td:last-child {
+    min-width: 240px;
+}
+
+.services-table .empty-cell {
+    padding: 35px 18px;
+    text-align: center;
+    color: #68765e;
+}
+
+/* SERVICE AVAILABILITY */
+
+.service-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.service-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.service-status.active {
+    background: #dcebd1;
+    color: #426b35;
+}
+
+.service-status.inactive {
+    background: #e9e1ce;
+    color: #796748;
+}
+
+/* CREATE / EDIT SERVICE DIALOG */
+
+.service-dialog {
+    width: min(580px, calc(100% - 28px));
+}
+
+.service-dialog .delete-header {
+    border-radius: 17px 17px 0 0;
+}
+
+.service-dialog label {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.service-dialog input,
+.service-dialog textarea {
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.service-price-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+    padding: 18px 20px;
+
+    border: 1px solid #c6d3ba;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        #f9fbf4,
+        #dce5cd
+    );
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 3px 7px #40553210;
+}
+
+.service-price-preview small {
+    display: block;
+    margin-bottom: 7px;
+    color: #68765e;
+    font-size: 12px;
+}
+
+.service-price-preview strong {
+    display: block;
+    color: #304329;
+    font-size: 30px;
+    letter-spacing: -0.7px;
+}
+
+.service-price-preview > span {
+    color: #68765e;
+    font-size: 13px;
+}
+
+.service-help {
+    margin: 15px 0;
+    color: #65735b;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* ACTIVATE BUTTON */
+
+.delete-confirm.activate-confirm {
+    border-color: #405532;
+
+    background: linear-gradient(
+        145deg,
+        #748b60,
+        #405532
+    );
+}
+
+.delete-confirm.activate-confirm:hover {
+    background: #304329;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1100px) {
+
+    .service-stat {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .service-stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .service-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 540px) {
+
+    .service-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .service-stat {
+        padding: 17px;
+    }
+
+    .service-dialog {
+        width: calc(100% - 20px);
+    }
+
+    .service-price-preview strong {
+        font-size: 25px;
+    }
+
+}

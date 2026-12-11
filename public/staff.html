@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Staff Management | LaundryShopFlow</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/orders.css">
+    <link rel="stylesheet" href="/css/services.css">
+
+    <script src="/js/staff.js" defer></script>
+    <link rel="stylesheet" href="/css/modal.css?v=shared-v1">
+    <script src="/js/modal.js?v=shared-v1" defer></script>
+    <link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/staff.css">
+</head>
+
+<body class="dashboard-body orders-body services-body">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+
+            <span class="brand-icon" aria-hidden="true">
+                <span></span>
+            </span>
+
+            <div>
+                <strong>LaundryShopFlow</strong>
+                <small>Your everyday fresh.</small>
+            </div>
+
+        </div>
+
+        <div class="workspace-label">
+            OWNER WORKSPACE
+        </div>
+
+        <nav class="sidebar-navigation"
+             aria-label="Dashboard navigation">
+
+            <a href="/dashboard.html" class="sidebar-link">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="2"/>
+                    <rect x="14" y="3" width="7" height="7" rx="2"/>
+                    <rect x="3" y="14" width="7" height="7" rx="2"/>
+                    <rect x="14" y="14" width="7" height="7" rx="2"/>
+                </svg>
+
+                Overview
+
+            </a>
+
+            <a href="/orders.html" class="sidebar-link">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M8 8h8M8 12h8M8 16h5"/>
+                </svg>
+
+                Laundry Orders
+
+            </a>
+
+            <a href="/services.html"
+               class="sidebar-link "
+              >
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/>
+                    <path d="M3 10h18M7 15h4"/>
+                </svg>
+
+                Services &amp; Pricing
+
+            </a>
+
+<a href="/claim-lookup.html"
+   id="claim-lookup-navigation"
+   class="sidebar-link"
+   hidden>
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <rect x="3" y="3"
+              width="7" height="7" rx="1"/>
+
+        <rect x="14" y="3"
+              width="7" height="7" rx="1"/>
+
+        <rect x="3" y="14"
+              width="7" height="7" rx="1"/>
+
+        <path d="M14 14h3v3h-3z"/>
+        <path d="M21 14v7h-7"/>
+
+    </svg>
+
+    <span>Claim Lookup</span>
+
+</a>
+
+
+        
+            <a href="/unclaimed.html"
+               id="unclaimed-navigation"
+               class="sidebar-link"
+               hidden>
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                    <path d="M3 7l3-4h12l3 4"/>
+                    <path d="M3 11h18"/>
+                    <path d="M9 15l2 2 4-4"/>
+
+                </svg>
+
+                Unclaimed Laundry
+
+            </a>
+
+
+<a href="/notifications.html"
+   id="notifications-navigation"
+   hidden>
+    <svg viewBox="0 0 24 24"
+         width="18"
+         height="18"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <rect x="3" y="5"
+              width="18" height="14" rx="2"/>
+        <path d="m3 7 9 6 9-6"/>
+    </svg>
+    <span>Notifications</span>
+</a>
+
+<a href="/staff.html"
+   id="staff-navigation" class="active" aria-current="page"
+   hidden>
+    <svg viewBox="0 0 24 24"
+         width="20"
+         height="20"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+        <path d="M17 3a4 4 0 0 1 0 8M19 14a6 6 0 0 1 3 5v2"/>
+    </svg>
+    <span>Staff Management</span>
+</a>
+</nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-account">
+
+                <div class="avatar" id="user-avatar">--</div>
+
+                <div class="sidebar-account-info">
+
+                    <strong id="sidebar-name">
+                        Loading...
+                    </strong>
+
+                    <small>Owner</small>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="sidebar-logout"
+                    id="logout-button">
+
+                Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+    <script src="/js/sidebar.js?v=staff-operations-v1"></script>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main" id="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="breadcrumb">
+
+                <button type="button"
+                        id="menu-toggle"
+                        class="menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <span>Workspace</span>
+                <span>/</span>
+                <strong>Staff Management</strong>
+
+            </div>
+
+            <div class="date-label" id="current-date"></div>
+
+        </header>
+
+                <section class="dashboard-content">
+
+            <div class="welcome-row">
+                <div>
+                    <span class="eyebrow">
+                        PERSONNEL MANAGEMENT
+                    </span>
+
+                    <h1>Staff Management</h1>
+
+                    <p>
+                        Manage staff accounts and access permissions.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="order-primary"
+                        id="new-staff"
+                        hidden>
+                    + New Staff
+                </button>
+            </div>
+
+            <p id="page-message"
+               class="order-message"
+               role="status"
+               aria-live="polite">
+                Loading staff accounts...
+            </p>
+
+            <div id="staff-content" hidden>
+
+                <div class="service-stats">
+
+                    <article class="service-stat">
+                        <div class="service-stat-icon">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+                                <path d="M17 3a4 4 0 0 1 0 8M19 14a6 6 0 0 1 3 5v2"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Total Staff</span>
+                            <strong id="total-staff">0</strong>
+                            <small>All registered staff</small>
+                        </div>
+                    </article>
+
+                    <article class="service-stat">
+                        <div class="service-stat-icon active-icon">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="m8 12 3 3 5-6"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Active Staff</span>
+                            <strong id="active-staff">0</strong>
+                            <small>Authorized to access the system</small>
+                        </div>
+                    </article>
+
+                    <article class="service-stat">
+                        <div class="service-stat-icon inactive-icon">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M10 8v8M14 8v8"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Inactive Staff</span>
+                            <strong id="inactive-staff">0</strong>
+                            <small>Account access disabled</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <section class="dashboard-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Staff Accounts</h2>
+                            <p>Manage personnel information and account status.</p>
+                        </div>
+
+                        <span class="record-count"
+                              id="record-count">
+                            0 records
+                        </span>
+                    </div>
+
+                    <form id="filter-form"
+                          class="order-filters">
+
+                        <input type="search"
+                               id="staff-search"
+                               maxlength="150"
+                               placeholder="Search name, email or phone..."
+                               aria-label="Search staff">
+
+                        <select id="status-filter"
+                                aria-label="Filter account status">
+                            <option value="all">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+
+                        <button type="submit"
+                                class="order-primary">
+                            Search
+                        </button>
+
+                        <button type="button"
+                                id="clear-filters"
+                                class="order-secondary">
+                            Clear
+                        </button>
+
+                    </form>
+
+                    <div class="table-wrapper"
+                         role="region"
+                         aria-label="Staff accounts"
+                         tabindex="0">
+
+                        <table class="services-table staff-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Staff Name</th>
+                                    <th scope="col">Email Address</th>
+                                    <th scope="col">Contact Number</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="staff-table-body">
+                                <tr>
+                                    <td colspan="5" class="empty-cell">
+                                        Loading staff accounts...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            LaundryShopFlow &middot; Laundry Shop Order Tracking System
+        </footer>
+
+    </main>
+
+    <!-- CREATE / EDIT STAFF MODAL -->
+
+    <dialog id="staff-dialog"
+            class="order-dialog service-dialog"
+            aria-labelledby="form-title">
+
+        <header class="delete-header">
+
+            <div class="delete-header-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M4 21v-3a8 8 0 0 1 16 0v3"/>
+                </svg>
+            </div>
+
+            <div>
+                <span class="delete-eyebrow">
+                    STAFF MANAGEMENT
+                </span>
+
+                <h2 id="form-title">New Staff</h2>
+            </div>
+
+            <button type="button"
+                    class="delete-close"
+                    id="close-staff"
+                    aria-label="Close staff form">
+                &times;
+            </button>
+
+        </header>
+
+        <div class="delete-content">
+
+            <p class="delete-description">
+                Enter the staff member's account information.
+            </p>
+
+            <form id="staff-form">
+
+                <label for="staff-name">Full name</label>
+
+                <input type="text"
+                       id="staff-name"
+                       minlength="2"
+                       maxlength="150"
+                       autocomplete="name"
+                       placeholder="Enter full name"
+                       required>
+
+                <label for="staff-email">Email address</label>
+
+                <input type="email"
+                       id="staff-email"
+                       maxlength="150"
+                       autocomplete="off"
+                       placeholder="staff@example.com"
+                       required>
+
+                <label for="staff-phone">
+                    Contact number (optional)
+                </label>
+
+                <input type="tel"
+                       id="staff-phone"
+                       maxlength="20"
+                       autocomplete="tel"
+                       placeholder="09XXXXXXXXX">
+
+                <div id="password-field">
+
+                    <label for="staff-password">
+                        Initial password
+                    </label>
+
+                    <div class="staff-password-wrap">
+
+                        <input type="password"
+                               id="staff-password"
+                               minlength="8"
+                               maxlength="72"
+                               autocomplete="new-password"
+                               placeholder="At least 8 characters"
+                               required>
+
+                        <button type="button"
+                                id="toggle-password"
+                                class="staff-password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <p class="service-help">
+                        Share the initial password privately with the staff member.
+                    </p>
+
+                </div>
+
+                <div class="staff-role-note">
+                    <strong>Account role: Staff</strong>
+                    <small>
+                        This account will have staff-level permissions only.
+                    </small>
+                </div>
+
+                <p id="form-message"
+                   class="order-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            id="cancel-staff"
+                            class="order-secondary">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            id="save-staff"
+                            class="order-primary">
+                        Create Staff
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- ACCOUNT STATUS CONFIRMATION -->
+
+    <dialog id="availability-dialog"
+            class="delete-dialog"
+            aria-labelledby="availability-title">
+
+        <form id="availability-form">
+
+            <header class="delete-header">
+
+                <div class="delete-header-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5M12 16h.01"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="delete-eyebrow">
+                        ACCOUNT STATUS
+                    </span>
+
+                    <h2 id="availability-title">
+                        Confirm action
+                    </h2>
+                </div>
+
+                <button type="button"
+                        class="delete-close"
+                        id="close-availability"
+                        aria-label="Close confirmation">
+                    &times;
+                </button>
+
+            </header>
+
+            <div class="delete-content">
+
+                <p class="delete-description"
+                   id="availability-description"></p>
+
+                <div class="delete-order-preview">
+                    <div class="delete-order-info">
+
+                        <span class="delete-detail-label">
+                            STAFF ACCOUNT
+                        </span>
+
+                        <strong class="delete-customer-name"
+                                id="availability-name"></strong>
+
+                        <span class="delete-order-meta"
+                              id="availability-email"></span>
+
+                    </div>
+                </div>
+
+                <p class="service-help">
+                    Existing laundry records will be preserved.
+                </p>
+
+                <p id="availability-message"
+                   class="order-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <div class="delete-actions">
+
+                    <button type="button"
+                            class="delete-cancel"
+                            id="cancel-availability"
+                            autofocus>
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="delete-confirm"
+                            id="confirm-availability">
+                        Confirm
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>

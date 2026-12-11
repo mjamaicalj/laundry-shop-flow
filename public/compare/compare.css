@@ -1,0 +1,227 @@
+/* =========================================
+   AI SLOP VS ENGINEERED SYSTEM
+   DEEP MATCHA EDITION
+========================================= */
+
+.result-grid,
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.comparison-result,
+.comparison-panel {
+    min-width: 0;
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 16px var(--shadow);
+}
+
+.comparison-result > strong {
+    display: block;
+    margin: 12px 0;
+
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.comparison-result h3 {
+    margin-bottom: 5px;
+}
+
+.comparison-result p,
+.comparison-panel p {
+    color: var(--muted);
+}
+
+.before-label,
+.after-label {
+    display: inline-block;
+
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.before-label {
+    background: #f0e5c9;
+    color: #745a27;
+}
+
+.after-label {
+    background: #dcebd1;
+    color: #34582a;
+}
+
+.result-track {
+    height: 9px;
+    overflow: hidden;
+
+    border-radius: 20px;
+    background: var(--soft);
+}
+
+.before-progress {
+    width: 90.91%;
+    height: 100%;
+    background: #b39556;
+}
+
+.after-progress {
+    width: 100%;
+    height: 100%;
+    background: #69865a;
+}
+
+.comparison-panel h3 {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.comparison-panel img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.mobile-comparison img {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.comparison-panel pre {
+    padding: 16px;
+    overflow-x: auto;
+
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.finding {
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.finding.failed {
+    background: #efddd5;
+    color: #854a3e;
+}
+
+.finding.passed {
+    background: #dcebd1;
+    color: #34582a;
+}
+
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 550px;
+
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.comparison-table th {
+    padding: 14px;
+
+    background: var(--soft);
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+.comparison-table td {
+    padding: 14px;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 13px;
+    vertical-align: top;
+}
+
+.comparison-table td:first-child {
+    font-weight: 600;
+}
+
+.quality-table {
+    min-width: 720px;
+}
+
+.quality-table td:first-child {
+    width: 18%;
+}
+
+.quality-table td:nth-child(2),
+.quality-table td:nth-child(3) {
+    width: 41%;
+}
+
+.fail-text {
+    color: #b76250;
+    font-weight: 700;
+}
+
+.pass-text {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+blockquote {
+    margin: 0;
+    padding: 15px 20px;
+
+    border-left: 4px solid var(--primary);
+    background: var(--soft);
+
+    border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 600px) {
+
+    .result-grid {
+        gap: 10px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-panel,
+    .comparison-result {
+        padding: 14px;
+    }
+
+    .comparison-result > strong {
+        font-size: 30px;
+    }
+
+    .comparison-result h3 {
+        font-size: 14px;
+    }
+
+    .header-navigation {
+        flex-wrap: wrap;
+    }
+}

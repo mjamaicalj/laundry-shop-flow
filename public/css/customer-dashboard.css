@@ -1,0 +1,241 @@
+/* =========================================
+   CUSTOMER PORTAL
+   DEEP MATCHA THEME
+========================================= */
+
+.customer-dashboard [hidden] {
+    display: none !important;
+}
+
+.customer-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.customer-stats .operation-stat {
+    min-width: 0;
+}
+
+.customer-card {
+    margin-bottom: 22px;
+    padding: 22px;
+    scroll-margin-top: 20px;
+}
+
+.customer-card label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #405532;
+}
+
+.customer-card select,
+.customer-card input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5bf;
+    border-radius: 9px;
+    background: #fffdf8;
+    color: #304329;
+    font: inherit;
+}
+
+#tracking-order {
+    max-width: 380px;
+}
+
+.tracking-information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+#tracking-claim {
+    color: #304329;
+    overflow-wrap: anywhere;
+}
+
+#tracking-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #dce7cf;
+    color: #405532;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tracking-stages {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0;
+    margin: 25px 0;
+    list-style: none;
+}
+
+.tracking-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    font-size: 11px;
+    color: #687460;
+}
+
+.tracking-stage::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background: #dce3d5;
+}
+
+.tracking-stage:first-child::before {
+    display: none;
+}
+
+.stage-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e4e9dc;
+    color: #65745b;
+    font-weight: 700;
+}
+
+.tracking-stage.completed .stage-marker,
+.tracking-stage.current .stage-marker {
+    background: #405532;
+    color: #ffffff;
+}
+
+.tracking-stage.completed::before,
+.tracking-stage.current::before {
+    background: #69865a;
+}
+
+.tracking-stage.current {
+    color: #304329;
+    font-weight: 700;
+}
+
+.tracking-stage.current .stage-marker {
+    box-shadow: 0 0 0 5px #dce7cf;
+}
+
+#tracking-pickup {
+    margin: 18px 0;
+    font-size: 13px;
+    color: #687460;
+}
+
+.customer-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: #405532;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.customer-primary:hover {
+    background: #304329;
+    color: #ffffff;
+}
+
+.customer-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.customer-table {
+    min-width: 720px;
+}
+
+.customer-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e8ebdf;
+    color: #53634a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.customer-status.ready {
+    background: #dcebd1;
+    color: #34582a;
+}
+
+.customer-status.claimed {
+    background: #dce3e7;
+    color: #425661;
+}
+
+#order-count {
+    margin-top: 14px;
+    color: #687460;
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+    .customer-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .customer-card {
+        padding: 15px;
+    }
+
+    .customer-stats {
+        gap: 10px;
+    }
+
+    .customer-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-stages {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .tracking-stage {
+        flex-direction: row;
+        min-height: 52px;
+        text-align: left;
+    }
+
+    .tracking-stage::before {
+        top: -10px;
+        left: 15px;
+        width: 3px;
+        height: 52px;
+    }
+
+    .customer-primary {
+        min-height: 40px;
+    }
+}

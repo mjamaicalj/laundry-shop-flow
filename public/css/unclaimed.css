@@ -1,0 +1,344 @@
+/* =========================================
+   UNCLAIMED LAUNDRY — DEEP MATCHA
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* SUMMARY CARDS */
+
+.pickup-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.pickup-stat {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+    padding: 19px;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #f2f5eb
+    );
+
+    border: 1px solid #ffffff;
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 1px 1px #ffffff,
+        0 6px 18px #30432912;
+}
+
+.pickup-stat-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    color: #405532;
+
+    background: linear-gradient(
+        145deg,
+        #e7efdc,
+        #c8d9b7
+    );
+
+    border: 1px solid #bdcfa9;
+    border-radius: 11px;
+}
+
+.pickup-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.pickup-stat-icon.overdue-icon {
+    color: #a43d36;
+    background: #f4e1dc;
+    border-color: #e3c2b8;
+}
+
+.pickup-stat-icon.neutral-icon {
+    color: #65735b;
+    background: #e7ebe1;
+    border-color: #cdd5c6;
+}
+
+.pickup-stat > div:last-child {
+    display: grid;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.pickup-stat span {
+    color: #65735b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pickup-stat strong {
+    color: #304329;
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.pickup-stat small {
+    color: #75816d;
+    font-size: 10px;
+}
+
+/* RECORDS TABLE */
+
+.pickup-table {
+    width: 100%;
+    min-width: 1250px;
+
+    border-collapse: collapse;
+}
+
+.pickup-table th,
+.pickup-table td {
+    padding: 15px 13px;
+
+    border-bottom: 1px solid #dce4d4;
+
+    text-align: left;
+    vertical-align: middle;
+
+    font-size: 12px;
+}
+
+.pickup-table th {
+    color: #405532;
+    background: #e8eee0;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pickup-table td {
+    color: #304329;
+}
+
+.pickup-table tbody tr:hover {
+    background: #f0f4e9;
+}
+
+.pickup-table .empty-cell {
+    padding: 38px 20px;
+    text-align: center;
+    color: #65735b;
+}
+
+.pickup-table .claim-cell {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pickup-table .amount-cell {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pickup-table .waiting-cell {
+    white-space: nowrap;
+}
+
+/* PICKUP STATUS BADGES */
+
+.pickup-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.pickup-overdue {
+    color: #a43d36;
+    background: #f6e3dd;
+    border-color: #e5c4b9;
+}
+
+.pickup-on_schedule {
+    color: #456a35;
+    background: #e4ecd7;
+    border-color: #c1d3af;
+}
+
+.pickup-unscheduled {
+    color: #65735b;
+    background: #e8ece3;
+    border-color: #ced7c7;
+}
+
+.pickup-unknown {
+    color: #65735b;
+    background: #e8ece3;
+}
+
+/* ACTION BUTTONS */
+
+.pickup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.pickup-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 8px 10px;
+
+    color: #405532;
+
+    background: linear-gradient(
+        145deg,
+        #f4f7ed,
+        #dce8cf
+    );
+
+    border: 1px solid #b9c9aa;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow:
+        inset 0 1px 1px #ffffff80,
+        0 3px 6px #30432912;
+
+    transition: transform .2s;
+}
+
+.pickup-action svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.pickup-action:hover {
+    transform: translateY(-1px);
+    background: #d4e2c5;
+}
+
+.pickup-action:focus-visible {
+    outline: 2px solid #405532;
+    outline-offset: 2px;
+}
+
+/* PAGINATION */
+
+.pickup-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 18px 0 0;
+
+    color: #65735b;
+    font-size: 12px;
+}
+
+.pickup-page-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.pickup-page-buttons button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* REMINDER PANEL */
+
+.pickup-reminder {
+    margin-top: 22px;
+    padding: 17px 20px;
+
+    background: #e5edda;
+
+    border: 1px solid #c6d5b8;
+    border-radius: 10px;
+
+    color: #405532;
+}
+
+.pickup-reminder strong {
+    font-size: 13px;
+}
+
+.pickup-reminder p {
+    margin: 6px 0 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#page-message:empty {
+    display: none;
+}
+
+/* RESPONSIVE CONTENT */
+
+@media (max-width: 1250px) {
+
+    .pickup-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .pickup-stats {
+        gap: 10px;
+    }
+
+    .pickup-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .pickup-stat strong {
+        font-size: 25px;
+    }
+
+    .pickup-pagination {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* Shared workspace layout is inherited
+   from dashboard.css and orders.css. */

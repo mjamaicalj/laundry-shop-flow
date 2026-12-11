@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Claim Stub | LaundryShopFlow</title>
+
+    <link rel="stylesheet" href="/css/claim-stub.css">
+
+    <script src="/js/claim-stub.js" defer></script>
+    <link rel="stylesheet" href="/css/modal.css?v=shared-v1">
+    <script src="/js/modal.js?v=shared-v1" defer></script>
+</head>
+
+<body>
+
+    <main class="claim-workspace">
+
+        <header class="page-header">
+
+            <div>
+                <span class="eyebrow">ORDER MANAGEMENT</span>
+                <h1>Laundry Claim Stub</h1>
+                <p>Generate and print the customer's claim stub.</p>
+            </div>
+
+            <div class="page-actions">
+
+                <a href="/orders.html" class="button secondary">
+                    ← Back to Orders
+                </a>
+
+                <button id="print-button"
+                        class="button primary"
+                        disabled>
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <path d="M6 9V3h12v6"/>
+                        <rect x="3" y="9" width="18" height="9" rx="2"/>
+                        <path d="M6 14h12v7H6z"/>
+
+                    </svg>
+
+                    Print Claim Stub
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <p id="page-message" role="status">
+            Loading claim stub...
+        </p>
+
+        <article id="claim-stub" class="claim-stub" hidden>
+
+            <header class="stub-header">
+
+                <div class="brand-logo">
+                    <div class="washer-door"></div>
+                </div>
+
+                <div>
+                    <h2>LaundryShopFlow</h2>
+                    <p>Your everyday fresh.</p>
+                </div>
+
+            </header>
+
+            <section class="claim-identity">
+
+                <span class="eyebrow">OFFICIAL CLAIM STUB</span>
+
+                <h2 id="claim-number">—</h2>
+
+                <div class="qr-container">
+
+                    <img id="claim-qr"
+                         width="180"
+                         height="180"
+                         alt="Laundry claim QR code"
+                         hidden>
+
+                    <p id="qr-message">
+                        Generating QR code...
+                    </p>
+
+                </div>
+
+                <p>Present this claim number upon pickup.</p>
+
+                <button id="retry-qr"
+                        class="retry-button"
+                        hidden>
+                    Retry QR Generation
+                </button>
+
+            </section>
+
+            <section class="stub-details">
+
+                <h3>Order Information</h3>
+
+                <dl class="detail-list">
+
+                    <div>
+                        <dt>Customer</dt>
+                        <dd id="customer-name">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Laundry Service</dt>
+                        <dd id="service-name">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Weight</dt>
+                        <dd id="weight">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Rate per kg</dt>
+                        <dd id="rate">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Additional Fee</dt>
+                        <dd id="additional-fee">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Date Received</dt>
+                        <dd id="received-date">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Expected Pickup</dt>
+                        <dd id="pickup-date">—</dd>
+                    </div>
+
+                    <div>
+                        <dt>Order Status</dt>
+                        <dd id="order-status">—</dd>
+                    </div>
+
+                </dl>
+
+                <div class="total-section">
+
+                    <span>TOTAL AMOUNT</span>
+
+                    <strong id="total-amount">₱0.00</strong>
+
+                </div>
+
+            </section>
+
+            <footer class="stub-footer">
+
+                <strong>Thank you for choosing us!</strong>
+
+                <p>Please keep this claim stub for verification.</p>
+
+                <small>
+                    This claim stub is not a payment receipt.
+                </small>
+
+            </footer>
+
+        </article>
+
+        <p class="workspace-footer">
+            LaundryShopFlow · Laundry Shop Order Tracking System
+        </p>
+
+    </main>
+
+</body>
+</html>

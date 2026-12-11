@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaundryShopFlow | Order Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-icon" aria-hidden="true">◉</span><span>Laundry<span class="brand-accent">ShopFlow</span><small>ORDER MANAGEMENT</small></span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link active" href="#overview"><span aria-hidden="true">▦</span> Dashboard</a>
+      <a class="nav-link" href="#new-order"><span aria-hidden="true">＋</span> New order</a>
+      <a class="nav-link" href="#orders"><span aria-hidden="true">☷</span> All orders</a>
+    </nav>
+    <div class="side-note"><span class="online-dot"></span> Local workspace<small>Orders saved on this device</small></div>
+  </aside>
+  <main id="overview">
+    <header class="page-header"><div><p class="eyebrow">LAUNDRY OPERATIONS</p><h1>Order management</h1><p class="muted">Manage laundry requests and track every order in one place.</p></div><a class="button primary" href="#new-order">＋ New order</a></header>
+    <section class="stats" aria-label="Order summary">
+      <article class="stat"><div class="stat-label">Total orders <span class="stat-icon blue">▤</span></div><strong id="totalOrders">0</strong><small>All recorded orders</small></article>
+      <article class="stat"><div class="stat-label">In progress <span class="stat-icon amber">◷</span></div><strong id="progressOrders">0</strong><small>Pending or processing</small></article>
+      <article class="stat"><div class="stat-label">Completed <span class="stat-icon green">✓</span></div><strong id="completedOrders">0</strong><small>Completed orders</small></article>
+      <article class="stat"><div class="stat-label">Order value <span class="stat-icon purple">₱</span></div><strong id="totalRevenue">₱0.00</strong><small>All orders, not payments</small></article>
+    </section>
+    <section id="new-order" class="panel">
+      <div class="panel-heading"><div><h2 id="formTitle">Create laundry order</h2><p class="muted">Enter the customer details and select a service.</p></div><span class="tag">Live calculator</span></div>
+      <form id="orderForm">
+        <div class="form-layout">
+          <div class="fields">
+            <label>Customer name <span class="required">*</span><input id="customer" name="customer" type="text" maxlength="100" placeholder="e.g. Juan Dela Cruz" required></label>
+            <label>Contact number<input id="contact" name="contact" type="tel" maxlength="25" placeholder="e.g. 09123456789"></label>
+            <label>Laundry service <span class="required">*</span><select id="service" name="service" required><option value="wash">Wash only — ₱40/kg</option><option value="washDry" selected>Wash & dry — ₱60/kg</option><option value="full">Wash, dry & fold — ₱80/kg</option></select></label>
+            <label>Weight (kg) <span class="required">*</span><input id="weight" name="weight" type="number" min="0.1" max="1000" step="0.1" placeholder="e.g. 5" required></label>
+            <label class="wide">Additional service<select id="addon" name="addon"><option value="none">None</option><option value="express">Express service — ₱50/order</option><option value="pickup">Pickup & delivery — ₱80/order</option></select></label>
+            <label class="wide">Notes<textarea id="notes" name="notes" rows="2" maxlength="300" placeholder="Special washing instructions (optional)"></textarea></label>
+          </div>
+          <aside class="price-box" aria-label="Price calculation"><p class="eyebrow">ORDER ESTIMATE</p><h3>Price breakdown</h3><div class="price-row"><span>Rate per kg</span><strong id="rate">₱60.00</strong></div><div class="price-row"><span>Weight</span><strong id="weightDisplay">0 kg</strong></div><div class="price-row"><span>Laundry subtotal</span><strong id="subtotal">₱0.00</strong></div><div class="price-row"><span>Additional service</span><strong id="addonPrice">₱0.00</strong></div><div class="price-total"><span>Estimated total</span><strong id="grandTotal" aria-live="polite">₱0.00</strong></div><p class="muted small">Total = rate × weight + additional service.</p></aside>
+        </div>
+        <div class="form-footer"><button type="button" id="resetButton" class="button secondary">Clear form</button><button class="button primary" id="submitButton" type="submit">Save order</button></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="orders" class="panel orders-panel"><div class="panel-heading"><div><h2>All laundry orders</h2><p class="muted">Search orders, update their status, or edit details.</p></div></div><div class="filters"><input id="search" type="search" placeholder="Search ID, customer or contact" aria-label="Search orders"><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>Pending</option><option>Processing</option><option>Completed</option></select></div><div class="table-scroll"><table><thead><tr><th>Order / date</th><th>Customer</th><th>Service</th><th>Weight</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orderList"></tbody></table></div><p id="emptyState" class="empty-state">No orders yet. Create your first laundry order above.</p><p id="orderCount" class="small muted" aria-live="polite"></p></section>
+    <footer> LaundryShopFlow · Browser-based order management</footer>
+  </main>
+</body>
+</html>
