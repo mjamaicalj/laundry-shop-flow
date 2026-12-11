@@ -1238,3 +1238,59 @@
     outline: 2px solid #405532;
     outline-offset: 3px;
 }
+
+
+/* =========================================
+   ORDER ACTION DROPDOWN
+========================================= */
+
+.order-actions:has(.order-action-select) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.order-action-select {
+    width: 135px;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 9px 12px;
+
+    border: 1px solid rgba(125, 145, 100, 0.35);
+    border-radius: 10px;
+
+    background: rgba(145, 165, 115, 0.12);
+    backdrop-filter: blur(10px);
+
+    color: inherit;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.order-action-select:hover {
+    background: rgba(145, 165, 115, 0.25);
+    border-color: #82966c;
+}
+
+.order-action-select:focus-visible {
+    outline: 2px solid #82966c;
+    outline-offset: 2px;
+}
+
+.order-action-select option {
+    background: Field;
+    color: FieldText;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .order-action-select {
+        width: 120px;
+        font-size: 12px;
+    }
+}
