@@ -1,0 +1,417 @@
+/* =========================================
+   PAYMENT INTERFACE — DEEP MATCHA
+========================================= */
+
+.lsf-payment-dialog {
+    width: min(520px, calc(100% - 28px));
+    max-height: 84vh;
+    max-height: 84svh;
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: #304329;
+    background: #fffdf8;
+    border: 1px solid #cbd5bf;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px #17261440;
+}
+
+.lsf-payment-dialog::backdrop {
+    background: rgba(24, 38, 22, .48);
+    backdrop-filter: blur(4px);
+}
+
+.lsf-payment-dialog [hidden] {
+    display: none !important;
+}
+
+.payment-content {
+    padding: 24px;
+}
+
+.payment-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.payment-heading h2 {
+    margin: 0 0 5px;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.payment-heading p {
+    margin: 0;
+    color: #687460;
+    font-size: 12px;
+}
+
+.payment-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid #d4ddcb;
+    border-radius: 9px;
+    background: #f3f1e8;
+    color: #405532;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.payment-balance-card {
+    padding: 20px;
+    margin-bottom: 16px;
+    background: linear-gradient(
+        135deg,
+        #e6eddb,
+        #d0dfc0
+    );
+    border: 1px solid #c2d1b4;
+    border-radius: 13px;
+    box-shadow: inset 0 1px 2px #ffffffaa;
+}
+
+.payment-balance-card span {
+    display: block;
+    color: #53674a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.payment-balance-card strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.payment-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #e2e6da;
+    font-size: 13px;
+}
+
+.payment-summary-row > span {
+    color: #687460;
+}
+
+.payment-status-label {
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #eee8d9;
+    color: #806a37;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.payment-status-label.paid {
+    background: #dcebd1;
+    color: #34582a;
+}
+
+.payment-method-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin: 18px 0 12px;
+    background: #edf1e5;
+    border: 1px solid #cbd5bf;
+    border-radius: 11px;
+}
+
+.payment-method-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #405532;
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.payment-method-card strong,
+.payment-method-card small {
+    display: block;
+}
+
+.payment-method-card small {
+    margin-top: 4px;
+    color: #687460;
+    font-size: 11px;
+}
+
+.payment-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+.payment-confirmation input {
+    accent-color: #405532;
+}
+
+.payment-submit {
+    width: 100%;
+    min-height: 42px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #405532;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 6px #30432926;
+}
+
+.payment-submit:hover:not(:disabled) {
+    background: #304329;
+}
+
+.payment-submit:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.payment-message {
+    padding: 11px 13px;
+    margin: 13px 0;
+    border-radius: 8px;
+    background: #edf1e5;
+    color: #405532;
+    font-size: 12px;
+}
+
+.payment-message.error {
+    background: #f1e1db;
+    color: #914c40;
+}
+
+.payment-history {
+    margin-top: 22px;
+}
+
+.payment-history h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.payment-history-item {
+    display: grid;
+    gap: 6px;
+    padding: 13px;
+    margin-bottom: 9px;
+    background: #f5f3ea;
+    border: 1px solid #e0e5d8;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.payment-history-item strong {
+    color: #304329;
+}
+
+.payment-history-item small {
+    color: #687460;
+    overflow-wrap: anywhere;
+}
+
+.payment-history-empty {
+    color: #687460;
+    font-size: 12px;
+}
+
+.payment-action {
+    background: #e1ead5;
+    color: #405532;
+}
+
+.payment-action:hover {
+    background: #cbdcbb;
+    color: #304329;
+}
+
+.payment-action svg {
+    width: 17px;
+    height: 17px;
+}
+
+@media (max-width: 600px) {
+
+    .payment-content {
+        padding: 17px;
+    }
+
+    .payment-heading h2 {
+        font-size: 19px;
+    }
+
+    .payment-balance-card strong {
+        font-size: 28px;
+    }
+}
+
+/* =========================================
+   CUSTOMER PAYMENT TYPOGRAPHY IMPROVEMENTS
+========================================= */
+
+#customer-payment-panel h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#customer-payment-claim {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#customer-payment-panel .payment-balance-card {
+    padding: 24px;
+}
+
+#customer-payment-panel .payment-balance-card span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#customer-payment-panel .payment-balance-card strong {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+#customer-payment-panel .payment-summary-row {
+    font-size: 16px;
+    padding: 16px 0;
+}
+
+#customer-payment-panel .payment-summary-row strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#customer-payment-panel .payment-status-label {
+    font-size: 13px;
+    padding: 7px 14px;
+}
+
+#customer-payment-panel .payment-method-card {
+    padding: 18px;
+}
+
+#customer-payment-panel .payment-method-card strong {
+    font-size: 16px;
+}
+
+#customer-payment-panel .payment-method-card small {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#customer-payment-panel .payment-history h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#customer-payment-panel .payment-history-item {
+    padding: 18px;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#customer-payment-panel .payment-history-item strong {
+    font-size: 16px;
+}
+
+#customer-payment-panel .payment-history-item small {
+    font-size: 13px;
+}
+
+#customer-payment-panel .payment-history-empty,
+#customer-payment-panel .payment-message {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+
+    #customer-payment-panel h2 {
+        font-size: 20px;
+    }
+
+    #customer-payment-panel .payment-balance-card strong {
+        font-size: 30px;
+    }
+
+    #customer-payment-panel .payment-summary-row,
+    #customer-payment-panel .payment-summary-row strong {
+        font-size: 14px;
+    }
+}
+
+
+/* HITPAY SANDBOX CHECKOUT */
+
+#hitpay-checkout-panel {
+    margin-top: 18px;
+}
+
+#hitpay-checkout-panel[hidden] {
+    display: none;
+}
+
+.hitpay-checkout-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    border: 1px solid #536b44;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #59734a, #35492d);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.hitpay-checkout-button:hover {
+    opacity: 0.9;
+}
+
+.hitpay-checkout-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.hitpay-checkout-button:focus-visible {
+    outline: 3px solid #9bb58b;
+    outline-offset: 3px;
+}
+
+.hitpay-checkout-note {
+    margin-top: 9px;
+    font-size: 12px;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.hitpay-checkout-message {
+    margin-top: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.hitpay-checkout-message:empty {
+    display: none;
+}

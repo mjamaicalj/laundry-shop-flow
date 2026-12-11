@@ -11,10 +11,13 @@
     <link rel="stylesheet" href="/css/dashboard.css">
     <link rel="stylesheet" href="/css/orders.css?v=shared-v1">
 
-    <script src="/js/orders.js?v=shared-v1" defer></script>
+    <link rel="stylesheet" href="/css/payments.css?v=1">
+    <script src="/js/payments-ui.js?v=1" defer></script>
+    <script src="/js/orders.js?v=payments-v1" defer></script>
     <link rel="stylesheet" href="/css/modal.css?v=shared-v1">
     <script src="/js/modal.js?v=shared-v1" defer></script>
     <link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/orders-toast.css">
 </head>
 
 <body class="dashboard-body orders-body">
@@ -434,39 +437,37 @@
 
                         <h3>Customer Information</h3>
 
-                        <label for="customer-search">
-                            Find registered customer
-                        </label>
+                        <label for="customer-type">Customer Type</label>
 
-                        <div class="customer-search-row">
+<select id="customer-type">
+    <option value="walkin">Walk-in Customer</option>
+    <option value="registered">Registered Customer</option>
+</select>
 
-                            <input type="search"
-                                   id="customer-search"
-                                   placeholder="Name or email"
-                                   maxlength="150">
+<div id="registered-customer-fields" hidden>
 
-                            <button type="button"
-                                    id="find-customer"
-                                    class="order-secondary">
+    <label for="customer-search">
+        Search registered customer
+    </label>
 
-                                Find
+    <input type="search"
+           id="customer-search"
+           placeholder="Search name or email"
+           maxlength="150">
 
-                            </button>
+    <button type="button"
+            id="find-customer"
+            hidden>Find</button>
 
-                        </div>
+    <label for="customer-id">
+        Select Customer
+    </label>
 
-                        <label for="customer-id">
-                            Customer account
-                        </label>
+    <select id="customer-id" name="customer_id">
+        <option value="">Select registered customer</option>
+    </select>
 
-                        <select id="customer-id"
-                                name="customer_id">
-
-                            <option value="">
-                                Walk-in customer
-                            </option>
-
-                        </select>
+</div>
 
                         <label for="customer-name">
                             Customer name
