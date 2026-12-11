@@ -43,10 +43,197 @@ function setText(id, value) {
     $(id).textContent = value ?? '—';
 }
 
+let lsfGlassToast = null;
+let lsfToastTimer = null;
+let lsfToastSource = null;
+
+function dismissGlassToast() {
+
+    clearTimeout(lsfToastTimer);
+
+    if (!lsfGlassToast) return;
+
+    const toast = lsfGlassToast;
+
+    lsfGlassToast = null;
+    lsfToastSource = null;
+
+    toast.classList.add('toast-leaving');
+
+    setTimeout(() => {
+        toast.remove();
+    }, 200);
+}
+
+function showGlassToast(id, text, type) {
+
+    dismissGlassToast();
+
+    const value = String(type).toLowerCase();
+    const content = String(text);
+
+    const failed =
+        type === true ||
+        /error|danger|fail/.test(value) ||
+        /failed|unable to|access denied/i.test(content);
+
+    const success =
+        /success|^ok$/.test(value) ||
+        /successfully/i.test(content);
+
+    const processing =
+        !failed && !success &&
+        /saving|updating|deleting|processing|loading|please wait|recording|creating/i.test(content);
+
+    const state = failed
+        ? 'error'
+        : success
+            ? 'success'
+            : processing
+                ? 'loading'
+                : 'info';
+
+    const titles = {
+        success: 'Success!',
+        error: 'Action Failed',
+        loading: 'Processing...',
+        info: 'Notification'
+    };
+
+    const symbols = {
+        success: '✓',
+        error: '!',
+        loading: '↻',
+        info: 'i'
+    };
+
+    const toast = document.createElement('div');
+
+    toast.className = `lsf-glass-toast toast-${state}`;
+
+    toast.setAttribute(
+        'role',
+        failed ? 'alert' : 'status'
+    );
+
+    toast.setAttribute('aria-atomic', 'true');
+
+    const icon = document.createElement('div');
+    icon.className = 'lsf-toast-icon';
+    icon.textContent = symbols[state];
+    icon.setAttribute('aria-hidden', 'true');
+
+    const body = document.createElement('div');
+    body.className = 'lsf-toast-body';
+
+    const title = document.createElement('strong');
+    title.textContent = titles[state];
+
+    const description = document.createElement('p');
+    description.textContent = content;
+
+    body.append(title, description);
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'lsf-toast-close';
+    close.textContent = '×';
+    close.setAttribute('aria-label', 'Close notification');
+
+    close.addEventListener('click', () => {
+        if (lsfGlassToast === toast) {
+            dismissGlassToast();
+        }
+    });
+
+    toast.append(icon, body, close);
+
+    if (state === 'success' || state === 'loading') {
+
+        const progress = document.createElement('div');
+
+        progress.className = 'lsf-toast-progress';
+
+        toast.append(progress);
+    }
+
+    const dialogs = document.querySelectorAll('dialog[open]');
+
+    const host =
+        dialogs[dialogs.length - 1] || document.body;
+
+    // Native popover keeps the notification
+    // above the modal and its blurred backdrop.
+
+    if (typeof toast.showPopover === 'function') {
+        toast.setAttribute('popover', 'manual');
+    }
+
+    host.append(toast);
+
+    if (typeof toast.showPopover === 'function') {
+        toast.showPopover();
+    }
+
+    lsfGlassToast = toast;
+    lsfToastSource = id;
+
+    if (host !== document.body) {
+
+        host.addEventListener('close', () => {
+
+            if (lsfGlassToast !== toast) return;
+
+            document.body.append(toast);
+
+            if (typeof toast.showPopover === 'function') {
+                toast.showPopover();
+            }
+
+        }, { once: true });
+    }
+
+    if (state === 'success' || state === 'info') {
+
+        lsfToastTimer = setTimeout(
+            dismissGlassToast,
+            state === 'success' ? 4000 : 6000
+        );
+    }
+}
+
 function message(id, text = '', type = '') {
+
     const element = $(id);
+
     element.textContent = text;
     element.className = `order-message ${type}`;
+
+    if (!text) {
+
+        if (
+            lsfToastSource === id &&
+            lsfGlassToast?.classList.contains('toast-loading')
+        ) {
+            dismissGlassToast();
+        }
+
+        return;
+    }
+
+    try {
+
+        showGlassToast(id, text, type);
+
+        element.classList.add('lsf-toast-moved');
+
+    } catch (error) {
+
+        // Keep the original message visible
+        // if the floating notification fails.
+
+        console.error('[Toast]', error.message);
+    }
 }
 
 function currency(value) {
@@ -548,6 +735,7 @@ async function loadOrders() {
         hasMore = result.hasMore;
 
         renderOrders(result.orders);
+        window.LsfPayments?.mount();
 
         setText('page-indicator', `Page ${currentPage}`);
 
@@ -698,7 +886,7 @@ async function loadCustomers(search = '') {
 
     select.replaceChildren();
 
-    addOption(select, '', 'Walk-in customer');
+    addOption(select, '', 'Select registered customer');
 
     for (const customer of customers) {
 
@@ -769,44 +957,76 @@ $('customer-id').addEventListener(
     updateCustomerFields
 );
 
-$('find-customer').addEventListener('click', async () => {
+let customerSearchTimer = null;
 
-    if (saving || customerSearching) return;
+function syncCustomerType() {
+    const registered =
+        $('customer-type').value === 'registered';
 
-    customerSearching = true;
+    $('registered-customer-fields').hidden = !registered;
+    $('customer-id').required = registered;
+    $('customer-id').disabled = !registered;
+}
 
-    $('find-customer').disabled = true;
-    $('save-order').disabled = true;
+function queueCustomerSearch() {
+    clearTimeout(customerSearchTimer);
 
-    try {
+    customerSearchTimer = setTimeout(async () => {
 
-        await loadCustomers(
-            $('customer-search').value.trim()
-        );
+        if (
+            saving ||
+            !orderDialog.open ||
+            $('customer-type').value !== 'registered'
+        ) return;
 
-        message(
-            'form-message',
-            `${customers.length} customer accounts found.`
-        );
+        if (customerSearching) {
+            queueCustomerSearch();
+            return;
+        }
 
-    } catch (error) {
+        customerSearching = true;
 
-        message(
-            'form-message',
-            error.message,
-            'error'
-        );
+        $('save-order').disabled = true;
+        $('customer-type').disabled = true;
+        $('customer-id').disabled = true;
 
-    } finally {
+        try {
+            await loadCustomers(
+                $('customer-search').value.trim()
+            );
 
-        customerSearching = false;
+        } catch (error) {
+            message('form-message', error.message, true);
 
-        $('find-customer').disabled = false;
-        $('save-order').disabled = false;
+        } finally {
+            customerSearching = false;
+            $('save-order').disabled = false;
+            $('customer-type').disabled = false;
+            syncCustomerType();
+        }
 
+    }, 350);
+}
+
+$('customer-type').addEventListener('change', () => {
+
+    clearTimeout(customerSearchTimer);
+
+    $('customer-id').value = '';
+    $('customer-search').value = '';
+
+    updateCustomerFields();
+    syncCustomerType();
+
+    if ($('customer-type').value === 'registered') {
+        queueCustomerSearch();
     }
-
 });
+
+$('customer-search').addEventListener(
+    'input',
+    queueCustomerSearch
+);
 
 // =========================================
 // AUTOMATIC PRICE CALCULATOR
@@ -956,13 +1176,16 @@ async function openOrderForm(order = null) {
     editingOrder = order;
 
     orderForm.reset();
+    clearTimeout(customerSearchTimer);
+    $('customer-type').value = 'walkin';
+    syncCustomerType();
 
     $('customer-id').replaceChildren();
 
     addOption(
         $('customer-id'),
         '',
-        'Walk-in customer'
+        'Select registered customer'
     );
 
     $('customer-name').readOnly = false;
@@ -1000,6 +1223,11 @@ async function openOrderForm(order = null) {
         }
 
         $('customer-id').value = order.customer_id ?? '';
+
+        $('customer-type').value =
+            order.customer_id ? 'registered' : 'walkin';
+
+        syncCustomerType();
 
         $('customer-name').value =
             order.customer_name || '';

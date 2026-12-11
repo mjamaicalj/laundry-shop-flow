@@ -263,6 +263,9 @@ function renderTracking() {
 
     $('tracking-empty').hidden = Boolean(order);
 
+    window.LsfCustomerPayments?.load(order?.id);
+    window.LsfHitPayCheckout?.load(order?.id);
+
     if (!order) return;
 
     $('tracking-claim').textContent =
