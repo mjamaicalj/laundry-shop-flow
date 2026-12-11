@@ -257,18 +257,18 @@ export async function recordCashPayment(
         // is still awaiting confirmation.
 
         const pendingOnlinePayment = payments.some(
-            payment =>
-                payment.payment_method === 'gcash' &&
-                payment.payment_status === 'pending'
-        );
+    payment =>
+        ['gcash', 'online'].includes(payment.payment_method) &&
+        payment.payment_status === 'pending'
+);
 
-        if (pendingOnlinePayment) {
+if (pendingOnlinePayment) {
 
-            throw paymentError(
-                'A GCash payment is still pending.',
-                409
-            );
-        }
+    throw paymentError(
+        'An online payment is still pending.',
+        409
+    );
+}
 
         // Replace previous unpaid cash placeholders.
         // Preserve the original payment history.

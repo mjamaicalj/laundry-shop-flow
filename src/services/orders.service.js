@@ -1022,51 +1022,87 @@ export async function updateOrder(user, orderId, data) {
 // =========================================
 
 export async function updateOrderStatus(
-
     user,
-
     orderId,
-
     data = {}
-
 ) {
 
     requireOperator(user);
 
-    if (!data || typeof data !== 'object' ||
-        Array.isArray(data)) {
+    if (
+        !data ||
+        typeof data !== 'object' ||
+        Array.isArray(data)
+    ) {
 
         throw orderError('Invalid status information.');
-
     }
 
     const remarks = textValue(
-
         data.remarks,
-
         'Status remarks',
-
         500
-
     );
 
     return withTransaction(async client => {
 
         const existing = await lockOrder(
-
             client,
-
             orderId
-
         );
+
+        // =====================================
+        // VALIDATE LAUNDRY STATUS TRANSITION
+        // =====================================
 
         validateStatusTransition(
-
             existing.status,
-
             data.status
-
         );
+
+        // =====================================
+        // LAUNDRY RELEASE PAYMENT VALIDATION
+        // =====================================
+
+        if (data.status === 'claimed') {
+
+            const paymentResult = await client.query(`
+
+                SELECT
+
+                    COALESCE(SUM(amount), 0) >= (
+
+                        SELECT total_price
+
+                        FROM orders
+
+                        WHERE id = $1
+
+                    ) AS fully_paid
+
+                FROM payments
+
+                WHERE order_id = $1
+
+                AND payment_status = 'paid'
+
+            `, [existing.id]);
+
+            const fullyPaid =
+                paymentResult.rows[0]?.fully_paid === true;
+
+            if (!fullyPaid) {
+
+                throw orderError(
+                    'Laundry cannot be released until the full payment is settled.',
+                    409
+                );
+            }
+        }
+
+        // =====================================
+        // UPDATE LAUNDRY STATUS
+        // =====================================
 
         const result = await client.query(`
 
@@ -1074,11 +1110,11 @@ export async function updateOrderStatus(
 
             SET
 
-             status = $1::varchar,
+                status = $1::varchar,
 
                 ready_at = CASE
 
-                   WHEN $1::varchar = 'ready'
+                    WHEN $1::varchar = 'ready'
 
                     THEN NOW()
 
@@ -1088,7 +1124,7 @@ export async function updateOrderStatus(
 
                 claimed_at = CASE
 
-                   WHEN $1::varchar = 'claimed'
+                    WHEN $1::varchar = 'claimed'
 
                     THEN NOW()
 
@@ -1103,25 +1139,20 @@ export async function updateOrderStatus(
             RETURNING *
 
         `, [
-
             data.status,
-
             existing.id
-
         ]);
 
+        // =====================================
+        // RECORD LAUNDRY STATUS HISTORY
+        // =====================================
+
         await recordHistory(
-
             client,
-
             existing.id,
-
             user.id,
-
             data.status,
-
             remarks || `Order changed to ${data.status}.`
-
         );
 
         return result.rows[0];

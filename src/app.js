@@ -29,6 +29,9 @@ import ordersRoutes from './routes/orders.routes.js';
 
 import paymentsRoutes from './routes/payments.routes.js';
 
+import hitpayWebhookRoutes
+    from './routes/hitpay-webhook.routes.js';
+
 import servicesRoutes from './routes/services.routes.js';
 
 import staffRoutes from './routes/staff.routes.js';
@@ -72,6 +75,15 @@ export function createApp({
     }
 
 }));
+
+// HITPAY WEBHOOK — BEFORE JSON PARSING
+
+app.use('/api/webhooks', hitpayWebhookRoutes);
+
+app.use(express.json({
+    limit: '100kb'
+}));
+
 
     app.use(express.json({
         limit: '100kb'
@@ -177,25 +189,17 @@ export function createApp({
         }
 
         const allowedStatuses = [
-
-            400,
-
-            401,
-
-            403,
-
-            404,
-
-            409,
-
-            413,
-
-            415,
-
-            429
-
-        ];
-
+    400,
+    401,
+    403,
+    404,
+    409,
+    413,
+    415,
+    429,
+    502,
+    503
+];
         const status = allowedStatuses.includes(
             error.status
         )
