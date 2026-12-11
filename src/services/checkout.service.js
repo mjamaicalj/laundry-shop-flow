@@ -331,10 +331,13 @@ const client = await pool.connect();
         // Prevent duplicate payment requests.
 
         console.error(
-            'HitPay checkout requires verification:',
-            reservation.id,
-            error.status || error.name
-        );
+    'HitPay checkout requires verification:',
+    {
+        paymentId: reservation.id,
+        status: error.status || 500,
+        message: error.message
+    }
+);
 
         throw checkoutError(
             'Payment request could not be confirmed. Please contact the shop before retrying.',
