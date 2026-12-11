@@ -1472,3 +1472,29 @@
         transform: translateY(0);
     }
 }
+
+/* OVERRIDE ORIGINAL ACTION BUTTON HOVER */
+
+#orders-table-body .order-action-menu .order-action,
+#orders-table-body .order-action-menu .order-action:hover,
+#orders-table-body .order-action-menu .order-action:active,
+#orders-table-body .order-action-menu .order-action:focus {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+    color: inherit !important;
+}
+
+#orders-table-body .order-action-menu .order-action:hover {
+    background: rgba(128, 128, 128, 0.15) !important;
+}
+
+#orders-table-body .order-action-menu .order-action.danger {
+    color: #b74747 !important;
+}
+
+#orders-table-body .order-action-menu .order-action.danger:hover {
+    background: rgba(183, 71, 71, 0.10) !important;
+}
