@@ -709,6 +709,69 @@ function renderOrders(orders) {
 // LOAD AND FILTER ORDERS
 // =========================================
 
+
+
+function initializeActionDropdowns() {
+
+    document.querySelectorAll(
+        '#orders-table-body .order-actions'
+    ).forEach(wrapper => {
+
+        if (wrapper.querySelector('.order-action-select')) {
+            return;
+        }
+
+        const buttons = Array.from(
+            wrapper.querySelectorAll('button, a')
+        );
+
+        if (!buttons.length) return;
+
+        const dropdown = document.createElement('select');
+
+        dropdown.className = 'order-action-select';
+
+        dropdown.setAttribute('aria-label', 'Order actions');
+
+        dropdown.add(new Option('Actions', ''));
+
+        buttons.forEach((button, index) => {
+
+            const label = button.classList.contains('payment-action')
+                ? 'Payment'
+                : button.textContent.trim() ||
+                  button.title ||
+                  button.getAttribute('aria-label');
+
+            const option = new Option(label, String(index));
+
+            option.disabled = button.disabled === true;
+
+            dropdown.add(option);
+
+            button.style.display = 'none';
+
+        });
+
+        dropdown.addEventListener('change', () => {
+
+            if (dropdown.value === '') return;
+
+            const button = buttons[Number(dropdown.value)];
+
+            dropdown.value = '';
+
+            if (button && !button.disabled) {
+                button.click();
+            }
+
+        });
+
+        wrapper.append(dropdown);
+
+    });
+
+}
 async function loadOrders() {
 
     if (loading) return false;
@@ -735,7 +798,8 @@ async function loadOrders() {
         hasMore = result.hasMore;
 
         renderOrders(result.orders);
-        window.LsfPayments?.mount();
+        await window.LsfPayments?.mount();
+initializeActionDropdowns();
 
         setText('page-indicator', `Page ${currentPage}`);
 
