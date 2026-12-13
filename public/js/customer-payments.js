@@ -84,14 +84,14 @@
 
             const heading = document.createElement('strong');
 
-           const method =
-    payment.payment_method === 'online'
-        ? 'HitPay (Sandbox)'
-        : payment.payment_method === 'gcash'
-            ? 'GCash'
-            : payment.payment_method === 'cash'
-                ? 'Cash'
-                : 'Unknown';
+            const method =
+                payment.payment_method === 'online'
+                    ? 'HitPay (Sandbox)'
+                    : payment.payment_method === 'gcash'
+                        ? 'GCash'
+                        : payment.payment_method === 'cash'
+                            ? 'Cash'
+                            : 'Unknown';
 
             heading.textContent =
                 `${method} - ${money(payment.amount)}`;
@@ -135,6 +135,68 @@
 
     function renderSummary(summary) {
 
+        document.getElementById(
+            'customer-delivery-breakdown'
+        )?.remove();
+
+        const totalRow =
+            $('customer-payment-total').parentElement;
+
+        const delivery =
+            summary.delivery_method === 'delivery';
+
+        totalRow.querySelector('span').textContent =
+            delivery
+                ? 'Total Amount'
+                : 'Total Laundry Price';
+
+        // =================================
+        // DELIVERY PAYMENT BREAKDOWN
+        // =================================
+
+        if (delivery) {
+
+            const breakdown = document.createElement('div');
+
+            breakdown.id = 'customer-delivery-breakdown';
+
+            const subtotal =
+                Number(summary.total_amount) -
+                Number(summary.additional_fee || 0) -
+                Number(summary.delivery_fee || 0);
+
+            const fields = [
+                ['Laundry Subtotal', subtotal],
+                ['Additional Fee', summary.additional_fee || 0],
+                ['Delivery Fee', summary.delivery_fee]
+            ];
+
+            for (const [label, value] of fields) {
+
+                const row = document.createElement('div');
+
+                row.className = 'payment-summary-row';
+
+                const name = document.createElement('span');
+
+                name.textContent = label;
+
+                const amount = document.createElement('strong');
+
+                amount.textContent = money(value);
+
+                row.append(name, amount);
+
+                breakdown.append(row);
+            }
+
+            totalRow.before(breakdown);
+        }
+
+        // =================================
+        // PAYMENT INFORMATION
+        // =================================
+
         $('customer-payment-claim').textContent =
             `Claim Number: ${summary.claim_number}`;
 
@@ -157,10 +219,45 @@
             summary.payment_status === 'paid'
         );
 
-        $('customer-payment-instructions').textContent =
-            Number(summary.balance) === 0
-                ? 'Your laundry order is fully paid.'
-                : 'Please settle your remaining balance at the laundry shop.';
+        // =================================
+        // HIDE CASH CARD WHEN FULLY PAID
+        // =================================
+
+        const instructions =
+            $('customer-payment-instructions');
+
+        const cashCard =
+            instructions.closest('.payment-method-card');
+
+        const fullyPaid =
+            summary.payment_status === 'paid' ||
+            Number(summary.balance) <= 0;
+
+        if (cashCard) {
+
+            cashCard.hidden = fullyPaid;
+
+            if (fullyPaid) {
+
+                cashCard.style.setProperty(
+                    'display',
+                    'none',
+                    'important'
+                );
+
+            } else {
+
+                cashCard.style.removeProperty('display');
+            }
+        }
+
+        instructions.textContent = fullyPaid
+            ? ''
+            : 'Please settle your remaining balance at the laundry shop.';
+
+        // =================================
+        // TRANSACTION HISTORY
+        // =================================
 
         renderHistory(summary.payments);
 
@@ -212,13 +309,19 @@
                 `/api/payments/orders/${encodeURIComponent(orderId)}`,
                 {
                     credentials: 'same-origin',
+
                     cache: 'no-store',
+
                     signal: AbortSignal.any([
                         controller.signal,
                         AbortSignal.timeout(30000)
                     ])
                 }
             );
+
+            // =================================
+            // HANDLE EXPIRED SESSION
+            // =================================
 
             if (response.status === 401) {
 
@@ -255,21 +358,36 @@
 
             renderSummary(data.summary);
 
+            // =================================
+            // AUTOMATIC PAYMENT STATUS REFRESH
+            // =================================
+
             for (let attempt = 0; attempt < 15; attempt++) {
 
-                const pendingOnline = data.summary.payments.some(
-                    payment =>
-                        ['online', 'gcash'].includes(payment.payment_method) &&
-                        payment.payment_status === 'pending'
-                );
+                const pendingOnline =
+                    data.summary.payments.some(
+                        payment =>
+                            ['online', 'gcash'].includes(
+                                payment.payment_method
+                            ) &&
+                            payment.payment_status === 'pending'
+                    );
 
-                if (!pendingOnline || Number(data.summary.balance) <= 0) {
+                if (
+                    !pendingOnline ||
+                    Number(data.summary.balance) <= 0
+                ) {
                     break;
                 }
 
-                await new Promise(resolve => setTimeout(resolve, 3000));
+                await new Promise(
+                    resolve => setTimeout(resolve, 3000)
+                );
 
-                if (version !== loadVersion || controller.signal.aborted) {
+                if (
+                    version !== loadVersion ||
+                    controller.signal.aborted
+                ) {
                     return;
                 }
 
@@ -277,7 +395,9 @@
                     `/api/payments/orders/${encodeURIComponent(orderId)}`,
                     {
                         credentials: 'same-origin',
+
                         cache: 'no-store',
+
                         signal: AbortSignal.any([
                             controller.signal,
                             AbortSignal.timeout(30000)
@@ -289,11 +409,17 @@
 
                 const updated = await updatedResponse.json();
 
-                if (version !== loadVersion || controller.signal.aborted) {
+                if (
+                    version !== loadVersion ||
+                    controller.signal.aborted
+                ) {
                     return;
                 }
 
-                if (!updated.success || !Array.isArray(updated.summary?.payments)) {
+                if (
+                    !updated.success ||
+                    !Array.isArray(updated.summary?.payments)
+                ) {
                     break;
                 }
 
@@ -301,8 +427,12 @@
 
                 renderSummary(data.summary);
 
+                // Refresh HitPay checkout after payment.
+
                 if (Number(data.summary.balance) <= 0) {
+
                     window.LsfHitPayCheckout?.load(orderId);
+
                     break;
                 }
             }
@@ -312,7 +442,9 @@
             if (
                 version !== loadVersion ||
                 controller.signal.aborted
-            ) return;
+            ) {
+                return;
+            }
 
             message.hidden = false;
 
@@ -330,6 +462,10 @@
             }
         }
     }
+
+    // =====================================
+    // PUBLIC CUSTOMER PAYMENT FUNCTIONS
+    // =====================================
 
     window.LsfCustomerPayments = { load };
 

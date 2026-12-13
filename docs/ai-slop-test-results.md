@@ -218,3 +218,43 @@ ChatGPT was also used to assist with project planning and baseline documentation
 The engineered version will undergo code review, improvements, validation, and automated testing before deployment.
 
 Final AI usage, engineering improvements, and test results will be documented in the main project README.
+
+
+## 11. Engineered System Implementation
+
+The original AI-generated dashboard was preserved
+as the unreviewed baseline implementation.
+
+The engineered LaundryShopFlow application extends
+the prototype with:
+
+- Modular Node.js and Express architecture.
+- PostgreSQL database integration.
+- Secure authentication and role authorization.
+- Owner, Staff and Customer dashboards.
+- Registered and walk-in customer management.
+- Server-side pricing and validation.
+- Enhanced laundry progress tracking.
+- Store pickup and fixed-rate home delivery.
+- Cash and HitPay GCash sandbox payments.
+- Automatic payment verification.
+- QR claim and paid-order release validation.
+- Resend email notifications in test mode.
+- Automated tests and REST API documentation.
+- Responsive Deep Matcha user interface.
+
+### Historical Comparative Results
+
+| Version | Passed | Failed | Passing Rate |
+|---|---:|---:|---:|
+| Original AI Slop | 10/11 | 1 | 90.91% |
+| Engineered System | 11/11 | 0 | 100% |
+
+The original calculator accepted excessive decimal
+precision. The engineered pricing utility rejects
+weights with more than two decimal places.
+
+The comparison covers 11 shared pricing scenarios
+and does not represent the entire application test suite.
+
+Final release test results are documented separately.

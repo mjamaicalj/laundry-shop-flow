@@ -40,6 +40,14 @@ const hitpaySchema = await readFile(
 
 await client.query(hitpaySchema);
 
+        // Initialize home delivery schema.
+        const deliverySchema = await readFile(
+            new URL('./delivery.sql', import.meta.url),
+            'utf8'
+        );
+
+        await client.query(deliverySchema);
+
         await client.query('COMMIT');
 
         console.log('====================================');

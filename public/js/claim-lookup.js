@@ -232,6 +232,84 @@ function renderOrder(order) {
 
     renderPickupNotice(status);
 
+    const delivery = order.delivery_method === 'delivery';
+
+    document.querySelectorAll(
+        '.lookup-delivery-detail'
+    ).forEach(item => item.remove());
+
+    $('result-pickup').parentElement.hidden = delivery;
+
+    if (delivery) {
+
+        const labels = {
+            pending: 'Pending Delivery',
+            out_for_delivery: 'Out for Delivery',
+            delivered: 'Delivered'
+        };
+
+        const details = document.querySelector('.lookup-details');
+
+        const fields = [
+            ['Receiving Method', 'Home Delivery'],
+            ['Barangay', order.delivery_barangay],
+            ['Municipality', 'Lingayen, Pangasinan'],
+            ['Delivery Address', order.delivery_address],
+            ['Delivery Contact', order.delivery_contact],
+            ['Delivery Status', labels[order.delivery_status]],
+            ['Delivery Fee', currency(order.delivery_fee)]
+        ];
+
+        for (const [label, value] of fields) {
+
+            const row = document.createElement('div');
+
+            row.className = 'lookup-delivery-detail';
+
+            const dt = document.createElement('dt');
+            dt.textContent = label;
+
+            const dd = document.createElement('dd');
+            dd.textContent = value || 'Not available';
+
+            row.append(dt, dd);
+            details.append(row);
+        }
+
+        const notice = $('pickup-notice');
+
+        notice.className = 'pickup-notice';
+
+        if (order.delivery_status === 'delivered') {
+
+            statusBadge.textContent = 'Delivered';
+
+            notice.textContent =
+                'This laundry order has been delivered.';
+
+        } else if (order.delivery_status === 'out_for_delivery') {
+
+            statusBadge.textContent = 'Out for Delivery';
+
+            notice.textContent =
+                'This laundry order is out for delivery.';
+
+        } else if (order.status === 'ready') {
+
+            statusBadge.textContent = 'Ready for Delivery';
+
+            notice.textContent =
+                'Verify full payment before dispatching the laundry.';
+
+        } else {
+
+            notice.classList.add('warning');
+
+            notice.textContent =
+                'Home delivery requested. Laundry is still being processed.';
+        }
+    }
+
     $('claim-stub-link').href =
         `/claim-stub.html?id=${encodeURIComponent(order.id)}`;
 

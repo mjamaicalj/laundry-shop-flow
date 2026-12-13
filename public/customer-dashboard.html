@@ -14,12 +14,14 @@
     <link rel="stylesheet" href="/css/responsive.css?v=1">
     <link rel="stylesheet" href="/css/staff-dashboard.css">
     <link rel="stylesheet" href="/css/customer-dashboard.css">
+    <link rel="stylesheet" href="/css/matcha-tracker.css?v=1">
 
     <link rel="stylesheet" href="/css/payments.css?v=1">
 
-    <script src="/js/customer-payments.js?v=1" defer></script>
+    <script src="/js/customer-payments.js?v=delivery-v1" defer></script>
     <script src="/js/hitpay-checkout.js?v=1" defer></script>
-    <script src="/js/customer-dashboard.js?v=payments-v1" defer></script>
+    <script src="/js/customer-dashboard.js?v=delivery-v1" defer></script>
+    <script src="/js/matcha-tracker.js?v=1" defer></script>
 </head>
 
 <body class="dashboard-body orders-body services-body">
@@ -139,7 +141,7 @@
 
                     <p>
                         Track your laundry and check when
-                        your orders are ready for pickup.
+                        your orders are ready for pickup or delivery.
                     </p>
                 </div>
 
@@ -177,15 +179,15 @@
                     </article>
 
                     <article class="operation-stat">
-                        <span>Ready for Pickup</span>
+                        <span>Ready Orders</span>
                         <strong id="ready-orders">0</strong>
-                        <small>Available for collection</small>
+                        <small>Ready for pickup or delivery</small>
                     </article>
 
                     <article class="operation-stat">
-                        <span>Claimed</span>
+                        <span>Completed</span>
                         <strong id="claimed-orders">0</strong>
-                        <small>Completed collections</small>
+                        <small>Collected or delivered orders</small>
                     </article>
 
                 </div>
@@ -220,7 +222,92 @@
 
                         <p id="tracking-pickup"></p>
 
-                        <a id="tracking-stub"
+                        <section id="customer-delivery-panel"
+         class="payment-history">
+
+    <h3>Receiving Method</h3>
+
+    <p id="customer-delivery-method"></p>
+
+    <p id="customer-delivery-progress" hidden></p>
+
+    <button type="button"
+            id="request-delivery-button"
+            class="customer-primary"
+            hidden>
+        Request Home Delivery
+    </button>
+
+    <form id="customer-delivery-form" hidden>
+
+        <h3>Delivery Details</h3>
+
+        <label for="customer-delivery-barangay">
+            Barangay
+        </label>
+
+        <select id="customer-delivery-barangay" required>
+            <option value="">Select barangay</option>
+        </select>
+
+        <label>Municipality</label>
+
+        <input value="Lingayen, Pangasinan" readonly>
+
+        <label for="customer-delivery-address">
+            Complete Address
+        </label>
+
+        <textarea id="customer-delivery-address"
+                  rows="3"
+                  maxlength="500"
+                  required></textarea>
+
+        <label for="customer-delivery-contact">
+            Contact Number
+        </label>
+
+        <input id="customer-delivery-contact"
+               type="tel"
+               maxlength="20"
+               required>
+
+        <div class="payment-summary-row">
+            <span>Current Laundry Amount</span>
+            <strong id="delivery-current-total"></strong>
+        </div>
+
+        <div class="payment-summary-row">
+            <span>Delivery Fee</span>
+            <strong>&#8369;50.00</strong>
+        </div>
+
+        <div class="payment-summary-row">
+            <span>Total Amount</span>
+            <strong id="delivery-new-total"></strong>
+        </div>
+
+        <button type="submit"
+                id="confirm-delivery-button"
+                class="customer-primary">
+            Confirm Home Delivery
+        </button>
+
+        <button type="button"
+                id="cancel-delivery-button"
+                class="order-secondary">
+            Cancel
+        </button>
+
+    </form>
+
+    <p id="customer-delivery-message"
+       role="status"
+       aria-live="polite"></p>
+
+</section>
+
+<a id="tracking-stub"
                            class="customer-primary">
                             View Claim Stub
                         </a>
@@ -285,7 +372,8 @@
 
         </div>
 
-        <div class="payment-method-card">
+        <div id="customer-cash-payment-card"
+     class="payment-method-card">
 
             <div class="payment-method-icon"
                  aria-hidden="true">

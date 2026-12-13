@@ -198,19 +198,48 @@ export async function getOwnerAnalytics() {
 
                 COUNT(*) FILTER (
 
-                    WHERE status = 'ready'
+                    WHERE status = 'ready' AND delivery_method = 'self_pickup'
 
                 )::int AS awaiting_pickup,
 
                 COUNT(*) FILTER (
 
-                    WHERE status = 'ready'
+                    WHERE status = 'ready' AND delivery_method = 'self_pickup'
 
                     AND expected_pickup_at IS NOT NULL
 
                     AND expected_pickup_at < NOW()
 
-                )::int AS overdue_pickup
+                )::int AS overdue_pickup,
+
+                COUNT(*) FILTER (
+                    WHERE delivery_method = 'delivery'
+                )::int AS total_deliveries,
+
+                COUNT(*) FILTER (
+                    WHERE delivery_status = 'pending'
+                )::int AS pending_delivery,
+
+                COUNT(*) FILTER (
+                    WHERE delivery_status = 'out_for_delivery'
+                )::int AS out_for_delivery,
+
+                COUNT(*) FILTER (
+                    WHERE delivery_status = 'delivered'
+                )::int AS completed_delivery,
+
+                COALESCE(
+                    SUM(delivery_fee) FILTER (
+                        WHERE delivery_method = 'delivery'
+                        AND total_price <= (
+                            SELECT COALESCE(SUM(p.amount), 0)
+                            FROM payments p
+                            WHERE p.order_id = orders.id
+                            AND p.payment_status = 'paid'
+                        )
+                    ),
+                    0
+                ) AS collected_delivery_fees
 
             FROM orders
         `)
@@ -304,6 +333,26 @@ export async function getOwnerAnalytics() {
         ),
 
         popularServices,
+
+        totalDeliveries: Number(
+            pickup.total_deliveries || 0
+        ),
+
+        pendingDelivery: Number(
+            pickup.pending_delivery || 0
+        ),
+
+        outForDelivery: Number(
+            pickup.out_for_delivery || 0
+        ),
+
+        completedDelivery: Number(
+            pickup.completed_delivery || 0
+        ),
+
+        collectedDeliveryFees: Number(
+            pickup.collected_delivery_fees || 0
+        ),
 
         awaitingPickup: Number(
             pickup.awaiting_pickup

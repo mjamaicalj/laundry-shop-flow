@@ -1,4 +1,3 @@
-
 import { randomUUID } from 'node:crypto';
 
 import { getPool } from '../db/connection.js';
@@ -8,7 +7,9 @@ import {
 } from './payments.service.js';
 
 import {
-    hitpayService
+    hitpayService,
+    checkMatch,
+    sandboxUrl
 } from './hitpay.service.js';
 
 import {
@@ -19,20 +20,85 @@ import {
 // ERROR HANDLER
 // =========================================
 
-function checkoutError(message, status = 400) {
+function fail(message, status = 409) {
+
     const error = new Error(message);
+
     error.status = status;
-    return error;
+
+    throw error;
+}
+
+function hold() {
+
+    fail(
+        'An online payment is awaiting verification. Please contact the shop.'
+    );
+}
+
+// =========================================
+// FORMAT CHECKOUT RESPONSE
+// =========================================
+
+function checkoutResult(payment, reused) {
+
+    return {
+
+        payment_id: payment.id,
+
+        reference_number:
+            payment.reference_number,
+
+        checkout_url:
+            sandboxUrl(payment.checkout_url),
+
+        amount: payment.amount,
+
+        currency: 'PHP',
+
+        payment_status: 'pending',
+
+        is_test_mode: true,
+
+        reused
+    };
+}
+
+// =========================================
+// PAYMENT VALIDATION
+// =========================================
+
+function isPending(payment) {
+
+    return (
+        ['online', 'gcash'].includes(
+            payment.payment_method
+        ) &&
+        payment.payment_status === 'pending'
+    );
+}
+
+function isEligible(payment) {
+
+    return (
+        payment.provider === 'HitPay' &&
+        payment.is_test_mode === true &&
+        payment.payment_method === 'online'
+    );
 }
 
 // =========================================
 // CREATE CUSTOMER ONLINE CHECKOUT
 // =========================================
 
-export async function createOnlineCheckout(user, orderId) {
+export async function createOnlineCheckout(
+    user,
+    orderId
+) {
 
     if (!user || user.role !== 'customer') {
-        throw checkoutError('Access denied.', 403);
+
+        fail('Access denied.', 403);
     }
 
     const id = Number(orderId);
@@ -42,79 +108,213 @@ export async function createOnlineCheckout(user, orderId) {
         id <= 0 ||
         id > 2147483647
     ) {
-        throw checkoutError('Invalid order ID.');
+
+        fail('Invalid order ID.', 400);
     }
 
-    // Allow sandbox payments only.
+    // Sandbox only.
 
     if (
         process.env.HITPAY_MODE !== 'sandbox' ||
-        process.env.HITPAY_CHECKOUT_ENABLED !== 'true' ||
+
+        process.env.HITPAY_CHECKOUT_ENABLED
+            !== 'true' ||
+
         process.env.HITPAY_BASE_URL !==
             'https://api.sandbox.hit-pay.com' ||
+
         !process.env.HITPAY_API_KEY ||
         !process.env.HITPAY_SALT
     ) {
-        throw checkoutError(
+
+        fail(
             'Sandbox checkout is unavailable.',
             503
         );
     }
-const pool = getPool();
 
-// Verify existing HitPay requests before reusing checkout.
+    const pool = getPool();
 
-const existing = await pool.query(`
-    SELECT p.provider_request_id
-    FROM payments p
-    JOIN orders o ON o.id = p.order_id
-    WHERE p.order_id = $1
-    AND o.customer_id = $2
-    AND p.provider = 'HitPay'
-    AND p.is_test_mode = TRUE
-    AND p.payment_method = 'online'
-    AND p.payment_status = 'pending'
-    AND p.provider_request_id IS NOT NULL
-`, [id, user.id]);
+    // =====================================
+    // FIND EXISTING PENDING PAYMENT
+    // =====================================
 
-for (const payment of existing.rows) {
+    const existing = await pool.query(`
+        SELECT p.*
+        FROM payments p
+        JOIN orders o
+            ON o.id = p.order_id
+        WHERE p.order_id = $1
+        AND o.customer_id = $2
+        AND p.payment_status = 'pending'
+        AND p.payment_method IN ('online', 'gcash')
+    `, [id, user.id]);
 
-    const remote = await hitpayService.getPaymentRequest(
-        payment.provider_request_id
-    );
+    const prior = existing.rows[0];
 
-    if (remote.status === 'expired') {
+    let verified;
 
-        const uncertainPayment = (remote.payments ?? []).some(
-            p => ![
-                'requires_payment_method',
-                'failed',
-                'cancelled',
-                'canceled',
-                'expired'
-            ].includes(p.status)
-        );
+    // =====================================
+    // RECOVER EXISTING HITPAY CHECKOUT
+    // =====================================
 
-        if (uncertainPayment) {
-            throw checkoutError(
-                'Previous payment requires verification.',
-                409
-            );
+    if (prior) {
+
+        if (
+            existing.rows.length !== 1 ||
+            !isEligible(prior)
+        ) {
+
+            hold();
         }
 
-        await synchronizeHitPayPayment(
-            payment.provider_request_id
-        );
+        let remote;
 
-    } else if (remote.status === 'completed') {
+        try {
 
-        await synchronizeHitPayPayment(
-            payment.provider_request_id
-        );
+            if (prior.provider_request_id) {
+
+                remote =
+                    await hitpayService.getPaymentRequest(
+                        prior.provider_request_id
+                    );
+
+            } else {
+
+                // Recover using the existing
+                // LaundryShopFlow reference.
+
+                remote =
+                    await hitpayService.findByReference(
+                        prior.reference_number
+                    );
+            }
+
+            checkMatch(remote, prior);
+
+        } catch (error) {
+
+            console.error(
+                'HitPay recovery:',
+                prior.id,
+                error.code || error.name
+            );
+
+            hold();
+        }
+
+        if (
+            ![
+                'pending',
+                'completed',
+                'expired'
+            ].includes(remote.status)
+        ) {
+
+            hold();
+        }
+
+        // Prevent duplicate payment attempts.
+
+        if (
+            remote.status !== 'completed' &&
+            remote.payments !== undefined
+        ) {
+
+            if (!Array.isArray(remote.payments)) {
+
+                hold();
+            }
+
+            const uncertainPayment =
+                remote.payments.some(
+                    payment =>
+                        ![
+                            'requires_payment_method',
+                            'failed',
+                            'cancelled',
+                            'canceled',
+                            'expired'
+                        ].includes(payment?.status)
+                );
+
+            if (uncertainPayment) {
+
+                hold();
+            }
+        }
+
+        const checkoutUrl =
+            remote.status === 'pending'
+                ? sandboxUrl(remote.url)
+                : null;
+
+        // Restore missing request ID and URL.
+
+        const saved = await pool.query(`
+            UPDATE payments
+            SET
+                provider_request_id = $1,
+                checkout_url = $2
+            WHERE id = $3
+            AND order_id = $4
+            AND reference_number = $5
+            AND amount = $6
+            AND provider = 'HitPay'
+            AND is_test_mode = TRUE
+            AND payment_method = 'online'
+            AND payment_status = 'pending'
+            AND (
+                provider_request_id IS NULL
+                OR provider_request_id = $1
+            )
+            RETURNING id
+        `, [
+            remote.id,
+            checkoutUrl,
+            prior.id,
+            id,
+            prior.reference_number,
+            prior.amount
+        ]);
+
+        if (saved.rowCount !== 1) {
+
+            hold();
+        }
+
+        // Resume an active checkout.
+
+        if (remote.status === 'pending') {
+
+            verified = {
+                id: remote.id,
+                url: checkoutUrl
+            };
+
+        } else {
+
+            // Synchronize completed or
+            // expired payment requests.
+
+            await synchronizeHitPayPayment(
+                remote.id
+            );
+
+            if (remote.status === 'completed') {
+
+                fail(
+                    'Payment received by HitPay. Refresh your order to check its status.'
+                );
+            }
+        }
     }
-}
 
-const client = await pool.connect();
+    // =====================================
+    // DATABASE TRANSACTION
+    // =====================================
+
+    const client = await pool.connect();
 
     let reservation;
 
@@ -122,44 +322,40 @@ const client = await pool.connect();
 
         await client.query('BEGIN');
 
-        // Verify ownership and lock the order.
+        // Verify ownership and lock order.
 
         const orderResult = await client.query(`
-            SELECT
-                id,
-                customer_id,
-                claim_number,
-                total_price,
-                status
+            SELECT *
             FROM orders
             WHERE id = $1
             AND customer_id = $2
             FOR UPDATE
         `, [id, user.id]);
 
-        if (orderResult.rowCount === 0) {
-            throw checkoutError(
-                'Order not found.',
-                404
-            );
-        }
-
         const order = orderResult.rows[0];
 
+        if (!order) {
+
+            fail('Order not found.', 404);
+        }
+
         if (order.status === 'claimed') {
-            throw checkoutError(
-                'This laundry order has already been claimed.',
-                409
+
+            fail(
+                'This laundry order has already been claimed.'
             );
         }
 
-        // Calculate the outstanding balance.
+        // =================================
+        // CALCULATE OUTSTANDING BALANCE
+        // =================================
 
         const paymentResult = await client.query(`
             SELECT *
             FROM payments
             WHERE order_id = $1
             ORDER BY id DESC
+            FOR UPDATE
         `, [id]);
 
         const payments = paymentResult.rows;
@@ -169,70 +365,79 @@ const client = await pool.connect();
             payments
         );
 
-        if (summary.balance <= 0) {
-            throw checkoutError(
-                'This order is already fully paid.',
-                409
+        const balance = summary.balance;
+
+        if (balance <= 0) {
+
+            fail(
+                'This order is already fully paid.'
             );
         }
 
-        if (summary.balance <= 0.30) {
-            throw checkoutError(
-                'Payment amount is below the checkout limit.',
+        if (
+            !Number.isFinite(balance) ||
+            balance <= 0.30 ||
+            balance > 999999999.99
+        ) {
+
+            fail(
+                'Payment amount outside checkout limits.',
                 400
             );
         }
 
-        // Prevent duplicate pending online payments.
+        // =================================
+        // PREVENT DUPLICATE PAYMENTS
+        // =================================
 
-        const pendingPayments = payments.filter(
-            payment =>
-                ['gcash', 'online'].includes(
-                    payment.payment_method
-                ) &&
-                payment.payment_status === 'pending'
-        );
+        const active =
+            payments.filter(isPending);
 
-        if (pendingPayments.length > 0) {
+        if (active.length > 0 || verified) {
 
-            const pending = pendingPayments[0];
+            const payment = active[0];
 
             if (
-                pendingPayments.length === 1 &&
-                pending.provider === 'HitPay' &&
-                pending.provider_request_id &&
-                pending.checkout_url
+                !verified ||
+
+                active.length !== 1 ||
+
+                !isEligible(payment) ||
+
+                payment.id !== prior.id ||
+
+                payment.reference_number !==
+                    prior.reference_number ||
+
+                payment.provider_request_id !==
+                    verified.id ||
+
+                payment.checkout_url !==
+                    verified.url ||
+
+                Number(payment.amount) !==
+                    Number(balance.toFixed(2))
             ) {
 
-                await client.query('COMMIT');
-
-                return {
-                    payment_id: pending.id,
-                    reference_number:
-                        pending.reference_number,
-                    checkout_url:
-                        pending.checkout_url,
-                    amount: pending.amount,
-                    currency: 'PHP',
-                    payment_status: 'pending',
-                    is_test_mode: true,
-                    reused: true
-                };
+                hold();
             }
 
-            throw checkoutError(
-                'An online payment is awaiting verification. Please contact the shop.',
-                409
+            await client.query('COMMIT');
+
+            return checkoutResult(
+                payment,
+                true
             );
         }
+
+        // =================================
+        // CREATE NEW PAYMENT RESERVATION
+        // =================================
 
         const reference =
             `HITPAY-${randomUUID().toUpperCase()}`;
 
-        const amount =
-            summary.balance.toFixed(2);
-
-        // Reserve the payment before contacting HitPay.
+        const amount = balance.toFixed(2);
 
         const insertResult = await client.query(`
             INSERT INTO payments (
@@ -254,7 +459,11 @@ const client = await pool.connect();
                 'HitPay'
             )
             RETURNING *
-        `, [id, amount, reference]);
+        `, [
+            id,
+            amount,
+            reference
+        ]);
 
         reservation = insertResult.rows[0];
 
@@ -272,7 +481,7 @@ const client = await pool.connect();
     }
 
     // =====================================
-    // CREATE HITPAY SANDBOX CHECKOUT
+    // CREATE NEW HITPAY SANDBOX CHECKOUT
     // =====================================
 
     try {
@@ -294,53 +503,39 @@ const client = await pool.connect();
             WHERE id = $3
             AND provider = 'HitPay'
             AND payment_status = 'pending'
+            AND is_test_mode = TRUE
             AND provider_request_id IS NULL
+            AND reference_number = $4
+            AND amount = $5
             RETURNING *
         `, [
             checkout.provider_request_id,
             checkout.checkout_url,
-            reservation.id
+            reservation.id,
+            reservation.reference_number,
+            reservation.amount
         ]);
 
         if (result.rowCount !== 1) {
-            throw checkoutError(
-                'Payment request requires verification.',
-                503
-            );
+
+            hold();
         }
 
-        const payment = result.rows[0];
-
-        return {
-            payment_id: payment.id,
-            reference_number:
-                payment.reference_number,
-            checkout_url:
-                payment.checkout_url,
-            amount: payment.amount,
-            currency: 'PHP',
-            payment_status:
-                payment.payment_status,
-            is_test_mode: true,
-            reused: false
-        };
+        return checkoutResult(
+            result.rows[0],
+            false
+        );
 
     } catch (error) {
 
-        // Retain the pending record until verified.
-        // Prevent duplicate payment requests.
-
         console.error(
-    'HitPay checkout requires verification:',
-    {
-        paymentId: reservation.id,
-        status: error.status || 500,
-        message: error.message
-    }
-);
+            'HitPay checkout requires verification:',
+            reservation.id,
+            error.code || error.name
+        );
 
-        throw checkoutError(
-            'Payment request could not be confirmed. Please contact the shop before retrying.',
+        fail(
+            'Checkout could not be confirmed. Refresh and use Pay Online to check the existing request.',
             503
         );
     }

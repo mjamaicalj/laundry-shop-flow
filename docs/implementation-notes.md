@@ -14,20 +14,38 @@ Live URL: https://laundry-shop-flow.onrender.com/
 
 ## Implemented Functionalities
 
-- User authentication and role-based authorization
+- Secure user authentication and role-based authorization
 - Owner Dashboard and business analytics
 - Staff Dashboard and staff account management
 - Customer Dashboard and personal order tracking
+- Walk-in and registered customer management
+- Registered customer lookup and automatic form population
 - Laundry order management and CRUD operations
-- Automatic laundry price calculation
+- Server-side laundry price calculation
 - Services and pricing management
-- Laundry processing status tracking
+- Enhanced SVG laundry progress tracker
+- Store pickup and home delivery
+- Fixed PHP 50 delivery fee within Lingayen
+- Delivery address and barangay validation
+- Delivery status monitoring
 - Claim stub and QR code generation
 - Unclaimed laundry monitoring
+- Authorized cash payment recording
+- HitPay GCash sandbox checkout
+- Automatic payment verification
+- Payment amount normalization
+- Pending payment recovery
+- Outstanding balance calculation
+- Duplicate payment prevention
+- Signed webhook processing
+- Fully paid laundry release validation
 - Email notification integration in test mode
 - PostgreSQL database integration
-- Responsive desktop and mobile interfaces
-- System Architecture and draft ERD
+- Persistent PostgreSQL session storage
+- Responsive Deep Matcha interface
+- Floating Glassmorphism notifications
+- Improved order action dropdown menus
+- Updated System Architecture and ERD
 - AI Slop vs. Engineered System comparison
 - Automated testing and REST API testing
 
@@ -73,7 +91,7 @@ Live URL: https://laundry-shop-flow.onrender.com/
 Application-side Node.js callback usage and CommonJS
 awareness remain subject to final documentation review.
 
-## Database Records
+## Historical Database Records
 
 Verified on December 9, 2026.
 
@@ -93,7 +111,7 @@ Notification history requires further verification.
 Payment sample records do not establish completed
 payment integration.
 
-## Verified Testing Results
+## Previous Verified Testing Results
 
 | Testing | Result |
 |---|---|
@@ -104,14 +122,21 @@ payment integration.
 | Engineered pricing comparison | 11/11 passed |
 | Thunder Client CRUD testing | Completed |
 
-Complete system test output: docs/test-results.txt
+Complete system test output: docs/test-results-release.txt
 
 Final full-suite verification is pending.
 
 ## External APIs
 
-- goQR: Laundry claim QR code generation
-- Resend: Laundry-ready email notifications in test mode
+- goQR API: Laundry claim QR code generation.
+- Resend API: Ready-for-pickup notifications in test mode.
+- HitPay Sandbox API: Hosted GCash checkout, payment
+  verification and payment status synchronization.
+- Signed webhook processing: Payment event validation
+  and duplicate transaction prevention.
+
+Online payments are restricted to sandbox transactions.
+Actual provider webhook delivery requires final verification.
 
 ## Project Documentation
 
@@ -131,15 +156,93 @@ npm test
 npm run seed
 ```
 
-## Pending Implementation
+## Final Release Verification
 
-- Cash payment integration
-- GCash sandbox payment integration
-- Payment webhook verification
-- Customer payment status
-- Laundry release validation
-- Final architecture and ERD updates
-- Final system testing and README integration
+The core application modules, payment integrations,
+home delivery and enhanced progress tracking have
+been implemented.
+
+Remaining release verification activities:
+
+- Latest full automated test suite execution
+- Delivery workflow regression testing
+- Payment synchronization regression testing
+- Actual provider webhook delivery verification
+- Updated system screenshots
+- Database schema compatibility verification
+- Official database backup and migration
+- Reviewed GitHub release integration
+- Official Render deployment and smoke testing
+
+Historical test results and database record counts
+must not be presented as current release results
+until verified again.
+
+## Security Implementation
+
+### Authentication and Session Management
+
+- Password hashing using bcrypt.
+- Session-based authentication using express-session.
+- PostgreSQL session storage using connect-pg-simple.
+- Automatic creation of the user_sessions table when needed.
+- SESSION_SECRET requires at least 32 characters.
+- HTTP-only session cookies.
+- Secure cookies in production mode.
+- SameSite Strict cookie protection.
+- Eight-hour session cookie lifetime.
+- Role-based authorization for Owner, Staff and Customer.
+
+### Application Security
+
+- Helmet HTTP security headers.
+- Authentication and authorization middleware.
+- Server-side input validation.
+- Parameterized SQL queries.
+- Centralized error handling.
+- Cross-site order modification protection.
+- Customer order ownership verification.
+- Signed payment webhook processing.
+- Database transaction and integrity constraints.
+
+## Pricing and Delivery Implementation
+
+Total Price = (Weight x Rate per kg) + Additional Fee + Delivery Fee
+
+Outstanding Balance = Total Price - Confirmed Payments
+
+| Delivery Method | Fee |
+|---|---:|
+| Store Pickup | PHP 0 |
+| Home Delivery | PHP 50 |
+
+Home delivery is restricted to the 32 configured
+barangays of Lingayen, Pangasinan.
+
+Delivery statuses:
+
+- Pending
+- Out for Delivery
+- Delivered
+
+## Database Architecture
+
+The application defines six core relational tables:
+
+- users
+- services
+- orders
+- order_status_history
+- payments
+- email_notifications
+
+An additional user_sessions table is managed by
+connect-pg-simple for persistent authentication sessions.
+
+The orders table contains delivery information,
+while the payments table contains HitPay provider
+identifiers and hosted checkout information.
+
 
 ## AI Usage Disclosure
 
@@ -147,3 +250,33 @@ ChatGPT was used to assist with development, debugging,
 interface improvements, automated testing, and
 documentation. The original AI-generated implementation
 was preserved separately for comparative evaluation.
+
+
+## Final Release Testing Results
+
+Testing Date: December 13, 2026
+
+| Metric | Result |
+|---|---:|
+| Automated Test Files | 19 |
+| Total Tests | 318 |
+| Passed | 318 |
+| Failed | 0 |
+| Skipped | 0 |
+| Cancelled | 0 |
+| Passing Rate | 100% |
+| Delivery Regression Tests | 22 |
+| Execution Time | 8.20 seconds |
+| Exit Code | 0 |
+
+The automated tests were executed using an isolated
+testing configuration with mocked database operations
+and external API responses.
+
+The original AI Slop comparison remains separate
+from the complete engineered system test suite.
+
+See docs/final-release-testing.md for the complete report.
+
+Official deployment and live workflow verification
+remain separate release requirements.

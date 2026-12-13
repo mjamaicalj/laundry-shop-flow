@@ -46,8 +46,12 @@
                 </p>
 
                 <p class="draft-note">
-                    LaundryShopFlow core modules and HitPay GCash sandbox payments have been implemented. All 296 automated tests passed. Private Render testing confirmed sandbox checkout, automatic payment updates and email delivery. Official deployment awaits contributor integration.
-                </p>
+    LaundryShopFlow integrates laundry order management,
+    real-time progress tracking, home delivery, claim verification,
+    cash payments, HitPay sandbox checkout and email notifications.
+    Final release testing and official deployment verification
+    are required before the updated version is released.
+</p>
 
             </div>
 
@@ -104,27 +108,30 @@
                     <span class="status live">Live</span>
                     <h4>Owner</h4>
                     <p>
-                        Business analytics, laundry orders,
-                        service pricing, staff accounts,
-                        claim lookup and notifications.
-                    </p>
+    Business analytics, laundry order management,
+    service pricing, staff accounts, registered customer lookup,
+    payment verification, delivery management and notifications.
+</p>
                 </article>
 
                 <article class="component">
                     <span class="status live">Live</span>
                     <h4>Staff</h4>
                     <p>
-                        Operational dashboard, order intake,
-                        laundry processing and pickup monitoring.
-                    </p>
+    Operational dashboard, walk-in and registered customer intake,
+    laundry processing, progress monitoring, cash payment recording,
+    home delivery management and claim verification.
+</p>
                 </article>
 
                 <article class="component">
                     <span class="status live">Live</span>
                     <h4>Customer</h4>
                     <p>
-                        Dedicated customer dashboard, personal order tracking, QR claim stubs, cash and GCash sandbox payments, automatic payment verification and updated payment balances.
-                    </p>
+    Personal dashboard, laundry progress tracking, QR claim stubs,
+    store pickup, home delivery requests, cash and GCash sandbox
+    payments, automatic payment verification and updated balances.
+</p>
                 </article>
 
             </div>
@@ -205,19 +212,20 @@
                     <span class="status live">Live</span>
                     <h4>CSS</h4>
                     <p>
-                        Deep Matcha interface, responsive layouts,
-                        shared sidebar and modal styling.
-                    </p>
+    Deep Matcha interface, responsive layouts,
+    SVG progress indicators, shared sidebar,
+    modal styling and floating Glassmorphism notifications.
+</p>
                 </article>
 
                 <article class="component">
                     <span class="status live">Live</span>
                     <h4>JavaScript</h4>
                     <p>
-                        Dynamic rendering, form validation,
-                        event listeners and asynchronous
-                        Fetch API requests.
-                    </p>
+    Dynamic rendering, customer lookup, automatic form population,
+    laundry progress tracking, payment synchronization,
+    event listeners and asynchronous Fetch API requests.
+</p>
                 </article>
 
             </div>
@@ -261,10 +269,10 @@
                     <span class="status live">Live</span>
                     <h4>Middleware</h4>
                     <p>
-                        Authentication, role authorization,
-                        session handling, Helmet and
-                        centralized error handling.
-                    </p>
+    Session-based authentication, role authorization,
+    Helmet security headers, request validation,
+    cross-site request protection and centralized error handling.
+</p>
                 </article>
 
                 <article class="component">
@@ -280,17 +288,20 @@
                     <span class="status live">Live</span>
                     <h4>Service Modules</h4>
                     <p>
-                        Account management, order processing,
-                        pricing, analytics, staff operations
-                        and email notifications.
-                    </p>
+    Account management, customer lookup, laundry order processing,
+    server-side pricing, delivery validation, analytics,
+    claim verification, staff operations and email notifications.
+</p>
                 </article>
 
                 <article class="component">
                     <span class="status live">Live</span><h4>Cash and Online Payment API</h4>
                     <p>
-                        Server-calculated balances, authorized cash recording, HitPay sandbox checkout, automatic payment verification, secure webhook processing, duplicate payment prevention and paid-order release validation.
-                    </p>
+    Server-calculated balances, authorized cash recording,
+    HitPay sandbox checkout, payment amount normalization,
+    pending payment recovery, automatic payment verification,
+    duplicate payment prevention and paid-order release validation.
+</p>
                 </article>
 
             </div>
@@ -347,10 +358,10 @@
                     <h4>Data Integrity</h4>
 
                     <p>
-                        Primary keys, foreign keys,
-                        unique constraints, password hashes
-                        and database transactions.
-                    </p>
+    Primary and foreign keys, unique constraints, password hashes,
+    database transactions, validated order totals,
+    fixed delivery fees and delivery completion constraints.
+</p>
                 </article>
 
             </section>
@@ -405,41 +416,61 @@
 
         <section class="pipeline">
 
-            <article class="pipeline-step">
-                <span class="status live">Live</span>
-                <h4>Local Development</h4>
-                <p>VS Code, Node.js and PowerShell</p>
-                <code>npm run dev</code>
-            </article>
+    <article class="pipeline-step">
+        <h4>01. Local Development</h4>
+        <p>VS Code, Node.js and PowerShell</p>
+        <code>npm run dev</code>
+    </article>
 
-            <article class="pipeline-step">
-                <span class="status live">Live</span>
-                <h4>GitHub Repository</h4>
-                <p>Feature branches and version control</p>
-                <code>git push</code>
-            </article>
+    <article class="pipeline-step">
+        <h4>02. Automated Testing</h4>
+        <p>Behavioral tests, validation and security testing</p>
+        <code>npm test</code>
+    </article>
 
-            <article class="pipeline-step">
-                <span class="status live">Live</span>
-                <h4>Render Deployment</h4>
-                <p>Install dependencies and start server</p>
-                <code>npm start</code>
-            </article>
+    <article class="pipeline-step">
+        <h4>03. GitHub Integration</h4>
+        <p>Feature branches, pull requests and code review</p>
+        <code>git push</code>
+    </article>
 
-            <article class="pipeline-step">
-                <span class="status live">Live</span>
-                <h4>Live Application</h4>
-                <p>HTTPS access with hosted Neon database</p>
-                <a href="https://laundry-shop-flow.onrender.com/">
-                    Open application
-                </a>
-            </article>
+    <article class="pipeline-step">
+        <h4>04. Render Testing Environment</h4>
+        <p>Isolated deployment and testing database</p>
+        <a href="https://laundry-shop-flow-testing.onrender.com/">
+            Testing Application
+        </a>
+    </article>
 
-        </section>
+    <article class="pipeline-step">
+        <h4>05. Database Preparation</h4>
+        <p>Database backup, schema verification and migration</p>
+        <code>npm run db:init</code>
+    </article>
 
-        <p class="section-note">
-            The latest version has been tested using a private Render deployment and a separate Neon database. Automatic GCash payment confirmation, customer selection and floating notifications have been verified through testing. Official deployment remains pending.
-        </p>
+    <article class="pipeline-step">
+        <h4>06. Official Render Deployment</h4>
+        <p>Approved release and configured environment variables</p>
+        <code>npm start</code>
+    </article>
+
+    <article class="pipeline-step">
+        <h4>07. Live System Verification</h4>
+        <p>Health checks, role-based workflows and integration testing</p>
+        <a href="https://laundry-shop-flow.onrender.com/">
+            Official Application
+        </a>
+    </article>
+
+</section>
+
+<p class="section-note">
+    The updated release is validated in a separate testing
+    environment before integration into the official application.
+    Existing production records and environment configurations
+    must be preserved during deployment.
+</p>
+
 
         <!-- RUNTIME FLOWS -->
 
@@ -539,7 +570,84 @@
 
             </article>
 
-        </div>
+
+<article class="workflow">
+    <h3>07. Registered Customer Lookup</h3>
+    <ol>
+        <li>Owner or Staff selects the registered customer option.</li>
+        <li>Frontend sends a customer search request.</li>
+        <li>Backend verifies the authenticated role.</li>
+        <li>Matching active customer accounts are retrieved.</li>
+        <li>Selected customer information populates the order form.</li>
+        <li>The order is linked to the registered customer account.</li>
+    </ol>
+</article>
+
+<article class="workflow">
+    <h3>08. Home Delivery Request</h3>
+    <ol>
+        <li>Customer opens an eligible laundry order.</li>
+        <li>Customer selects home delivery.</li>
+        <li>Customer provides barangay, address and contact number.</li>
+        <li>Backend validates the selected Lingayen barangay.</li>
+        <li>A fixed PHP 50 delivery fee is applied.</li>
+        <li>The order total and outstanding balance are recalculated.</li>
+        <li>Delivery information is saved in PostgreSQL.</li>
+    </ol>
+</article>
+
+<article class="workflow">
+    <h3>09. Delivery Status Tracking</h3>
+    <ol>
+        <li>Owner or Staff reviews the delivery request.</li>
+        <li>Authorized personnel manages the delivery status.</li>
+        <li>Backend validates the requested status update.</li>
+        <li>Delivery progresses from Pending to Out for Delivery.</li>
+        <li>Completed deliveries are marked as Delivered.</li>
+        <li>The delivery completion timestamp is recorded.</li>
+        <li>Customer retrieves the updated delivery progress.</li>
+    </ol>
+</article>
+
+<article class="workflow">
+    <h3>10. Laundry Progress Monitoring</h3>
+    <ol>
+        <li>Frontend retrieves authorized order information.</li>
+        <li>Backend returns the current laundry processing status.</li>
+        <li>JavaScript renders the corresponding progress stages.</li>
+        <li>Completed stages are visually distinguished.</li>
+        <li>Updated information is retrieved through API requests.</li>
+        <li>Delivery progress is displayed separately when applicable.</li>
+    </ol>
+</article>
+
+<article class="workflow">
+    <h3>11. Server-Side Pricing</h3>
+    <ol>
+        <li>Backend validates the laundry weight and service rate.</li>
+        <li>Laundry subtotal is calculated.</li>
+        <li>Applicable additional fees are included.</li>
+        <li>Pickup has no delivery charge.</li>
+        <li>Home delivery adds a fixed PHP 50 fee.</li>
+        <li>Integer-based decimal calculations produce the final total.</li>
+        <li>Database constraints verify the saved order price.</li>
+    </ol>
+</article>
+
+<article class="workflow">
+    <h3>12. Automatic Payment Synchronization</h3>
+    <ol>
+        <li>Customer opens the order payment details.</li>
+        <li>Backend checks eligible pending sandbox payments.</li>
+        <li>HitPay payment information is retrieved.</li>
+        <li>Provider payment amounts are normalized and validated.</li>
+        <li>Verified successful payments are recorded as Paid.</li>
+        <li>The outstanding balance is recalculated.</li>
+        <li>Payment instructions are hidden when fully paid.</li>
+    </ol>
+</article>
+
+</div>
 
         <!-- DATABASE ERD -->
 
@@ -585,21 +693,17 @@
         <section class="pending-section">
 
             <ul>
-                <li>Customer payment details and automatic GCash payment confirmation verified on Render Testing.</li>
+                <li>Customer payment details and automatic GCash payment confirmation verified locally.</li>
                 <li>HitPay GCash sandbox integration and hosted checkout completed.</li>
                 <li>Signed webhook processing and sandbox transactions tested. Actual provider webhook delivery requires final verification.</li>
                 <li>Database sample requirements verified: 63 users, 22 orders, 29 payments, 21 services and 80 order status history records. ERD completed and verified.</li>
                 <li>Final README and presentation documentation.</li>
-                <li>Automatic payment status and balance updates without manual refresh.</li>
-<li>Registered customer selection with automatic account lookup and information autofill.</li>
-<li>Floating Glassmorphism notifications for order actions.</li>
-<li>Private Render deployment and Resend test email delivery verified.</li>
-<li>Automated testing completed: 296 out of 296 tests passed, with zero failures.</li>
+                <li>Automated testing completed: 318 out of 318 tests passed across 19 test files, including 22 delivery and pricing regression tests, with zero failures.</li>
                 <li>Final GitHub integration, member contribution review, Render deployment and live system verification remain pending.</li>
             </ul>
 
             <p>
-                Core system functionality has been implemented and tested locally and through private Render deployment. Final contributor review and official deployment remain.
+                Core system functionality has been implemented and locally verified. Final documentation, security review and deployment verification remain.
             </p>
 
         </section>

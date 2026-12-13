@@ -163,7 +163,7 @@ export async function getUnclaimedOrders(
 
             FROM orders
 
-            WHERE status = 'ready'
+            WHERE status = 'ready' AND delivery_method = 'self_pickup'
 
         `),
 
@@ -237,7 +237,7 @@ export async function getUnclaimedOrders(
                 INNER JOIN services s
                     ON s.id = o.service_id
 
-                WHERE o.status = 'ready'
+                WHERE o.status = 'ready' AND o.delivery_method = 'self_pickup'
 
             )
 
