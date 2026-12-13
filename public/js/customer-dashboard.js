@@ -233,7 +233,7 @@ function renderTrackingOptions() {
         option.value = String(order.id);
 
         option.textContent =
-            `${order.claim_number} - ${statusLabel(order.status)}`;
+            `${order.claim_number} - ${customerOrderStatus(order)}`;
 
         select.append(option);
     }
@@ -252,6 +252,195 @@ function renderTrackingOptions() {
 // =========================================
 // LAUNDRY PROGRESS
 // =========================================
+
+const customerDeliveryBarangays = [
+    'Aliwekwek', 'Baay', 'Balangobong',
+    'Balococ', 'Bantayan', 'Basing',
+    'Capandanan', 'Domalandan Center',
+    'Domalandan East', 'Domalandan West',
+    'Dorongan', 'Dulag', 'Estanza',
+    'Lasip', 'Libsong East', 'Libsong West',
+    'Malawa', 'Malimpuec', 'Maniboc',
+    'Matalava', 'Naguelguel', 'Namolan',
+    'Pangapisan North', 'Pangapisan Sur',
+    'Poblacion', 'Quibaol', 'Rosario',
+    'Sabangan', 'Talogtog', 'Tonton',
+    'Tumbar', 'Wawa'
+];
+
+const customerDeliveryLabels = {
+    pending: 'Pending Delivery',
+    out_for_delivery: 'Out for Delivery',
+    delivered: 'Delivered'
+};
+
+let deliveryRequestBusy = false;
+
+function selectedCustomerOrder() {
+    return customerOrders.find(order =>
+        String(order.id) === $('tracking-order').value
+    );
+}
+
+function customerOrderStatus(order) {
+
+    if (order.delivery_method === 'delivery') {
+
+        if (order.delivery_status === 'delivered') {
+            return 'Delivered';
+        }
+
+        if (order.delivery_status === 'out_for_delivery') {
+            return 'Out for Delivery';
+        }
+
+        if (order.status === 'ready') {
+            return 'Ready for Delivery';
+        }
+    }
+
+    return statusLabel(order.status);
+}
+
+function renderCustomerDelivery(order) {
+
+    const delivery =
+        order.delivery_method === 'delivery';
+
+    $('customer-delivery-form').reset();
+    $('customer-delivery-form').hidden = true;
+
+    $('customer-delivery-message').textContent = '';
+
+    $('customer-delivery-method').textContent =
+        delivery ? 'Home Delivery' : 'Self Pickup';
+
+    $('request-delivery-button').hidden =
+        delivery || order.status === 'claimed';
+
+    $('customer-delivery-progress').hidden = !delivery;
+
+    $('customer-delivery-progress').textContent =
+        delivery
+            ? customerDeliveryLabels[order.delivery_status] ||
+              'Pending Delivery'
+            : '';
+
+    $('delivery-current-total').textContent =
+        currency.format(Number(order.total_price));
+
+    $('delivery-new-total').textContent =
+        currency.format(Number(order.total_price) + 50);
+
+    if (delivery) {
+
+        $('tracking-pickup').textContent =
+            order.delivery_status === 'delivered'
+                ? 'Your laundry has been delivered.'
+                : 'Delivery within Lingayen, Pangasinan.';
+    }
+}
+
+for (const barangay of customerDeliveryBarangays) {
+
+    const option = document.createElement('option');
+
+    option.value = barangay;
+    option.textContent = barangay;
+
+    $('customer-delivery-barangay').append(option);
+}
+
+$('request-delivery-button').addEventListener('click', () => {
+
+    $('customer-delivery-form').hidden = false;
+    $('request-delivery-button').hidden = true;
+
+    $('customer-delivery-message').textContent =
+        'Delivery is available before payment only.';
+});
+
+$('cancel-delivery-button').addEventListener('click', () => {
+
+    const order = selectedCustomerOrder();
+
+    if (order && !deliveryRequestBusy) {
+        renderCustomerDelivery(order);
+    }
+});
+
+$('customer-delivery-form').addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (deliveryRequestBusy) return;
+
+        const order = selectedCustomerOrder();
+
+        if (!order) return;
+
+        const button = $('confirm-delivery-button');
+
+        deliveryRequestBusy = true;
+
+        button.disabled = true;
+
+        $('tracking-order').disabled = true;
+        $('refresh-dashboard').disabled = true;
+        $('cancel-delivery-button').disabled = true;
+
+        $('customer-delivery-message').textContent =
+            'Processing delivery request...';
+
+        try {
+
+            await request(
+                `/api/orders/${encodeURIComponent(order.id)}/delivery-request`,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        delivery_method: 'delivery',
+                        delivery_municipality: 'Lingayen',
+                        delivery_barangay:
+                            $('customer-delivery-barangay').value,
+                        delivery_address:
+                            $('customer-delivery-address').value.trim(),
+                        delivery_contact:
+                            $('customer-delivery-contact').value.trim()
+                    })
+                }
+            );
+
+            await refreshDashboard();
+
+            $('customer-delivery-message').textContent =
+                'Home delivery successfully requested.';
+
+        } catch (error) {
+
+            $('customer-delivery-message').textContent =
+                error.message ||
+                'Unable to request home delivery.';
+
+        } finally {
+
+            deliveryRequestBusy = false;
+
+            button.disabled = false;
+
+            $('tracking-order').disabled =
+                customerOrders.length === 0;
+
+            $('refresh-dashboard').disabled = false;
+            $('cancel-delivery-button').disabled = false;
+        }
+    }
+);
 
 function renderTracking() {
 
@@ -272,7 +461,7 @@ function renderTracking() {
         order.claim_number;
 
     $('tracking-status').textContent =
-        statusLabel(order.status);
+        customerOrderStatus(order);
 
     const currentStage = stages.indexOf(order.status);
 
@@ -306,7 +495,12 @@ function renderTracking() {
 
         const label = document.createElement('span');
 
-        label.textContent = statusLabel(stage);
+        label.textContent =
+            order.delivery_method === 'delivery' && stage === 'ready'
+                ? 'Ready for Delivery'
+                : order.delivery_method === 'delivery' && stage === 'claimed'
+                    ? 'Delivered'
+                    : statusLabel(stage);
 
         item.append(marker, label);
 
@@ -319,6 +513,8 @@ function renderTracking() {
             : `Expected pickup: ${formatDate(
                 order.expected_pickup_at
             )}`;
+
+    renderCustomerDelivery(order);
 
     $('tracking-stub').href =
         `/claim-stub.html?id=${encodeURIComponent(order.id)}`;
@@ -403,7 +599,7 @@ function renderOrders() {
             badge.classList.add(order.status);
         }
 
-        badge.textContent = statusLabel(order.status);
+        badge.textContent = customerOrderStatus(order);
 
         statusCell.append(badge);
 

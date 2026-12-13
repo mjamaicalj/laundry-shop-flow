@@ -3,8 +3,13 @@ import { randomBytes } from 'node:crypto';
 import { getPool } from '../db/connection.js';
 
 import {
-    calculateLaundryPrice
+    calculateLaundryPrice,
+    calculateOrderPrice
 } from '../utils/pricing.js';
+
+import {
+    calculateDeliveryFee
+} from '../utils/delivery.js';
 
 // =========================================
 // LAUNDRY ORDER CONFIGURATION
@@ -93,6 +98,80 @@ function textValue(value, label, maximum, required = false) {
 
     return text;
 
+}
+
+export function resolveDelivery(data, existing = {}) {
+
+    const method =
+        data.delivery_method ??
+        existing.delivery_method ??
+        'self_pickup';
+
+    if (!['self_pickup', 'delivery'].includes(method)) {
+        throw orderError('Invalid delivery method.');
+    }
+
+    if (method === 'self_pickup') {
+        return {
+            method,
+            fee: 0,
+            barangay: null,
+            address: null,
+            contact: null,
+            status: null
+        };
+    }
+
+    if (
+        data.delivery_municipality !== undefined &&
+        data.delivery_municipality !== 'Lingayen'
+    ) {
+        throw orderError(
+            'Delivery is only available within Lingayen.'
+        );
+    }
+
+    const barangay = textValue(
+        data.delivery_barangay ??
+        existing.delivery_barangay,
+        'Delivery barangay',
+        100,
+        true
+    );
+
+    const address = textValue(
+        data.delivery_address ??
+        existing.delivery_address,
+        'Delivery address',
+        500,
+        true
+    );
+
+    const contact = textValue(
+        data.delivery_contact ??
+        existing.delivery_contact,
+        'Delivery contact',
+        20,
+        true
+    );
+
+    if (
+        !/^[0-9+()\s-]{7,20}$/.test(contact) ||
+        contact.replace(/\D/g, '').length < 7
+    ) {
+        throw orderError(
+            'Enter a valid delivery contact number.'
+        );
+    }
+
+    return {
+        method,
+        fee: calculateDeliveryFee(method, barangay),
+        barangay,
+        address,
+        contact,
+        status: 'pending'
+    };
 }
 
 export function validateOrderInput(data = {}) {
@@ -530,6 +609,9 @@ export async function listOrders(user, filters = {}) {
             o.rate_per_kg,
 
             o.additional_fee,
+            o.delivery_method,
+            o.delivery_fee,
+            o.delivery_status,
 
             o.total_price,
 
@@ -713,14 +795,13 @@ export async function createOrder(user, data) {
 
         // Always calculate the price on the server.
 
-        const pricing = calculateLaundryPrice(
+        const delivery = resolveDelivery(data);
 
+        const pricing = calculateOrderPrice(
             input.weight,
-
             service.rate_per_kg,
-
-            input.additionalFee
-
+            input.additionalFee,
+            delivery.fee
         );
 
         const claimNumber = generateClaimNumber();
@@ -753,10 +834,14 @@ export async function createOrder(user, data) {
 
                 notes,
 
-                expected_pickup_at
-
+                expected_pickup_at,
+                delivery_method,
+                delivery_fee,
+                delivery_barangay,
+                delivery_address,
+                delivery_contact,
+                delivery_status
             )
-
             VALUES (
 
                 $1, $2, $3, $4, $5, $6,
@@ -765,8 +850,8 @@ export async function createOrder(user, data) {
 
                 'received',
 
-                $11, $12
-
+                $11, $12,
+                $13, $14, $15, $16, $17, $18
             )
 
             RETURNING *
@@ -795,8 +880,13 @@ export async function createOrder(user, data) {
 
             input.notes,
 
-            input.expectedPickup
-
+            input.expectedPickup,
+            delivery.method,
+            delivery.fee,
+            delivery.barangay,
+            delivery.address,
+            delivery.contact,
+            delivery.status
         ]);
 
         const order = result.rows[0];
@@ -943,14 +1033,13 @@ export async function updateOrder(user, orderId, data) {
 
         );
 
-        const pricing = calculateLaundryPrice(
+        const delivery = resolveDelivery(data, existing);
 
+        const pricing = calculateOrderPrice(
             input.weight,
-
             rate,
-
-            input.additionalFee
-
+            input.additionalFee,
+            delivery.fee
         );
 
         const result = await client.query(`
@@ -978,6 +1067,13 @@ export async function updateOrder(user, orderId, data) {
                 notes = $9,
 
                 expected_pickup_at = $10,
+                delivery_method = $12,
+                delivery_fee = $13,
+                delivery_barangay = $14,
+                delivery_address = $15,
+                delivery_contact = $16,
+                delivery_status = $17,
+                delivered_at = NULL,
 
                 updated_at = NOW()
 
@@ -1006,9 +1102,13 @@ export async function updateOrder(user, orderId, data) {
             input.notes,
 
             input.expectedPickup,
-
-            existing.id
-
+            existing.id,
+            delivery.method,
+            delivery.fee,
+            delivery.barangay,
+            delivery.address,
+            delivery.contact,
+            delivery.status
         ]);
 
         return result.rows[0];
@@ -1065,6 +1165,13 @@ export async function updateOrderStatus(
         // =====================================
 
         if (data.status === 'claimed') {
+
+            if (existing.delivery_method === 'delivery') {
+                throw orderError(
+                    'Complete the home delivery process instead.',
+                    409
+                );
+            }
 
             const paymentResult = await client.query(`
 
@@ -1228,4 +1335,203 @@ export async function deleteOrder(user, orderId) {
 
     });
 
+}
+
+// =========================================
+// CUSTOMER HOME DELIVERY REQUEST
+// =========================================
+
+export async function requestDelivery(
+    user,
+    orderId,
+    data = {}
+) {
+    if (!user || user.role !== 'customer') {
+        throw orderError('Access denied.', 403);
+    }
+
+    if (
+        !data ||
+        typeof data !== 'object' ||
+        Array.isArray(data)
+    ) {
+        throw orderError('Invalid delivery information.');
+    }
+
+    return withTransaction(async client => {
+
+        const existing = await lockOrder(client, orderId);
+
+        if (Number(existing.customer_id) !== Number(user.id)) {
+            throw orderError('Laundry order not found.', 404);
+        }
+
+        if (existing.status === 'claimed') {
+            throw orderError(
+                'Claimed laundry is not eligible for delivery.',
+                409
+            );
+        }
+
+        if (existing.delivery_method === 'delivery') {
+            throw orderError(
+                'Home delivery is already requested.',
+                409
+            );
+        }
+
+        if (await hasPaymentRecords(client, existing.id)) {
+            throw orderError(
+                'Delivery cannot be requested after payment has started.',
+                409
+            );
+        }
+
+        const delivery = resolveDelivery({
+            ...data,
+            delivery_method: 'delivery'
+        });
+
+        const pricing = calculateOrderPrice(
+            existing.weight,
+            existing.rate_per_kg,
+            existing.additional_fee,
+            delivery.fee
+        );
+
+        const result = await client.query(`
+            UPDATE orders
+            SET
+                delivery_method = $1,
+                delivery_fee = $2,
+                delivery_barangay = $3,
+                delivery_address = $4,
+                delivery_contact = $5,
+                delivery_status = $6,
+                total_price = $7,
+                updated_at = NOW()
+            WHERE id = $8
+            RETURNING *
+        `, [
+            delivery.method,
+            delivery.fee,
+            delivery.barangay,
+            delivery.address,
+            delivery.contact,
+            delivery.status,
+            pricing.total,
+            existing.id
+        ]);
+
+        return result.rows[0];
+    });
+}
+
+// =========================================
+// UPDATE HOME DELIVERY STATUS
+// =========================================
+
+export async function updateDeliveryStatus(
+    user,
+    orderId,
+    data = {}
+) {
+    requireOperator(user);
+
+    if (
+        !data ||
+        !['out_for_delivery', 'delivered'].includes(data.status)
+    ) {
+        throw orderError('Invalid delivery status.');
+    }
+
+    return withTransaction(async client => {
+
+        const existing = await lockOrder(client, orderId);
+
+        if (existing.delivery_method !== 'delivery') {
+            throw orderError(
+                'This order is for self pickup.',
+                409
+            );
+        }
+
+        if (existing.status !== 'ready') {
+            throw orderError(
+                'Laundry must be ready before delivery.',
+                409
+            );
+        }
+
+        const transitions = {
+            pending: 'out_for_delivery',
+            out_for_delivery: 'delivered'
+        };
+
+        if (
+            transitions[existing.delivery_status] !== data.status
+        ) {
+            throw orderError(
+                'Invalid delivery status transition.',
+                409
+            );
+        }
+
+        const paymentResult = await client.query(`
+            SELECT
+                COALESCE(SUM(amount), 0) >= (
+                    SELECT total_price
+                    FROM orders
+                    WHERE id = $1
+                ) AS fully_paid
+            FROM payments
+            WHERE order_id = $1
+            AND payment_status = 'paid'
+        `, [existing.id]);
+
+        if (
+            paymentResult.rows[0]?.fully_paid !== true
+        ) {
+            throw orderError(
+                'Full payment is required before delivery.',
+                409
+            );
+        }
+
+        const result = await client.query(`
+            UPDATE orders
+            SET
+                delivery_status = $1::varchar,
+                delivered_at = CASE
+                    WHEN $1::varchar = 'delivered'
+                    THEN NOW()
+                    ELSE delivered_at
+                END,
+                status = CASE
+                    WHEN $1::varchar = 'delivered'
+                    THEN 'claimed'
+                    ELSE status
+                END,
+                claimed_at = CASE
+                    WHEN $1::varchar = 'delivered'
+                    THEN NOW()
+                    ELSE claimed_at
+                END,
+                updated_at = NOW()
+            WHERE id = $2
+            RETURNING *
+        `, [data.status, existing.id]);
+
+        if (data.status === 'delivered') {
+            await recordHistory(
+                client,
+                existing.id,
+                user.id,
+                'claimed',
+                'Laundry successfully delivered to customer.'
+            );
+        }
+
+        return result.rows[0];
+    });
 }

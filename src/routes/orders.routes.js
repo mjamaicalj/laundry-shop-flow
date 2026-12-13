@@ -20,6 +20,8 @@ import {
     createOrder,
     updateOrder,
     updateOrderStatus,
+    requestDelivery,
+    updateDeliveryStatus,
     deleteOrder
 } from '../services/orders.service.js';
 
@@ -358,5 +360,62 @@ router.get('/:id/claim-qr', async (req, res, next) => {
     }
 
 });
+
+
+// =========================================
+// REQUEST HOME DELIVERY - CUSTOMER ONLY
+// =========================================
+
+router.patch(
+    '/:id/delivery-request',
+    allowRoles('customer'),
+    async (req, res, next) => {
+        try {
+            const order = await requestDelivery(
+                req.user,
+                req.params.id,
+                req.body
+            );
+
+            res.json({
+                success: true,
+                message: 'Home delivery requested successfully.',
+                order
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+);
+
+
+// =========================================
+// DELIVERY STATUS - OWNER AND STAFF ONLY
+// =========================================
+
+router.patch(
+    '/:id/delivery-status',
+    allowRoles('owner', 'staff'),
+    async (req, res, next) => {
+        try {
+
+            const order = await updateDeliveryStatus(
+                req.user,
+                req.params.id,
+                req.body
+            );
+
+            res.json({
+                success: true,
+                message: 'Delivery status updated successfully.',
+                order
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+);
 
 export default router;

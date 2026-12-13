@@ -9,11 +9,11 @@
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/dashboard.css">
-    <link rel="stylesheet" href="/css/orders.css?v=actions-v4">
+    <link rel="stylesheet" href="/css/orders.css?v=actions-v3">
 
     <link rel="stylesheet" href="/css/payments.css?v=1">
-    <script src="/js/payments-ui.js?v=1" defer></script>
-    <script src="/js/orders.js?v=actions-v4" defer></script>
+    <script src="/js/payments-ui.js?v=delivery-v1" defer></script>
+    <script src="/js/orders.js?v=delivery-v2" defer></script>
     <link rel="stylesheet" href="/css/modal.css?v=shared-v1">
     <script src="/js/modal.js?v=shared-v1" defer></script>
     <link rel="stylesheet" href="/css/responsive.css?v=1">
@@ -543,7 +543,56 @@
 
                         </div>
 
-                        <label for="expected-pickup">
+                        <h3>Receiving Method</h3>
+
+<label for="delivery-method">Receiving method</label>
+
+<select id="delivery-method" name="delivery_method">
+    <option value="self_pickup">Self Pickup</option>
+    <option value="delivery">Home Delivery (+&#8369;50)</option>
+</select>
+
+<div id="delivery-fields" hidden>
+
+    <h3>Delivery Details</h3>
+
+    <label for="delivery-barangay">Barangay</label>
+
+    <select id="delivery-barangay"
+            name="delivery_barangay">
+        <option value="">Select barangay</option>
+    </select>
+
+    <label for="delivery-municipality">Municipality</label>
+
+    <input id="delivery-municipality"
+           type="text"
+           value="Lingayen, Pangasinan"
+           readonly>
+
+    <label for="delivery-address">Complete address</label>
+
+    <textarea id="delivery-address"
+              name="delivery_address"
+              maxlength="500"
+              rows="2"
+              placeholder="House number, street, sitio or landmark"></textarea>
+
+    <label for="delivery-contact">Delivery contact number</label>
+
+    <input id="delivery-contact"
+           name="delivery_contact"
+           type="tel"
+           maxlength="20"
+           placeholder="09XXXXXXXXX">
+
+    <small class="field-help">
+        Fixed delivery fee within Lingayen.
+    </small>
+
+</div>
+
+<label for="expected-pickup">
                             Expected pickup
                         </label>
 
@@ -599,7 +648,14 @@
                             <strong id="price-fee">—</strong>
                         </div>
 
-                        <hr>
+                        <div class="price-line"
+     id="delivery-price-line"
+     hidden>
+    <span>Delivery Fee</span>
+    <strong id="price-delivery-fee"></strong>
+</div>
+
+<hr>
 
                         <span class="total-label">
                             Total Amount
@@ -682,7 +738,22 @@
                 <div id="status-timeline"
                      class="status-timeline"></div>
 
-                <h3>Status History</h3>
+                <section id="delivery-progress" hidden>
+
+    <h3>Delivery Progress</h3>
+
+    <div id="delivery-timeline"
+         class="status-timeline"
+         style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+    </div>
+
+    <p class="field-help">
+        Laundry must be ready and fully paid before dispatch.
+    </p>
+
+</section>
+
+<h3>Status History</h3>
 
                 <div id="order-history"></div>
 

@@ -204,6 +204,75 @@ No real-money transactions are processed.
 
 ![GCash Payment Success](docs/screenshots/hitpay-gcash-payment-success.png)
 
+### Home Delivery and Store Pickup
+
+LaundryShopFlow supports store pickup and fixed-rate
+home delivery within Lingayen, Pangasinan.
+
+- Customer-initiated home delivery requests.
+- Fixed PHP 50 home delivery fee.
+- Authorized delivery management by Owner and Staff.
+- Delivery progress monitoring.
+- Updated order totals and outstanding balances.
+- Separate laundry processing and delivery tracking.
+- Integration with the existing order and payment workflows.
+
+### Enhanced Laundry Progress Tracker
+
+- Unified progress tracking for Owner, Staff and Customer.
+- Responsive SVG-based progress indicators.
+- Deep Matcha icons and completed-stage indicators.
+- Visual monitoring of laundry processing and delivery.
+- Consistent tracking presentation across authorized portals.
+
+### Enhanced Order and Customer Management
+
+- Separate walk-in and registered customer selection.
+- Automatic registered customer lookup.
+- Customer information autofill.
+- Improved order action dropdown menus.
+- Floating Glassmorphism notifications.
+
+### Enhanced Payment Verification
+
+- Normalization of comma-formatted HitPay payment amounts.
+- Improved pending payment recovery.
+- Automatic payment status synchronization.
+- Updated outstanding payment balances.
+- Checkout and cash payment instructions hidden
+  when an order is fully paid.
+- Sandbox transactions only.
+
+### Server-Side Pricing Calculation
+
+The backend computes laundry charges using validated
+weight, service rates, additional fees and delivery fees.
+
+Formula:
+
+Total = (Weight x Rate per kg) + Additional Fee + Delivery Fee
+
+The delivery fee is PHP 0 for pickup and PHP 50 for
+home delivery.
+
+Integer-based decimal calculations are used to reduce
+floating-point calculation errors.
+
+Example:
+
+| Description | Amount |
+|---|---:|
+| Laundry weight | 5 kg |
+| Example rate per kilogram | PHP 35.00 |
+| Laundry subtotal | PHP 175.00 |
+| Additional fee | PHP 0.00 |
+| Delivery fee | PHP 50.00 |
+| Total | PHP 225.00 |
+
+The service rate above is illustrative. Actual rates
+depend on the configured laundry service.
+
+
 ### Responsive User Interface
 
 The engineered system uses a consistent Deep Matcha
@@ -468,7 +537,23 @@ https://laundry-shop-flow.onrender.com/api
 | POST | /api/payments/orders/:orderId/checkout | Create or resume HitPay sandbox checkout | Server-calculated payment | Checkout details | Customer, ownership restricted |
 | POST | /api/webhooks/hitpay | Process signed HitPay payment notifications | Raw JSON payload | Webhook processing result | Signature-authenticated provider |
 
-The application implements 32 endpoint declarations across 11 route modules and the application health endpoint. The documented HTTP methods and endpoint paths have been verified against the source code.
+The application implements RESTful API endpoints for authentication, order management, payments, delivery, analytics and other operational modules. Endpoints are documented according to their HTTP methods and authorization requirements.
+
+### Customer Lookup and Delivery API
+
+| Method | Endpoint | Authorized Roles | Description |
+|---|---|---|---|
+| GET | /api/orders/customers | Owner, Staff | Search active registered customers |
+| PATCH | /api/orders/:id/delivery-request | Customer | Request home delivery |
+| PATCH | /api/orders/:id/delivery-status | Owner, Staff | Update delivery status |
+
+These endpoints require authenticated sessions and
+appropriate role permissions.
+
+Requests that modify records require JSON content,
+except DELETE requests. Cross-site modification
+requests are rejected.
+
 
 ### Example Order Creation Request
 
@@ -756,6 +841,63 @@ without a declared foreign key.
 The inspected database contains seven tables,
 72 columns and seven foreign key relationships.
 
+### Home Delivery Database Extension
+
+The existing orders table was extended to support
+store pickup and fixed-rate home delivery without
+requiring a separate delivery table.
+
+| Column | Data Type | Description |
+|---|---|---|
+| delivery_method | VARCHAR(20) | self_pickup or delivery |
+| delivery_fee | NUMERIC(10,2) | PHP 0 or PHP 50 |
+| delivery_barangay | VARCHAR(100) | Selected delivery barangay |
+| delivery_address | TEXT | Complete delivery address |
+| delivery_contact | VARCHAR(20) | Delivery contact number |
+| delivery_status | VARCHAR(30) | Current delivery status |
+| delivered_at | TIMESTAMPTZ | Delivery completion timestamp |
+
+#### Delivery Database Constraints
+
+- Valid delivery methods are self_pickup and delivery.
+- Store pickup has no delivery charge.
+- Home delivery has a fixed PHP 50 charge.
+- Delivery requires a barangay, address and contact number.
+- Valid delivery statuses are pending, out_for_delivery
+  and delivered.
+- Completed deliveries require a completion timestamp.
+- The total order price includes the delivery fee.
+- An index supports delivery status queries.
+
+#### Delivery Service Coverage
+
+Home delivery is restricted to the 32 barangays
+configured for Lingayen, Pangasinan.
+
+Barangay eligibility is validated by the backend.
+Unsupported delivery locations are rejected.
+
+#### Database Migration
+
+Migration file: src/db/delivery.sql
+
+The database initialization process executes the
+main schema, notification schema, HitPay schema
+and delivery schema within a database transaction.
+
+Existing orders without delivery information default
+to self_pickup with a PHP 0 delivery fee when the
+new columns are first added.
+
+Database initialization command:
+
+    npm run db:init
+
+Production migrations require database backup and
+schema compatibility verification before execution.
+Production records must not be reseeded.
+
+
 ### Sample User Accounts
 
 Verified on December 9, 2026.
@@ -850,8 +992,8 @@ Verified on December 9, 2026.
 
 | Result | Count |
 |---|---:|
-| Total tests | 296 |
-| Passed | 296 |
+| Total tests | 318 |
+| Passed | 318 |
 | Failed | 0 |
 | Cancelled | 0 |
 | Skipped | 0 |
@@ -859,7 +1001,7 @@ Verified on December 9, 2026.
 
 Test execution duration: approximately 5.39 seconds.
 
-[Complete Test Results](docs/test-results.txt)
+[Complete Test Results](docs/test-results-release.txt)
 
 ### Additional Verified Results
 
@@ -892,13 +1034,13 @@ The following scenarios were tested:
 
 ![Final Automated Test Results](docs/screenshots/final-automated-tests.png)
 
-All 296 automated tests passed with zero failures.
+All 318 automated tests passed with zero failures.
 
 ![Customer Security Tests](docs/screenshots/customer-automated-tests.png)
 
 ![Staff Management Tests](docs/screenshots/staff-management-tests.png)
 
-All 296 automated tests passed after the latest UI revisions. Private Render testing confirmed sandbox checkout, automatic payment updates and test email delivery. Official deployment remains pending.
+All 318 automated tests passed on December 13, 2026, including 22 additional delivery and pricing regression tests. Private Render testing confirmed sandbox checkout, automatic payment updates and test email delivery. Official deployment remains pending.
 
 ### Run Tests
 
@@ -909,7 +1051,7 @@ npm test
 Save the test output:
 
 ```bash
-npm test > docs/test-results.txt
+node --test --test-reporter=tap test/*.test.js
 ```
 
 ---
@@ -983,7 +1125,7 @@ https://laundry-shop-flow.onrender.com/
 
 | Verification | Result |
 |---|---|
-| Automated system tests | 296/296 passed |
+| Automated system tests | 318/318 passed |
 | Failed tests | 0 |
 | Test execution time | Approximately 5.39 seconds |
 | Sandbox payment checkout | Verified |
@@ -1058,7 +1200,7 @@ Viewport: 390 × 844.
 | Accessibility | Basic form controls | Labels, accessible dialog controls and keyboard navigation |
 | Responsiveness | Initial responsive dashboard | Reviewed responsive dashboards, navigation and modals |
 | Performance | Browser-local processing | Asynchronous I/O, indexed database queries and pagination; comparative performance not benchmarked |
-| Tests | Baseline failed one comparative pricing test | Passed all 11 comparative pricing tests and 296 complete system tests |
+| Tests | Baseline failed one comparative pricing test | Passed all 11 comparative pricing tests and 318 complete system tests |
 | Documentation | Basic README | Architecture, ERD, API documentation, testing evidence and implementation notes |
 
 ### Automated Feature Comparison
@@ -1149,7 +1291,7 @@ will be attributed accurately.
 - [x] REST API endpoint listing.
 - [x] Environment variables documentation.
 - [x] Node.js syllabus mapping.
-- [x] Automated testing: 296 tests passed.
+- [x] Automated testing: 318 tests passed.
 - [x] NPM startup health checks.
 - [x] Complete screenshot evidence.
 - [ ] Final security review.

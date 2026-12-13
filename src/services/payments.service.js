@@ -152,6 +152,11 @@ export async function getPaymentSummary(
             id,
             customer_id,
             claim_number,
+            weight,
+            rate_per_kg,
+            additional_fee,
+            delivery_method,
+            delivery_fee,
             total_price,
             status
         FROM orders
@@ -174,6 +179,9 @@ export async function getPaymentSummary(
         order_id: order.id,
         claim_number: order.claim_number,
         laundry_status: order.status,
+        delivery_method: order.delivery_method || 'self_pickup',
+        delivery_fee: Number(order.delivery_fee || 0),
+        additional_fee: Number(order.additional_fee || 0),
         ...calculatePaymentBalance(
             order.total_price,
             payments

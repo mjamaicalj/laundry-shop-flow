@@ -361,6 +361,55 @@
 
         currentSummary = summary;
 
+        document.getElementById(
+            'operator-delivery-breakdown'
+        )?.remove();
+
+        const totalRow = $('payment-total').parentElement;
+
+        const delivery =
+            summary.delivery_method === 'delivery';
+
+        totalRow.querySelector('span').textContent =
+            delivery ? 'Total Amount' : 'Total Price';
+
+        if (delivery) {
+
+            const breakdown = document.createElement('div');
+
+            breakdown.id = 'operator-delivery-breakdown';
+
+            const subtotal =
+                Number(summary.total_amount) -
+                Number(summary.additional_fee || 0) -
+                Number(summary.delivery_fee || 0);
+
+            const fields = [
+                ['Laundry Subtotal', subtotal],
+                ['Additional Fee', summary.additional_fee || 0],
+                ['Delivery Fee', summary.delivery_fee]
+            ];
+
+            for (const [label, value] of fields) {
+
+                const row = document.createElement('div');
+
+                row.className = 'payment-summary-row';
+
+                const name = document.createElement('span');
+                name.textContent = label;
+
+                const amount = document.createElement('strong');
+                amount.textContent = money(value);
+
+                row.append(name, amount);
+
+                breakdown.append(row);
+            }
+
+            totalRow.before(breakdown);
+        }
+
         $('payment-claim-number').textContent =
             `Claim Number: ${summary.claim_number}`;
 

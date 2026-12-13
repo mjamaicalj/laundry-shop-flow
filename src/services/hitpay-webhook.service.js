@@ -9,18 +9,39 @@ function webhookError(message, status = 400) {
     return error;
 }
 
-function toCents(value) {
+function toCents(value, fromHitPay = false) {
 
-    const text = String(value).trim();
+    const raw = String(value ?? '').trim();
 
-    if (!/^\d+(\.\d{1,2})?$/.test(text)) {
-        throw webhookError('Invalid payment amount.');
+    const grouped =
+        /^\d{1,3}(?:,\d{3})+\.\d{2}0*$/.test(raw);
+
+    const text =
+        fromHitPay && grouped
+            ? raw.replaceAll(',', '')
+            : raw;
+
+    const match =
+        /^(\d+)(?:\.(\d{1,2})0*)?$/.exec(text);
+
+    if (!match) {
+
+        throw webhookError(
+            'Invalid payment amount.'
+        );
     }
 
-    const cents = Math.round(Number(text) * 100);
+    const cents =
+        Number(match[1]) * 100 +
+        Number(
+            (match[2] || '').padEnd(2, '0')
+        );
 
     if (!Number.isSafeInteger(cents)) {
-        throw webhookError('Invalid payment amount.');
+
+        throw webhookError(
+            'Invalid payment amount.'
+        );
     }
 
     return cents;
@@ -133,7 +154,7 @@ export async function synchronizeHitPayPayment(requestId) {
             remote.reference_number !==
                 payment.reference_number ||
             String(remote.currency).toUpperCase() !== 'PHP' ||
-            toCents(remote.amount) !== toCents(payment.amount)
+            toCents(remote.amount, true) !== toCents(payment.amount)
         ) {
             throw webhookError(
                 'Payment verification mismatch.',
@@ -194,7 +215,7 @@ export async function synchronizeHitPayPayment(requestId) {
                 confirmed.id.length > 150 ||
                 String(confirmed.currency)
                     .toUpperCase() !== 'PHP' ||
-                toCents(confirmed.amount) !==
+                toCents(confirmed.amount, true) !==
                     toCents(payment.amount)
             ) {
                 throw webhookError(

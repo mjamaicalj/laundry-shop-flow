@@ -200,6 +200,54 @@ function renderOrder(order) {
 
     );
 
+    const delivery = order.delivery_method === 'delivery';
+
+    document.querySelectorAll(
+        '.stub-delivery-detail'
+    ).forEach(item => item.remove());
+
+    $('pickup-date').parentElement.hidden = delivery;
+
+    document.querySelector('.claim-identity > p')
+        .textContent = delivery
+            ? 'Keep this claim number for delivery verification.'
+            : 'Present this claim number upon pickup.';
+
+    if (delivery) {
+
+        const details = document.querySelector('.detail-list');
+
+        const fields = [
+            ['Receiving Method', 'Home Delivery'],
+            ['Laundry Subtotal', currency(
+                Number(order.total_price) -
+                Number(order.additional_fee || 0) -
+                Number(order.delivery_fee || 0)
+            )],
+            ['Delivery Fee', currency(order.delivery_fee)]
+        ];
+
+        for (const [label, value] of fields) {
+
+            const row = document.createElement('div');
+
+            row.className = 'stub-delivery-detail';
+
+            if (label === 'Delivery Fee') {
+                row.id = 'stub-delivery-fee';
+            }
+
+            const dt = document.createElement('dt');
+            dt.textContent = label;
+
+            const dd = document.createElement('dd');
+            dd.textContent = value;
+
+            row.append(dt, dd);
+            details.append(row);
+        }
+    }
+
     $('claim-stub').hidden = false;
 
 }

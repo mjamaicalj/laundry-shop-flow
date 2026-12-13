@@ -144,3 +144,29 @@ export function calculateLaundryPrice(
     };
 
 }
+
+export function calculateOrderPrice(
+    weight,
+    ratePerKg,
+    additionalFee = 0,
+    deliveryFee = 0
+) {
+    const pricing = calculateLaundryPrice(
+        weight,
+        ratePerKg,
+        additionalFee
+    );
+
+    if (![0, 50].includes(deliveryFee)) {
+        throw validationError('Invalid delivery fee.');
+    }
+
+    return {
+        ...pricing,
+        deliveryFee,
+        total: (
+            Math.round(pricing.total * 100) +
+            deliveryFee * 100
+        ) / 100
+    };
+}

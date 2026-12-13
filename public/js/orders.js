@@ -581,7 +581,7 @@ function renderOrders(orders) {
         statusBadge.className =
             `order-status status-${status}`;
 
-        statusBadge.textContent = statusLabel(status);
+        statusBadge.textContent = orderStatusLabel(order);
 
         statusCell.append(statusBadge);
 
@@ -1204,7 +1204,95 @@ function decimalToUnits(value, maximum) {
 
 }
 
+const deliveryBarangays = [
+    'Aliwekwek',
+    'Baay',
+    'Balangobong',
+    'Balococ',
+    'Bantayan',
+    'Basing',
+    'Capandanan',
+    'Domalandan Center',
+    'Domalandan East',
+    'Domalandan West',
+    'Dorongan',
+    'Dulag',
+    'Estanza',
+    'Lasip',
+    'Libsong East',
+    'Libsong West',
+    'Malawa',
+    'Malimpuec',
+    'Maniboc',
+    'Matalava',
+    'Naguelguel',
+    'Namolan',
+    'Pangapisan North',
+    'Pangapisan Sur',
+    'Poblacion',
+    'Quibaol',
+    'Rosario',
+    'Sabangan',
+    'Talogtog',
+    'Tonton',
+    'Tumbar',
+    'Wawa'
+];
+
+for (const barangay of deliveryBarangays) {
+    addOption(
+        $('delivery-barangay'),
+        barangay,
+        barangay
+    );
+}
+
+function syncDeliveryFields() {
+
+    const enabled =
+        $('delivery-method').value === 'delivery';
+
+    $('delivery-fields').hidden = !enabled;
+
+    $('delivery-fields').style.display =
+        enabled ? '' : 'none';
+
+    $('delivery-price-line').hidden = !enabled;
+
+    $('delivery-price-line').style.display =
+        enabled ? '' : 'none';
+
+    for (const id of [
+        'delivery-barangay',
+        'delivery-address',
+        'delivery-contact'
+    ]) {
+        $(id).required = enabled;
+        $(id).disabled = !enabled;
+    }
+
+    setText(
+        'price-delivery-fee',
+        currency(enabled ? 50 : 0)
+    );
+}
+
+$('delivery-method').addEventListener('change', () => {
+
+    if (
+        $('delivery-method').value === 'delivery' &&
+        !$('delivery-contact').value
+    ) {
+        $('delivery-contact').value =
+            $('customer-contact').value;
+    }
+
+    calculatePreview();
+});
+
 function calculatePreview() {
+
+    syncDeliveryFields();
 
     const rate = getSelectedRate();
 
@@ -1261,7 +1349,13 @@ function calculatePreview() {
         weightUnits * rateCents / 100
     );
 
-    const totalCents = subtotalCents + feeCents;
+    const deliveryCents =
+        $('delivery-method').value === 'delivery'
+            ? 5000
+            : 0;
+
+    const totalCents =
+        subtotalCents + feeCents + deliveryCents;
 
     setText(
         'price-subtotal',
@@ -1303,6 +1397,9 @@ async function openOrderForm(order = null) {
     editingOrder = order;
 
     orderForm.reset();
+
+    $('delivery-method').value = 'self_pickup';
+    syncDeliveryFields();
     clearTimeout(customerSearchTimer);
     $('customer-type').value = 'walkin';
     syncCustomerType();
@@ -1386,6 +1483,20 @@ async function openOrderForm(order = null) {
 
         setText('save-order', 'Create Order');
 
+    }
+
+    if (order) {
+        $('delivery-method').value =
+            order.delivery_method || 'self_pickup';
+
+        $('delivery-barangay').value =
+            order.delivery_barangay || '';
+
+        $('delivery-address').value =
+            order.delivery_address || '';
+
+        $('delivery-contact').value =
+            order.delivery_contact || '';
     }
 
     calculatePreview();
@@ -1558,6 +1669,211 @@ orderDialog.addEventListener('cancel', event => {
 // ORDER STATUS TIMELINE
 // =========================================
 
+// =========================================
+// CLEAN MATCHA TRACKER ICONS
+// STAFF AND OWNER
+// =========================================
+
+function createOrderProgressIcon(iconName) {
+
+    const icons = {
+
+        basket:
+            'M2 10h20l-3 10H5z ' +
+            'M6 10l4-7 M18 10l-4-7 ' +
+            'M9 14v2 M15 14v2',
+
+        wash:
+            'M6 2h12q2 0 2 2v16q0 2-2 2H6' +
+            'q-2 0-2-2V4q0-2 2-2Z ' +
+            'M4 7h16 M7 4.5h1 ' +
+            'M12 10a4.5 4.5 0 1 0 .01 0 ' +
+            'M8 15q2-2 4 0t4 0',
+
+        sun:
+            'M12 7a5 5 0 1 0 .01 0 ' +
+            'M12 2v2 M12 20v2 ' +
+            'M2 12h2 M20 12h2 ' +
+            'M5 5l1.5 1.5 ' +
+            'M17.5 17.5L19 19 ' +
+            'M19 5l-1.5 1.5 ' +
+            'M6.5 17.5L5 19',
+
+        fold:
+            'M6 4h12a2.7 2.7 0 0 1 0 5.4H6' +
+            'a2.7 2.7 0 0 1 0-5.4 ' +
+            'M6 9.4a2.7 2.7 0 0 0 0 5.4h12' +
+            'a2.7 2.7 0 0 0 0-5.4 ' +
+            'M6 14.8a2.7 2.7 0 0 0 0 5.4h12' +
+            'a2.7 2.7 0 0 0 0-5.4 ' +
+            'M15 7h3 M6 12h3',
+
+        box:
+            'M12 2l9 5v10l-9 5-9-5V7z ' +
+            'M3 7l9 5 9-5 M12 12v10 ' +
+            'M7.5 4.5l9 5',
+
+        clock:
+            'M12 2a10 10 0 1 0 .01 0 ' +
+            'M12 6v6l4 2',
+
+        truck:
+            'M2 5h12v12H9 ' +
+            'M14 9h5l3 4v4h-2 ' +
+            'M14 17h2 M5 17H3 ' +
+            'M1 9h7 M2 13h4 ' +
+            'M7 15a2 2 0 1 0 .01 0 ' +
+            'M18 15a2 2 0 1 0 .01 0',
+
+        home:
+            'M2 11l10-9 10 9 ' +
+            'M5 9v12h5v-7h4v7h5V9',
+
+        check:
+            'M12 2a10 10 0 1 0 .01 0 ' +
+            'M7 12l3 3 7-7'
+    };
+
+    const namespace =
+        'http://www.w3.org/2000/svg';
+
+    const svg = document.createElementNS(
+        namespace,
+        'svg'
+    );
+
+    const path = document.createElementNS(
+        namespace,
+        'path'
+    );
+
+    svg.setAttribute('viewBox', '0 0 24 24');
+
+    svg.setAttribute('aria-hidden', 'true');
+
+    path.setAttribute(
+        'd',
+        icons[iconName] || icons.check
+    );
+
+    svg.append(path);
+
+    return svg;
+}
+
+// =========================================
+// APPLY MATCHA TRACKER DESIGN
+// =========================================
+
+function styleOrderTrackers(order) {
+
+    const delivery =
+        order.delivery_method === 'delivery';
+
+    const laundry = $('status-timeline');
+
+    const deliveryBar = $('delivery-timeline');
+
+    const laundryIcons = [
+        'basket',
+        'wash',
+        'sun',
+        'fold',
+        'box',
+        'check'
+    ];
+
+    const deliveryIcons = [
+        'clock',
+        'truck',
+        'home'
+    ];
+
+    // Delivery orders use five laundry stages.
+    // Delivery completion has its own tracker.
+
+    if (
+        delivery &&
+        laundry.children.length === 6
+    ) {
+
+        const last = laundry.lastElementChild;
+
+        const done =
+            last.classList.contains('completed');
+
+        last.remove();
+
+        if (done) {
+
+            laundry.lastElementChild
+                .classList.add('completed');
+        }
+    }
+
+    // Apply icons and counters to both trackers.
+
+    for (const bar of [laundry, deliveryBar]) {
+
+        const steps = [...bar.children];
+
+        const heading =
+            bar.previousElementSibling;
+
+        heading.removeAttribute('data-progress');
+
+        if (!steps.length) continue;
+
+        const icons =
+            bar === laundry
+                ? laundryIcons
+                : deliveryIcons;
+
+        const count = steps.filter(
+            step =>
+                step.classList.contains('completed')
+        ).length;
+
+        heading.dataset.progress =
+            `${count} of ${steps.length}`;
+
+        heading.classList.add(
+            'matcha-progress-heading'
+        );
+
+        bar.classList.add(
+            'matcha-order-tracker'
+        );
+
+        bar.style.gridTemplateColumns =
+            `repeat(${steps.length}, minmax(0, 1fr))`;
+
+        steps.forEach((step, index) => {
+
+            const circle =
+                step.querySelector('.timeline-circle');
+
+            if (!circle) return;
+
+            const icon =
+                createOrderProgressIcon(icons[index]);
+
+            circle.replaceChildren(icon);
+
+            // Remove active highlight once
+            // all stages are completed.
+
+            if (count === steps.length) {
+
+                step.classList.remove('current');
+
+                step.removeAttribute('aria-current');
+            }
+        });
+    }
+}
+
+
 function renderTimeline(currentStatus) {
 
     const container = $('status-timeline');
@@ -1603,6 +1919,90 @@ function renderTimeline(currentStatus) {
 // VIEW ORDER DETAILS AND HISTORY
 // =========================================
 
+function deliveryStatusLabel(status) {
+    return ({
+        pending: 'Pending Delivery',
+        out_for_delivery: 'Out for Delivery',
+        delivered: 'Delivered'
+    })[status] || 'Unavailable';
+}
+
+function orderStatusLabel(order) {
+
+    if (order.delivery_method === 'delivery') {
+
+        if (order.delivery_status === 'delivered') {
+            return 'Delivered';
+        }
+
+        if (order.delivery_status === 'out_for_delivery') {
+            return 'Out for Delivery';
+        }
+
+        if (order.status === 'ready') {
+            return 'Ready for Delivery';
+        }
+    }
+
+    return statusLabel(order.status);
+}
+
+function renderDeliveryTimeline(order) {
+
+    const enabled =
+        order.delivery_method === 'delivery';
+
+    const section = $('delivery-progress');
+
+    section.hidden = !enabled;
+    section.style.display = enabled ? '' : 'none';
+
+    const container = $('delivery-timeline');
+
+    container.replaceChildren();
+
+    if (!enabled) return;
+
+    const steps = [
+        'pending',
+        'out_for_delivery',
+        'delivered'
+    ];
+
+    const currentIndex =
+        steps.indexOf(order.delivery_status);
+
+    steps.forEach((step, index) => {
+
+        const item = document.createElement('div');
+
+        item.className = 'timeline-step';
+
+        if (index <= currentIndex) {
+            item.classList.add('completed');
+        }
+
+        if (index === currentIndex) {
+            item.classList.add('current');
+            item.setAttribute('aria-current', 'step');
+        }
+
+        const circle = document.createElement('span');
+
+        circle.className = 'timeline-circle';
+
+        circle.textContent =
+            index <= currentIndex ? '\u2713' : index + 1;
+
+        const label = document.createElement('span');
+
+        label.textContent = deliveryStatusLabel(step);
+
+        item.append(circle, label);
+        container.append(item);
+    });
+}
+
 function renderDetails(result) {
 
     const order = result.order;
@@ -1624,11 +2024,39 @@ function renderDetails(result) {
         ['Service', order.service_name],
         ['Weight', `${Number(order.weight).toFixed(2)} kg`],
         ['Rate per kg', currency(order.rate_per_kg)],
+        ['Receiving Method',
+            order.delivery_method === 'delivery'
+                ? 'Home Delivery'
+                : 'Self Pickup'],
+
+        ...(order.delivery_method === 'delivery' ? [
+            ['Barangay', order.delivery_barangay],
+            ['Municipality', 'Lingayen, Pangasinan'],
+            ['Delivery Address', order.delivery_address],
+            ['Delivery Contact', order.delivery_contact],
+            ['Delivery Status',
+                deliveryStatusLabel(order.delivery_status)]
+        ] : []),
+
+        ['Laundry Subtotal',
+            currency(
+                Number(order.total_price) -
+                Number(order.additional_fee || 0) -
+                Number(order.delivery_fee || 0)
+            )],
+
         ['Additional Fee', currency(order.additional_fee)],
+
+        ...(order.delivery_method === 'delivery' ? [
+            ['Delivery Fee', currency(order.delivery_fee)]
+        ] : []),
         ['Total Price', currency(order.total_price)],
-        ['Status', statusLabel(order.status)],
+        ['Status', orderStatusLabel(order)],
         ['Date Received', formatDate(order.created_at, true)],
-        ['Expected Pickup', formatDate(order.expected_pickup_at, true)],
+        ...(order.delivery_method !== 'delivery' ? [
+            ['Expected Pickup',
+                formatDate(order.expected_pickup_at, true)]
+        ] : []),
         ['Ready At', order.ready_at
             ? formatDate(order.ready_at, true)
             : 'Not yet ready'],
@@ -1657,6 +2085,19 @@ function renderDetails(result) {
 
     renderTimeline(order.status);
 
+    renderDeliveryTimeline(order);
+
+    if (order.delivery_method === 'delivery') {
+
+        const readyStep = $('status-timeline')
+            .children[4]?.lastElementChild;
+
+        if (readyStep) {
+            readyStep.textContent = 'Ready for Delivery';
+        }
+    }
+
+    styleOrderTrackers(order);
     const history = $('order-history');
 
     history.replaceChildren();
@@ -1700,9 +2141,41 @@ function renderDetails(result) {
 
     const index = statuses.indexOf(order.status);
 
-    const nextStatus = index >= 0
-        ? statuses[index + 1]
-        : undefined;
+    const deliveryUpdate =
+        order.delivery_method === 'delivery' &&
+        order.status === 'ready';
+
+    const nextStatus = deliveryUpdate
+        ? ({
+            pending: 'out_for_delivery',
+            out_for_delivery: 'delivered'
+        })[order.delivery_status]
+        : index >= 0
+            ? statuses[index + 1]
+            : undefined;
+
+    document.querySelector('label[for="next-status"]')
+        .textContent = deliveryUpdate
+            ? 'Next delivery status'
+            : 'Next laundry status';
+
+    const remarksLabel =
+        document.querySelector('label[for="status-remarks"]');
+
+    remarksLabel.style.display =
+        deliveryUpdate ? 'none' : '';
+
+    $('status-remarks').style.display =
+        deliveryUpdate ? 'none' : '';
+
+    $('status-remarks').disabled = deliveryUpdate;
+
+    setText(
+        'save-status',
+        deliveryUpdate
+            ? 'Update Delivery Status'
+            : 'Update Status'
+    );
 
     $('status-form').hidden =
         !canManage() || !nextStatus;
@@ -1714,7 +2187,7 @@ function renderDetails(result) {
         addOption(
             $('next-status'),
             nextStatus,
-            statusLabel(nextStatus)
+            deliveryUpdate ? deliveryStatusLabel(nextStatus) : statusLabel(nextStatus)
         );
 
     }
@@ -1764,7 +2237,10 @@ $('status-form').addEventListener('submit', async event => {
         const id = selectedOrder.id;
 
         const result = await api(
-            `/api/orders/${id}/status`,
+            selectedOrder.delivery_method === 'delivery' &&
+            selectedOrder.status === 'ready'
+                ? `/api/orders/${id}/delivery-status`
+                : `/api/orders/${id}/status`,
             'PATCH',
             {
                 status: $('next-status').value,
